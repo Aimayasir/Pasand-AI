@@ -1,9 +1,6 @@
 import { spawn } from 'node:child_process';
 import process from 'node:process';
 
-const isWin = process.platform === 'win32';
-const npmCmd = isWin ? 'npm.cmd' : 'npm';
-
 console.log('🚀 Starting AI Personalized Recommendation Generator (Backend + Frontend)...\n');
 
 const serverProc = spawn('node', ['server/index.js'], {
@@ -11,9 +8,8 @@ const serverProc = spawn('node', ['server/index.js'], {
   env: { ...process.env },
 });
 
-const clientProc = spawn(npmCmd, ['run', 'dev:client'], {
+const clientProc = spawn('node', ['node_modules/vite/bin/vite.js'], {
   stdio: 'inherit',
-  shell: isWin,
   env: { ...process.env },
 });
 
