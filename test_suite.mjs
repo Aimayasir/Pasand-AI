@@ -734,6 +734,82 @@ async function runTests() {
   }
   console.log('✓ Phase 3 retrieval quality, synonyms, ladder, cache & post-checks passed.');
 
+  console.log('\n[Test 10] Verifying Phase 4 quantity parser, alias matching, costing & CSV import...');
+  const {
+    parseQuantity,
+    normalizeIngredientName,
+    findPriceEntry,
+    scoreBudgetPreference,
+  } = await import('./server/rag/cost.js');
+  const { importPricesFromCsv } = await import('./scripts/import-prices.js');
+
+  assert(parseQuantity('500 grams').amount === 500 && parseQuantity('500 grams').unit === 'g', '500 grams parse failed');
+  assert(parseQuantity('1 kg').amount === 1000 && parseQuantity('1 kg').unit === 'g', '1 kg parse failed');
+  assert(parseQuantity('1/2 cup').amount === 120 && parseQuantity('1/2 cup').unit === 'ml', '1/2 cup parse failed');
+  assert(parseQuantity('1.5 cups').amount === 360 && parseQuantity('1.5 cups').unit === 'ml', '1.5 cups parse failed');
+  assert(parseQuantity('2 tablespoons, sliced').amount === 30 && parseQuantity('2 tablespoons, sliced').unit === 'ml', '2 tbsp sliced parse failed');
+  const threeMed = parseQuantity('3 medium');
+  assert(threeMed.amount === 3 && threeMed.unit === 'piece' && threeMed.sizeModifier === 'medium', '3 medium parse failed');
+  assert(parseQuantity('To taste').isPantryStaple === true && parseQuantity('To taste').amount === 0, 'To taste must be pantry staple 0');
+  assert(parseQuantity('A pinch').isPantryStaple === true && parseQuantity('A pinch').amount === 0, 'A pinch must be pantry staple 0');
+
+  assert(normalizeIngredientName('Onions (finely chopped)') === 'onions', 'Bracket stripping failed');
+
+  const fakePrices = [
+    { canonicalName: 'Chicken', aliases: ['murghi'], baseUnit: 'kg', pricePerUnit: 700 },
+    { canonicalName: 'Basmati Rice', aliases: ['rice', 'chawal'], baseUnit: 'kg', pricePerUnit: 400 },
+    { canonicalName: 'Onions', aliases: ['onion', 'pyaz'], baseUnit: 'kg', pricePerUnit: 120 },
+    { canonicalName: 'Eggs', aliases: ['egg'], baseUnit: 'dozen', pricePerUnit: 360 },
+  ];
+
+  assert(findPriceEntry('Fresh Murghi (boneless)', fakePrices)?.canonicalName === 'Chicken', 'Alias match failed');
+  assert(findPriceEntry('Dragonfruit Essence', fakePrices) === null, 'Unknown ingredient must return null');
+
+  const exactCost = computeRecipeCost(
+    [
+      { name: 'Chicken', quantity: '500 grams' },
+      { name: 'Salt', quantity: 'To taste' },
+    ],
+    { servings: 4, prices: fakePrices }
+  );
+  assert(exactCost.estimatedCostRs === 350, `Expected Rs 350 for 500g chicken at 700/kg, got ${exactCost.estimatedCostRs}`);
+  assert(exactCost.perServingRs === 88, `Expected perServingRs 88, got ${exactCost.perServingRs}`);
+  assert(exactCost.costLabel === 'Rs 350', `Expected 'Rs 350', got '${exactCost.costLabel}'`);
+  assert(exactCost.pantryStapleCount === 1 && exactCost.missingCount === 0, 'Pantry staple should not count as missing');
+
+  const partialCost = computeRecipeCost(
+    [
+      { name: 'Chicken', quantity: '500 grams' },
+      { name: 'Unknown Spice X', quantity: '1 teaspoon' },
+      { name: 'Salt', quantity: 'A pinch' },
+    ],
+    { servings: 4, prices: fakePrices }
+  );
+  assert(partialCost.estimatedCostRs === null, 'Partial cost must have estimatedCostRs=null');
+  assert(partialCost.costLabel === 'Rs 350-490 (partial)', `Expected partial label, got ${partialCost.costLabel}`);
+  assert(partialCost.missingCount === 1 && partialCost.missingNames[0] === 'Unknown Spice X', 'missingNames check failed');
+
+  // Eggs by dozen + medium onions by piece weight (~150g each -> 2 medium = 300g = 0.3 kg * 120 = 36 Rs)
+  const unitCost = computeRecipeCost(
+    [
+      { name: 'Eggs', quantity: '6' },
+      { name: 'Onions', quantity: '2 medium' },
+    ],
+    { servings: 2, prices: fakePrices }
+  );
+  assert(unitCost.estimatedCostRs === 216, `Expected 180 + 36 = 216, got ${unitCost.estimatedCostRs}`);
+
+  assert(scoreBudgetPreference(null, 'Budget-friendly (Rs)') === 0, 'Null cost must give 0 budget score');
+  assert(scoreBudgetPreference(150, 'Budget-friendly (Rs)') > 0, 'Low per-serving should boost Budget-friendly');
+
+  const csvImported = importPricesFromCsv(
+    'ingredient,baseUnit,pricePerUnit\nChicken,kg,720\nOnions,kg,\n',
+    JSON.parse(JSON.stringify(fakePrices)).map((p) => ({ ...p, pricePerUnit: null, priceRs: null }))
+  );
+  assert(csvImported.updated === 1 && csvImported.skippedBlank === 1, 'CSV import counts wrong');
+  assert(csvImported.entries[0].pricePerUnit === 720 && csvImported.entries[2].pricePerUnit === null, 'CSV blank row must remain null');
+  console.log('✓ Phase 4 quantity parser, alias matching, costing & CSV import passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

@@ -11,6 +11,8 @@
     "build:index": "node server/scripts/build-index.js",
     "validate:data": "node server/scripts/validate-data.js",
     "enrich:data": "node server/scripts/enrich-recipes.js",
+    "export:prices": "node scripts/export-price-template.js",
+    "import:prices": "node scripts/import-prices.js",
     "lint": "oxlint",
     "test": "node test_suite.mjs",
     "preview": "vite preview"

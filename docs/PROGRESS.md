@@ -106,5 +106,28 @@ Branch: `rag-hardening`
 - `npm test`: **PASSED** (Tests 1–9 passed).
 - `npm run lint`: **PASSED** (0 errors, 1 pre-existing warning in `src/pages/SavedPage.jsx:96`).
 
+---
+
+## Phase 4 — Quantity-Aware Ingredient Costing & Price Import/Export
+
+### Changes
+- **`data/ingredient_prices.json`**: Migrated 151 ingredient keys into 130 canonical entries with `{ canonicalName, aliases[], baseUnit: "kg"|"litre"|"piece"|"dozen"|"bunch", pricePerUnit: null, priceRs: null, asOf: null, source: "" }`. All prices remain `null`.
+- **`data/unit_conversions.json`**: Added approximate density, piece-weight, and bunch-weight conversion tables (`_comment` notes values are approximate).
+- **`server/rag/cost.js`**:
+  - Implemented `parseQuantity()` handling fractions (`1/2`, `1 1/2`), decimals (`1.5`), weights/volumes (`500 grams`, `1 kg`, `2 tablespoons, sliced`), piece sizes (`3 medium`), and pantry staples (`To taste`, `A pinch` -> cost `0`, `isPantryStaple: true`).
+  - Implemented `normalizeIngredientName()` and `findPriceEntry()` (exact -> bracket/adjective-stripped alias match -> conservative Jaccard fuzzy match; unknown ingredients recorded in `missingNames`, never guessed).
+  - Updated `computeRecipeCost()` to return `estimatedCostRs`, `perServingRs`, `pricedCount`, `missingCount`, `missingNames`, `pantryStapleCount`, and `costLabel` (`"Rs 1,250"`, `"Rs 900-1,300 (partial)"`, `"estimate unavailable"`).
+  - Added `scoreBudgetPreference()` for soft per-serving budget re-ranking in `server/rag/recipes.js` ONLY when prices exist (`pricedCount > 0`).
+- **`server/index.js`**: Passed `servings` and propagated `perServingRs`, `pricedCount`, `missingCount`, `missingNames` on RAG recipe cards.
+- **`scripts/export-price-template.js` & `scripts/import-prices.js` & `package.json`**: Added `npm run export:prices` (wrote `data/ingredient_prices.template.csv`, 130 rows with `pricePerUnit` blank) and `npm run import:prices` (validates and imports user-filled CSV without inventing prices).
+- **`test_suite.mjs`**: Added `[Test 10]` covering quantity parsing, alias/bracket normalization, exact & partial costing (`500g chicken @ Rs 700/kg => Rs 350`), dozen/piece conversions, budget scoring, and CSV import validation.
+
+### Test & Lint Results
+- `npm run export:prices`: **PASSED** (130 rows written to `data/ingredient_prices.template.csv`).
+- `npm run validate:data`: **PASSED** (115 recipes, all ingredients mapped).
+- `npm test`: **PASSED** (Tests 1–10 passed).
+- `npm run lint`: **PASSED** (0 errors, 1 pre-existing warning in `src/pages/SavedPage.jsx:96`).
+
+
 
 

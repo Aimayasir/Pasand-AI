@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { embedText, getEmbedModelName, truncateForEmbedding } from './embeddings.js';
 import { recipeMatchesAllergies, recipeMatchesDietPreference } from './diet.js';
 import { expandRomanUrduQuery } from './synonyms.js';
+import { computeRecipeCost, scoreBudgetPreference } from './cost.js';
 import { cosineSimilarity } from './vector.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -288,7 +289,7 @@ function ingredientOverlapBonus(item, englishTerms) {
   return Math.min(0.15, matches * 0.04);
 }
 
-function softBoostForItem(item, { regionalPref, softFocus, dislikedTitles }) {
+function softBoostForItem(item, { regionalPref, softFocus, dislikedTitles, budgetPref, prices }) {
   let boost = 0;
   if (regionalPref && String(item.region || '').toLowerCase() === regionalPref) {
     boost += 0.06;
@@ -320,6 +321,19 @@ function softBoostForItem(item, { regionalPref, softFocus, dislikedTitles }) {
     }
   }
 
+  if (budgetPref) {
+    const ingList = Array.isArray(item.ingredients) ? item.ingredients : getFullRecipe(item.id)?.ingredients;
+    if (Array.isArray(ingList) && ingList.length > 0) {
+      const cost = computeRecipeCost(ingList, {
+        servings: item.servings || 4,
+        ...(prices ? { prices } : {}),
+      });
+      if (cost.pricedCount > 0 && cost.perServingRs != null) {
+        boost += scoreBudgetPreference(cost.perServingRs, budgetPref);
+      }
+    }
+  }
+
   const titleLower = String(item.recipe_name || '').toLowerCase();
   if (dislikedTitles.has(titleLower)) {
     boost -= 0.12;
@@ -330,13 +344,13 @@ function softBoostForItem(item, { regionalPref, softFocus, dislikedTitles }) {
 function rankItems(
   pool,
   queryEmbedding,
-  { englishTerms, hybrid, regionalPref, softFocus, dislikedTitles, applySoftBoosts, topK }
+  { englishTerms, hybrid, regionalPref, softFocus, dislikedTitles, budgetPref, prices, applySoftBoosts, topK }
 ) {
   const scored = pool.map((item) => {
     const cosine = cosineSimilarity(queryEmbedding, item.embedding);
     const overlap = hybrid ? ingredientOverlapBonus(item, englishTerms) : 0;
     const soft = hybrid && applySoftBoosts
-      ? softBoostForItem(item, { regionalPref, softFocus, dislikedTitles })
+      ? softBoostForItem(item, { regionalPref, softFocus, dislikedTitles, budgetPref, prices })
       : 0;
     return {
       item,
@@ -483,6 +497,8 @@ export async function retrieveRecipes({ preferences = {}, freeText = '', feedbac
       regionalPref,
       softFocus,
       dislikedTitles,
+      budgetPref: preferences?.budget,
+      prices: deps.prices,
       applySoftBoosts: true,
       topK: kFor(timePool),
     });
@@ -505,6 +521,8 @@ export async function retrieveRecipes({ preferences = {}, freeText = '', feedbac
       regionalPref,
       softFocus,
       dislikedTitles,
+      budgetPref: preferences?.budget,
+      prices: deps.prices,
       applySoftBoosts: true,
       topK: kFor(strictPool),
     });

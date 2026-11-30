@@ -184,10 +184,14 @@ async function generateWithSchema({ system, user, schema, repairBuilder }, deps 
 function applyRecipeCosts(recommendations, { rag = false } = {}) {
   return (recommendations || []).map((rec) => {
     if (!rag) return rec;
-    const cost = computeRecipeCost(rec.ingredients);
+    const cost = computeRecipeCost(rec.ingredients, { servings: rec.servings || 4 });
     return {
       ...rec,
       estimatedCostRs: cost.estimatedCostRs,
+      perServingRs: cost.perServingRs,
+      pricedCount: cost.pricedCount,
+      missingCount: cost.missingCount,
+      missingNames: cost.missingNames,
       costLabel: cost.costLabel,
       estimatedCost: cost.costLabel,
     };
