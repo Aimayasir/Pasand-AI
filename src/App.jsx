@@ -1,48 +1,100 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import HomePage from './pages/HomePage';
-import SavedPage from './pages/SavedPage';
-import { getSavedRecommendations } from './utils/storage';
+import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
+import { ProtectedRoute, PublicOnlyRoute } from './components/auth/ProtectedRoute';
+
+import AppLayout from './components/layout/AppLayout';
+import LandingPage from './pages/LandingPage';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import OnboardingPage from './pages/OnboardingPage';
+import DashboardPage from './pages/DashboardPage';
+import RecipesPage from './pages/RecipesPage';
+import FashionPage from './pages/FashionPage';
+import TravelPage from './pages/TravelPage';
+import FavoritesPage from './pages/FavoritesPage';
+import HistoryPage from './pages/HistoryPage';
+import ShoppingListPage from './pages/ShoppingListPage';
+import ProfilePage from './pages/ProfilePage';
 
 export default function App() {
-  const [savedCount, setSavedCount] = useState(() => getSavedRecommendations().length);
-
-  const refreshSavedCount = () => {
-    const list = getSavedRecommendations();
-    setSavedCount(list.length);
-  };
-
   return (
-    <BrowserRouter>
-      <div className="min-h-screen flex flex-col text-ink">
-        {/* Navigation Bar */}
-        <Navbar savedCount={savedCount} onKeyUpdate={refreshSavedCount} />
+    <ThemeProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              {/* Public-only routes */}
+              <Route
+                path="/"
+                element={
+                  <PublicOnlyRoute>
+                    <LandingPage />
+                  </PublicOnlyRoute>
+                }
+              />
+              <Route
+                path="/login"
+                element={
+                  <PublicOnlyRoute>
+                    <LoginPage />
+                  </PublicOnlyRoute>
+                }
+              />
+              <Route
+                path="/register"
+                element={
+                  <PublicOnlyRoute>
+                    <RegisterPage />
+                  </PublicOnlyRoute>
+                }
+              />
+              <Route
+                path="/forgot-password"
+                element={
+                  <PublicOnlyRoute>
+                    <ForgotPasswordPage />
+                  </PublicOnlyRoute>
+                }
+              />
 
-        {/* Main Content Area */}
-        <main className="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 pt-8 sm:pt-12">
-          <Routes>
-            <Route
-              path="/"
-              element={<HomePage onSavedUpdated={refreshSavedCount} />}
-            />
-            <Route
-              path="/saved"
-              element={<SavedPage onSavedUpdated={refreshSavedCount} />}
-            />
-            {/* Catch-all redirect to Home */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </main>
+              {/* Onboarding Wizard (Protected) */}
+              <Route
+                path="/onboarding"
+                element={
+                  <ProtectedRoute>
+                    <OnboardingPage />
+                  </ProtectedRoute>
+                }
+              />
 
-        {/* Footer */}
-        <footer className="mt-16">
-          <div className="max-w-5xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm text-mute">
-            <span className="font-serif font-bold text-ink">RECOMMENDATIONS</span>
-            <span>Recipes, fashion, and travel. Saved on this device.</span>
-          </div>
-        </footer>
-      </div>
-    </BrowserRouter>
+              {/* Authenticated Dashboard & Feature routes wrapped in AppLayout */}
+              <Route
+                element={
+                  <ProtectedRoute>
+                    <AppLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route path="/dashboard" element={<DashboardPage />} />
+                <Route path="/recipes" element={<RecipesPage />} />
+                <Route path="/fashion" element={<FashionPage />} />
+                <Route path="/travel" element={<TravelPage />} />
+                <Route path="/favorites" element={<FavoritesPage />} />
+                <Route path="/history" element={<HistoryPage />} />
+                <Route path="/shopping-list" element={<ShoppingListPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+              </Route>
+
+              {/* Fallback */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </ToastProvider>
+    </ThemeProvider>
   );
 }

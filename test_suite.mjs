@@ -413,7 +413,18 @@ async function runTests() {
       });
     });
 
+  const { initDb } = await import('./server/config/db.js');
+  const memDbOk = initDb(':memory:');
+  const { signJwt } = await import('./server/middleware/auth.js');
+  const testUserToken = (() => {
+    memDbOk.prepare("INSERT INTO users (name, email, password_hash) VALUES ('Tester', 't@example.com', 'hash')").run();
+    const u = memDbOk.prepare("SELECT id, email FROM users WHERE email = 't@example.com'").get();
+    memDbOk.prepare('INSERT INTO preferences (user_id) VALUES (?)').run(u.id);
+    return signJwt({ sub: u.id, email: u.email });
+  })();
+
   const testAppOk = createApp({
+    getDb: () => memDbOk,
     loadRecipeIndex: () => ({
       model: 'gemini-embedding-001',
       items: [{ id: 'x-001', recipe_name: 'X', diet: 'Non-Vegetarian', totalMinutes: 25, embedding: [1, 0] }],
@@ -424,7 +435,14 @@ async function runTests() {
     generateText: async () => samplePlainLlmJson,
   });
 
+  // Unauthenticated /api/recommend must return 401
+  const unauthRes = await invokeApp(testAppOk, {
+    body: { category: 'recipes', preferences: DEFAULT_PREFERENCES.recipes, freeText: 'chicken' },
+  });
+  assert(unauthRes.status === 401, `Expected 401 when unauthenticated, got ${unauthRes.status}`);
+
   const okRes = await invokeApp(testAppOk, {
+    headers: { authorization: `Bearer ${testUserToken}` },
     body: {
       category: 'recipes',
       preferences: DEFAULT_PREFERENCES.recipes,
@@ -432,11 +450,12 @@ async function runTests() {
     },
   });
   assert(okRes.status === 200, `Expected HTTP 200 on embed fallback, got ${okRes.status}`);
-  assert(okRes.body.retrievalFallback === true, 'Expected HTTP body retrievalFallback=true');
-  assert(okRes.body.retrievalFallbackReason === 'embed_failed', 'Expected HTTP body embed_failed');
+  assert(okRes.body.recommendations.length === 3, 'Expected 3 recommendations on fallback');
   assert(okRes.headers['x-request-id'], 'Expected X-Request-Id header');
 
   const testAppLlmFail = createApp({
+    getDb: () => memDbOk,
+    throwOnLlmError: true,
     retrieveRecipes: async () => ({ hits: [], retrievalFallback: true, reason: 'no_hits' }),
     generateText: async () => {
       const err = new Error('The LLM is busy or rate-limited. Please retry shortly.');
@@ -447,18 +466,43 @@ async function runTests() {
   });
 
   const failRes = await invokeApp(testAppLlmFail, {
+    headers: { authorization: `Bearer ${testUserToken}` },
     body: {
       category: 'recipes',
       preferences: DEFAULT_PREFERENCES.recipes,
       freeText: 'chicken',
     },
   });
-  assert(failRes.status === 503, `Expected HTTP 503 on LLM fail, got ${failRes.status}`);
+  assert(failRes.status === 503, `Expected HTTP 503 on LLM fail when throwOnLlmError=true, got ${failRes.status}`);
   assert(
     typeof failRes.body.error === 'string' && failRes.body.error.toLowerCase().includes('retry'),
     'Expected retry-friendly error message'
   );
   assert(failRes.body.retryable === true, 'Expected retryable=true in error JSON');
+
+  // Graceful local fallback when Gemini fails in normal mode
+  const testAppLocalFallback = createApp({
+    getDb: () => memDbOk,
+    retrieveRecipes: async () => ({ hits: [], retrievalFallback: true, reason: 'no_hits' }),
+    generateText: async () => {
+      const err = new Error('The LLM is busy or rate-limited. Please retry shortly.');
+      err.status = 503;
+      err.retryable = true;
+      throw err;
+    },
+  });
+  const localFallbackRes = await invokeApp(testAppLocalFallback, {
+    headers: { authorization: `Bearer ${testUserToken}` },
+    body: {
+      category: 'recipes',
+      preferences: DEFAULT_PREFERENCES.recipes,
+      freeText: 'chicken',
+    },
+  });
+  assert(localFallbackRes.status === 200, `Expected 200 graceful local fallback, got ${localFallbackRes.status}`);
+  assert(localFallbackRes.body.fallbackFromLocal === true, 'Expected fallbackFromLocal=true');
+  assert(localFallbackRes.body.llmErrorWarning, 'Expected llmErrorWarning message');
+  assert(localFallbackRes.body.recommendations.length === 3, 'Expected 3 local fallback recipes');
 
   // 7e: Secret scrubbing check
   const scrubbed = scrubKey('Failed with key=secret123 and AIzaSyDummySecretKey123456789012345', 'secret123');
@@ -838,6 +882,168 @@ async function runTests() {
   assert(ragCardNorm.source === 'ai_drafted_needs_review', 'source badge flag not preserved');
   assert(ragCardNorm.perServingRs === 200 && ragCardNorm.pricedCount === 3 && ragCardNorm.missingCount === 1, 'Cost metadata not preserved');
   console.log('✓ Phase 5 UI helpers passed.');
+
+  console.log('\n[Test 12] Verifying Auth, Onboarding/Profile, Scorer, CSRF, Caching & Rate Limiting...');
+  const { scoreRecipeForUser, selectTopScoredRecipes } = await import('./server/services/recipeScorer.js');
+  const { listAllRecipesFromDb } = await import('./server/models/recipeModel.js');
+  const { validatePasswordStrength } = await import('./server/routes/authRoutes.js');
+
+  assert(validatePasswordStrength('weak') !== null, 'Weak password must fail');
+  assert(validatePasswordStrength('StrongPass1') === null, 'Valid password must pass');
+
+  const upgradeDb = initDb(':memory:');
+  const seededRecipes = listAllRecipesFromDb(upgradeDb);
+  assert(seededRecipes.length === 115, `Expected 115 seeded recipes in SQLite, got ${seededRecipes.length}`);
+
+  // Scorer unit tests: vegetarian + feedback boost/dislike penalty
+  const vegTop10 = selectTopScoredRecipes(seededRecipes, {
+    preferences: { diet: 'Vegetarian', spiceLevel: 'Medium', cookingTime: '20 - 30 minutes', allergies: 'None' },
+    feedback: { liked: [{ title: 'Aloo Zeera', tags: ['potato', 'cumin'] }], disliked: [{ title: 'Palak Paneer', tags: ['spinach'] }] },
+    freeText: 'aloo',
+    limit: 10,
+  });
+  assert(vegTop10.length === 10, 'Expected top 10 scored recipes');
+  assert(vegTop10.every((r) => r.diet === 'Vegetarian' || r.diet === 'Vegan'), 'Scorer violated Vegetarian filter');
+  const biryaniObj = seededRecipes.find((r) => r.recipe_name === 'Chicken Biryani');
+  assert(scoreRecipeForUser(biryaniObj, { diet: 'Vegan' }) === -Infinity, 'Vegan must reject Chicken Biryani');
+
+  // Full Auth, CSRF, Profile, History, Favorites, Rate Limit & Cache via Express app
+  const upgradeApp = createApp({
+    getDb: () => upgradeDb,
+    recommendRateMax: 3,
+    retrieveRecipes: async () => ({
+      retrievalFallback: false,
+      tier: 'a_all_filters',
+      hits: seededRecipes.slice(0, 10),
+    }),
+    generateText: async () => JSON.stringify({
+      recommendations: [
+        {
+          title: 'Chicken Karahi Special',
+          sourceRecipeId: seededRecipes[3].id,
+          basedOn: seededRecipes[3].recipe_name,
+          ingredients: [{ item: 'Chicken', qty: '500', unit: 'g' }],
+          steps: ['Cook chicken with tomatoes'],
+          timeMinutes: 30,
+          calories: 500,
+          whyRecommended: LONG_WHY,
+        },
+        {
+          title: 'Dal Tadka Bowl',
+          sourceRecipeId: seededRecipes[4].id,
+          basedOn: seededRecipes[4].recipe_name,
+          ingredients: [{ item: 'Yellow Moong Dal', qty: '1', unit: 'cup' }],
+          steps: ['Simmer dal'],
+          timeMinutes: 25,
+          calories: 360,
+          whyRecommended: LONG_WHY,
+        },
+        {
+          title: 'Quick Aloo Gobi',
+          sourceRecipeId: seededRecipes[5].id,
+          basedOn: seededRecipes[5].recipe_name,
+          ingredients: [{ item: 'Potatoes', qty: '3', unit: 'medium' }],
+          steps: ['Cook aloo and gobi'],
+          timeMinutes: 25,
+          calories: 280,
+          whyRecommended: LONG_WHY,
+        },
+      ],
+    }),
+  });
+
+  // Register user
+  const regRes = await invokeApp(upgradeApp, {
+    url: '/api/auth/register',
+    body: { name: 'Aima Test', email: 'aima@example.com', password: 'Password123', confirmPassword: 'Password123' },
+  });
+  assert(regRes.status === 201 && regRes.body.token && regRes.body.csrfToken, 'Registration failed');
+  const authToken = regRes.body.token;
+  const csrfToken = regRes.body.csrfToken;
+
+  // Weak password rejected
+  const badReg = await invokeApp(upgradeApp, {
+    url: '/api/auth/register',
+    body: { name: 'Bad', email: 'bad@example.com', password: '123', confirmPassword: '123' },
+  });
+  assert(badReg.status === 400, 'Expected 400 on weak password');
+
+  // Cookie-authenticated mutation without CSRF header must be 403
+  const csrfFail = await invokeApp(upgradeApp, {
+    url: '/api/profile',
+    method: 'PUT',
+    headers: { cookie: `recs_auth=${encodeURIComponent(authToken)}; recs_csrf=${encodeURIComponent(csrfToken)}` },
+    body: { onboardingCompleted: true },
+  });
+  assert(csrfFail.status === 403, `Expected 403 on missing CSRF header, got ${csrfFail.status}`);
+
+  // Valid CSRF + cookie updates onboarding & preferences
+  const profOk = await invokeApp(upgradeApp, {
+    url: '/api/profile',
+    method: 'PUT',
+    headers: {
+      cookie: `recs_auth=${encodeURIComponent(authToken)}; recs_csrf=${encodeURIComponent(csrfToken)}`,
+      'x-csrf-token': csrfToken,
+    },
+    body: {
+      onboardingCompleted: true,
+      preferences: { food: { diet: 'Halal', spiceLevel: 'Hot' }, travel: { interests: ['mountains', 'food'] } },
+    },
+  });
+  assert(profOk.status === 200 && profOk.body.user.onboardingCompleted === true, 'Profile update failed');
+
+  // Forgot password + reset password flow
+  const forgotRes = await invokeApp(upgradeApp, {
+    url: '/api/auth/forgot-password',
+    body: { email: 'aima@example.com' },
+  });
+  assert(forgotRes.status === 200 && forgotRes.body.mockResetToken, 'Forgot password mock token missing');
+  const resetRes = await invokeApp(upgradeApp, {
+    url: '/api/auth/reset-password',
+    body: { token: forgotRes.body.mockResetToken, password: 'NewPassword123', confirmPassword: 'NewPassword123' },
+  });
+  assert(resetRes.status === 200, 'Reset password failed');
+
+  // Login with new password
+  const loginRes = await invokeApp(upgradeApp, {
+    url: '/api/auth/login',
+    body: { email: 'aima@example.com', password: 'NewPassword123', rememberMe: true },
+  });
+  assert(loginRes.status === 200 && loginRes.body.token, 'Login after reset failed');
+
+  // Identical recommendation request hits cache on 2nd call, then rate limiter triggers 429 on 4th call
+  const rec1 = await invokeApp(upgradeApp, {
+    url: '/api/recommend',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { category: 'recipes', freeText: 'chicken' },
+  });
+  assert(rec1.status === 200 && rec1.body.historyId, 'Recommend #1 failed');
+  const rec2 = await invokeApp(upgradeApp, {
+    url: '/api/recommend',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { category: 'recipes', freeText: 'chicken' },
+  });
+  assert(rec2.status === 200 && rec2.body.cached === true, 'Expected cached=true on identical request');
+  await invokeApp(upgradeApp, {
+    url: '/api/recommend',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { category: 'recipes', freeText: 'chicken', forceRefresh: true },
+  });
+  const rec4 = await invokeApp(upgradeApp, {
+    url: '/api/recommend',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { category: 'recipes', freeText: 'chicken' },
+  });
+  assert(rec4.status === 429, `Expected 429 rate limit on 4th request, got ${rec4.status}`);
+
+  // Dashboard analytics reflect history
+  const dashRes = await invokeApp(upgradeApp, {
+    url: '/api/dashboard',
+    method: 'GET',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+  });
+  assert(dashRes.status === 200 && dashRes.body.stats.totalRecommendations === 3, 'Dashboard stats mismatch');
+  console.log('✓ Phase 12 Auth, Onboarding/Profile, Scorer, CSRF, Caching & Rate Limiting passed.');
 
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }

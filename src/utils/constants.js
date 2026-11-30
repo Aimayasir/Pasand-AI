@@ -3,6 +3,7 @@ export const DEFAULT_PREFERENCES = {
     diet: 'Any Diet',
     cuisine: 'Pakistani & South Asian',
     cookingTime: '20 - 30 minutes',
+    spiceLevel: 'Medium',
     allergies: 'None',
     budget: 'Moderate (Rs)',
   },
@@ -13,6 +14,7 @@ export const DEFAULT_PREFERENCES = {
     budget: 'Mid-range (Rs)',
     season: 'Pakistan Season',
     colors: 'Neutral & Earth Tones',
+    size: 'M',
   },
   travel: {
     tripScope: 'Domestic',
@@ -20,12 +22,14 @@ export const DEFAULT_PREFERENCES = {
     budget: 'Mid-range (Rs)',
     days: '5 - 7 Days (1 Week)',
     travelStyle: 'Family Friendly (All Ages)',
+    interests: 'mountains',
   },
 };
 
 export const PREFERENCE_OPTIONS = {
   recipes: {
     diet: ['Any Diet', 'Vegetarian', 'Vegan', 'Keto / Low-Carb', 'Paleo', 'Pescatarian', 'Halal', 'High-Protein'],
+    spiceLevel: ['Mild', 'Medium', 'Hot'],
     cuisine: [
       'Pakistani & South Asian',
       'Punjabi',
@@ -48,6 +52,10 @@ export const PREFERENCE_OPTIONS = {
   fashion: {
     audience: ['Women', 'Men'],
     style: [
+      'Casual',
+      'Formal',
+      'Traditional',
+      'Street',
       'Modern Eastern & Smart Casual',
       'Traditional Shalwar Kameez',
       'Kurta & Eastern Contemporary',
@@ -79,6 +87,7 @@ export const PREFERENCE_OPTIONS = {
       'Bold & Vibrant Statement',
       'Deep Jewel Tones (Emerald, Burgundy, Navy)',
     ],
+    size: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   },
   travel: {
     tripScope: ['Domestic', 'International'],
@@ -122,5 +131,24 @@ export const PREFERENCE_OPTIONS = {
       'Active & Thrill Seeking',
       'Foodie & Culinary Crawl',
     ],
+    interests: ['mountains', 'cities', 'beaches', 'heritage', 'food'],
+  },
+};
+
+export const CATEGORY_IMAGES = {
+  recipes: {
+    src: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=75',
+    alt: 'Traditional Pakistani dishes served warm',
+    gradient: 'from-amber-500/20 via-orange-500/10 to-rose-500/20',
+  },
+  fashion: {
+    src: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=75',
+    alt: 'Curated eastern and contemporary fashion wardrobe',
+    gradient: 'from-rose-500/20 via-fuchsia-500/10 to-indigo-500/20',
+  },
+  travel: {
+    src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=75',
+    alt: 'Scenic northern mountain peaks and travel destinations',
+    gradient: 'from-sky-500/20 via-cyan-500/10 to-indigo-500/20',
   },
 };

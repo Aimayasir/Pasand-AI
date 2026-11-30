@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import express from 'express';
+import { getDb as defaultGetDb } from './config/db.js';
 import { generateText, scrubKey } from './llm.js';
 import {
   buildSystemPrompt,
@@ -21,11 +22,37 @@ import {
   tasteProfileSchema,
   VALID_CATEGORIES,
 } from './schemas.js';
-import { retrieveRecipes } from './rag/recipes.js';
+import { isCuisineOutOfDataset, retrieveRecipes } from './rag/recipes.js';
 import { recipeViolatesDietaryRules } from './rag/diet.js';
 import { computeRecipeCost } from './rag/cost.js';
+import { createRequireAuth } from './middleware/auth.js';
+import { requireCsrf } from './middleware/csrf.js';
+import { createRateLimiter } from './middleware/rateLimit.js';
+import { sanitizeBodyMiddleware } from './middleware/sanitize.js';
+import { createAuthRouter } from './routes/authRoutes.js';
+import { createProfileRouter } from './routes/profileRoutes.js';
+import { createDashboardRouter } from './routes/dashboardRoutes.js';
+import { createRecipesRouter } from './routes/recipesRoutes.js';
+import { createFavoritesRouter } from './routes/favoritesRoutes.js';
+import { createHistoryRouter } from './routes/historyRoutes.js';
+import { createShoppingListRouter } from './routes/shoppingListRoutes.js';
+import { createFeedbackRouter } from './routes/feedbackRoutes.js';
+import { getPreferencesByUserId } from './models/preferencesModel.js';
+import { listAllRecipesFromDb } from './models/recipeModel.js';
+import { addHistoryEntry } from './models/historyModel.js';
+import { listAllFeedbackForUser, listFeedbackByCategory } from './models/feedbackModel.js';
+import { getSavedRecommendationsForTaste } from './models/tasteHelper.js';
+import {
+  buildLocalRecipeFallback,
+  selectTopScoredRecipes,
+} from './services/recipeScorer.js';
+import { FALLBACK_FASHION, FALLBACK_TRAVEL } from './services/fallbackData.js';
+import { buildGeminiResponseSchema } from './services/geminiSchemas.js';
 
 const PORT = Number(process.env.PORT) || 3001;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DIST_DIR = path.resolve(__dirname, '../dist');
+const RECOMMEND_CACHE_TTL_MS = 5 * 60 * 1000;
 
 const KNOWN_FALLBACK_REASONS = new Set([
   'index_missing',
@@ -102,6 +129,54 @@ function normalizeFeedbackPayload(feedback) {
   };
 }
 
+function mergeFeedback(dbFeedback = { liked: [], disliked: [] }, bodyFeedback = { liked: [], disliked: [] }) {
+  const mergeLists = (a, b) => {
+    const map = new Map();
+    for (const item of [...(a || []), ...(b || [])]) {
+      if (!item?.title) continue;
+      map.set(item.title.toLowerCase(), item);
+    }
+    return [...map.values()].slice(-10);
+  };
+  return {
+    liked: mergeLists(dbFeedback.liked, bodyFeedback.liked),
+    disliked: mergeLists(dbFeedback.disliked, bodyFeedback.disliked),
+  };
+}
+
+function mergeUserPreferences(category, savedPrefs, reqPrefs = {}) {
+  if (!savedPrefs) return reqPrefs || {};
+  if (category === 'recipes') {
+    return {
+      diet: savedPrefs.food?.diet,
+      spiceLevel: savedPrefs.food?.spiceLevel,
+      allergies: savedPrefs.food?.allergies,
+      cookingTime: savedPrefs.food?.cookingTime,
+      ...reqPrefs,
+    };
+  }
+  if (category === 'fashion') {
+    return {
+      style: savedPrefs.fashion?.style,
+      colors: savedPrefs.fashion?.colors,
+      size: savedPrefs.fashion?.size,
+      budget: savedPrefs.fashion?.budget,
+      ...reqPrefs,
+    };
+  }
+  if (category === 'travel') {
+    return {
+      budget: savedPrefs.travel?.budget,
+      days: savedPrefs.travel?.days,
+      interests: Array.isArray(savedPrefs.travel?.interests)
+        ? savedPrefs.travel.interests.join(', ')
+        : savedPrefs.travel?.interests,
+      ...reqPrefs,
+    };
+  }
+  return reqPrefs || {};
+}
+
 function normalizeTasteItems(list) {
   if (!Array.isArray(list)) return [];
   return list
@@ -128,10 +203,10 @@ function normalizeTasteItems(list) {
     .slice(0, 30);
 }
 
-async function generateWithSchema({ system, user, schema, repairBuilder }, deps = {}) {
+async function generateWithSchema({ system, user, schema, responseSchema, repairBuilder }, deps = {}) {
   const genText = deps.generateText || generateText;
 
-  let rawText = await genText({ system, user });
+  let rawText = await genText({ system, user, responseSchema });
   let parsed = null;
   let firstParseError = 'Could not parse JSON.';
   try {
@@ -157,7 +232,7 @@ async function generateWithSchema({ system, user, schema, repairBuilder }, deps 
     zodError,
   });
 
-  rawText = await genText({ system, user: repairUser });
+  rawText = await genText({ system, user: repairUser, responseSchema });
   let repairedParsed = null;
   let repairParseError = null;
   try {
@@ -199,31 +274,54 @@ function applyRecipeCosts(recommendations, { rag = false } = {}) {
 }
 
 export async function generateValidatedRecommendations(
-  { category, preferences, freeText, feedback, requestId = null },
+  { category, preferences, freeText, feedback, requestId = null, dbRecipes = null },
   deps = {}
 ) {
   if (category !== 'recipes') {
     const schema = schemaForCategory(category);
+    const responseSchema = buildGeminiResponseSchema(category, { rag: false });
     const system = buildSystemPrompt(category);
     const user = buildUserPrompt({ category, preferences, freeText, feedback });
-    return {
-      ...(await generateWithSchema(
+
+    try {
+      const data = await generateWithSchema(
         {
           system,
           user,
           schema,
+          responseSchema,
           repairBuilder: ({ invalidText, zodError }) =>
             buildRepairPrompt({ category, invalidText, zodError, rag: false }),
         },
         deps
-      )),
-      retrievalFallback: false,
-      retrievalCount: 0,
-      retrievalFallbackReason: null,
-    };
+      );
+      return {
+        ...data,
+        retrievalFallback: false,
+        retrievalCount: 0,
+        retrievalFallbackReason: null,
+        fallbackFromLocal: false,
+        llmErrorWarning: null,
+      };
+    } catch (llmError) {
+      if (deps.throwOnLlmError) throw llmError;
+      const safeMsg = scrubKey(llmError?.message || 'Gemini is temporarily unavailable.');
+      console.warn(
+        JSON.stringify({ event: 'llm_local_fallback', requestId, category, message: safeMsg })
+      );
+      const localCards = category === 'fashion' ? FALLBACK_FASHION : FALLBACK_TRAVEL;
+      return {
+        recommendations: localCards,
+        retrievalFallback: true,
+        retrievalCount: 0,
+        retrievalFallbackReason: 'llm_unavailable',
+        fallbackFromLocal: true,
+        llmErrorWarning: `${safeMsg} Showing curated local suggestions.`,
+      };
+    }
   }
 
-  // Recipes: try RAG first; ANY retrieval error logs a scrubbed reason and falls back cleanly.
+  // Recipes: try vector/hybrid RAG first, then deterministic SQLite top-10 scorer if embedding fails.
   const retrieve = deps.retrieveRecipes || retrieveRecipes;
   let retrieval = { hits: [], retrievalFallback: true, reason: 'no_hits' };
 
@@ -248,65 +346,186 @@ export async function generateValidatedRecommendations(
     };
   }
 
+  // If vector/index retrieval failed (not cuisine/diet impossible) and SQLite recipes are available,
+  // score top-10 locally so Gemini stays grounded in the Pakistani recipe dataset!
+  if (
+    retrieval.retrievalFallback &&
+    Array.isArray(dbRecipes) &&
+    dbRecipes.length > 0 &&
+    !isCuisineOutOfDataset(preferences?.cuisine) &&
+    ['index_missing', 'index_model_mismatch', 'index_stale', 'embed_failed'].includes(retrieval.reason)
+  ) {
+    const scoredTop10 = selectTopScoredRecipes(dbRecipes, {
+      preferences,
+      feedback,
+      freeText,
+      limit: 10,
+    });
+    if (scoredTop10.length > 0) {
+      retrieval = {
+        hits: scoredTop10,
+        retrievalFallback: false,
+        reason: null,
+        tier: 'sqlite_scorer_top10',
+      };
+    }
+  }
+
   let fallbackReason = normalizeFallbackReason(retrieval.reason, false);
 
   if (!retrieval.retrievalFallback && Array.isArray(retrieval.hits) && retrieval.hits.length > 0) {
+    const top10 = retrieval.hits.slice(0, 10);
     const schema = schemaForCategory('recipes', { rag: true });
+    const responseSchema = buildGeminiResponseSchema('recipes', { rag: true });
     const system = buildRecipesRagSystemPrompt();
     const user = buildRecipesRagUserPrompt({
       preferences,
       freeText,
       feedback,
-      contextRecipes: retrieval.hits,
+      contextRecipes: top10,
     });
-    let data = await generateWithSchema(
+
+    try {
+      let data = await generateWithSchema(
+        {
+          system,
+          user,
+          schema,
+          responseSchema,
+          repairBuilder: ({ invalidText, zodError }) =>
+            buildRepairPrompt({ category: 'recipes', invalidText, zodError, rag: true }),
+        },
+        deps
+      );
+
+      const byId = new Map(top10.map((h) => [h.id, h]));
+      const allowedIds = [...byId.keys()];
+      let badIds = data.recommendations
+        .map((r) => r.sourceRecipeId)
+        .filter((id) => !byId.has(id));
+
+      if (badIds.length > 0) {
+        const genText = deps.generateText || generateText;
+        try {
+          const repairedRaw = await genText({
+            system,
+            user: buildSourceIdRepairPrompt({
+              invalidText: JSON.stringify(data).slice(0, 6000),
+              allowedIds,
+              badIds,
+            }),
+            responseSchema,
+          });
+          const repairedParsed = schema.safeParse(extractJson(repairedRaw));
+          if (repairedParsed.success) {
+            data = repairedParsed.data;
+            badIds = data.recommendations
+              .map((r) => r.sourceRecipeId)
+              .filter((id) => !byId.has(id));
+          }
+        } catch {
+          // Invalid IDs will be dropped below.
+        }
+      }
+
+      const validIdRecs = data.recommendations.filter((rec) => byId.has(rec.sourceRecipeId));
+      const safeRecs = validIdRecs.filter((rec) => {
+        const check = recipeViolatesDietaryRules(rec.ingredients, preferences);
+        if (check.violated) {
+          console.warn(
+            JSON.stringify({
+              event: 'rag_diet_postcheck_drop',
+              requestId,
+              title: rec.title,
+              reason: check.reason,
+            })
+          );
+          return false;
+        }
+        return true;
+      });
+
+      if (safeRecs.length > 0) {
+        const recommendations = applyRecipeCosts(
+          safeRecs.map((rec) => {
+            const source = byId.get(rec.sourceRecipeId);
+            return {
+              ...rec,
+              basedOn: source?.recipe_name || rec.basedOn || rec.title,
+              sourceRecipeId: rec.sourceRecipeId,
+              source: source?.source || null,
+              servings: source?.servings || 4,
+            };
+          }),
+          { rag: true }
+        );
+
+        return {
+          recommendations,
+          retrievalFallback: false,
+          retrievalCount: top10.length,
+          retrievalTier: retrieval.tier || null,
+          retrievalFallbackReason: null,
+          fallbackFromLocal: false,
+          llmErrorWarning: null,
+        };
+      }
+
+      fallbackReason = 'no_hits';
+    } catch (llmError) {
+      if (deps.throwOnLlmError) throw llmError;
+      const safeMsg = scrubKey(llmError?.message || 'Gemini is temporarily unavailable.');
+      console.warn(
+        JSON.stringify({ event: 'rag_llm_local_fallback', requestId, message: safeMsg })
+      );
+      const localCards = buildLocalRecipeFallback(top10, {
+        preferences,
+        feedback,
+        freeText,
+        count: 3,
+      });
+      return {
+        recommendations: localCards,
+        retrievalFallback: false,
+        retrievalCount: top10.length,
+        retrievalTier: 'local_dataset_fallback',
+        retrievalFallbackReason: null,
+        fallbackFromLocal: true,
+        llmErrorWarning: `${safeMsg} Showing top matching recipes from our dataset.`,
+      };
+    }
+  }
+
+  // Plain LLM fallback (e.g. cuisine_out_of_dataset, hard_filter_empty, low_similarity)
+  const schema = schemaForCategory('recipes', { rag: false });
+  const responseSchema = buildGeminiResponseSchema('recipes', { rag: false });
+  const system = buildSystemPrompt('recipes');
+  const user = buildUserPrompt({
+    category: 'recipes',
+    preferences,
+    freeText,
+    feedback,
+  });
+
+  try {
+    const data = await generateWithSchema(
       {
         system,
         user,
         schema,
+        responseSchema,
         repairBuilder: ({ invalidText, zodError }) =>
-          buildRepairPrompt({ category: 'recipes', invalidText, zodError, rag: true }),
+          buildRepairPrompt({ category: 'recipes', invalidText, zodError, rag: false }),
       },
       deps
     );
 
-    const byId = new Map(retrieval.hits.map((h) => [h.id, h]));
-    const allowedIds = [...byId.keys()];
-    let badIds = data.recommendations
-      .map((r) => r.sourceRecipeId)
-      .filter((id) => !byId.has(id));
-
-    // Reject/repair outputs with an unknown sourceRecipeId.
-    if (badIds.length > 0) {
-      const genText = deps.generateText || generateText;
-      try {
-        const repairedRaw = await genText({
-          system,
-          user: buildSourceIdRepairPrompt({
-            invalidText: JSON.stringify(data).slice(0, 6000),
-            allowedIds,
-            badIds,
-          }),
-        });
-        const repairedParsed = schema.safeParse(extractJson(repairedRaw));
-        if (repairedParsed.success) {
-          data = repairedParsed.data;
-          badIds = data.recommendations
-            .map((r) => r.sourceRecipeId)
-            .filter((id) => !byId.has(id));
-        }
-      } catch {
-        // Keep data; invalid sourceRecipeIds will be dropped below.
-      }
-    }
-
-    const validIdRecs = data.recommendations.filter((rec) => byId.has(rec.sourceRecipeId));
-    const safeRecs = validIdRecs.filter((rec) => {
+    const safeFallbackRecs = data.recommendations.filter((rec) => {
       const check = recipeViolatesDietaryRules(rec.ingredients, preferences);
       if (check.violated) {
         console.warn(
           JSON.stringify({
-            event: 'rag_diet_postcheck_drop',
+            event: 'fallback_diet_postcheck_drop',
             requestId,
             title: rec.title,
             reason: check.reason,
@@ -317,85 +536,40 @@ export async function generateValidatedRecommendations(
       return true;
     });
 
-    if (safeRecs.length > 0) {
-      // Attach basedOn & source from corpus; always compute cost in code.
-      const recommendations = applyRecipeCosts(
-        safeRecs.map((rec) => {
-          const source = byId.get(rec.sourceRecipeId);
-          return {
-            ...rec,
-            basedOn: source?.recipe_name || rec.basedOn || rec.title,
-            sourceRecipeId: rec.sourceRecipeId,
-            source: source?.source || null,
-            servings: source?.servings || null,
-          };
-        }),
-        { rag: true }
-      );
-
-      return {
-        recommendations,
-        retrievalFallback: false,
-        retrievalCount: retrieval.hits.length,
-        retrievalTier: retrieval.tier || null,
-        retrievalFallbackReason: null,
-      };
+    return {
+      ...data,
+      recommendations: safeFallbackRecs.length > 0 ? safeFallbackRecs : data.recommendations,
+      retrievalFallback: true,
+      retrievalFallbackReason: fallbackReason,
+      retrievalCount: 0,
+      retrievalTier: retrieval.tier || null,
+      fallbackFromLocal: false,
+      llmErrorWarning: null,
+    };
+  } catch (llmError) {
+    if (deps.throwOnLlmError) throw llmError;
+    const safeMsg = scrubKey(llmError?.message || 'Gemini is temporarily unavailable.');
+    if (Array.isArray(dbRecipes) && dbRecipes.length > 0) {
+      const localCards = buildLocalRecipeFallback(dbRecipes, {
+        preferences,
+        feedback,
+        freeText,
+        count: 3,
+      });
+      if (localCards.length > 0) {
+        return {
+          recommendations: localCards,
+          retrievalFallback: true,
+          retrievalFallbackReason: fallbackReason,
+          retrievalCount: localCards.length,
+          retrievalTier: 'local_dataset_fallback',
+          fallbackFromLocal: true,
+          llmErrorWarning: `${safeMsg} Showing closest matches from our local dataset.`,
+        };
+      }
     }
-
-    console.warn(
-      JSON.stringify({
-        event: 'rag_postcheck_fallback',
-        requestId,
-        badIdCount: badIds.length,
-        validIdCount: validIdRecs.length,
-      })
-    );
-    fallbackReason = 'no_hits';
+    throw llmError;
   }
-
-  const schema = schemaForCategory('recipes', { rag: false });
-  const system = buildSystemPrompt('recipes');
-  const user = buildUserPrompt({
-    category: 'recipes',
-    preferences,
-    freeText,
-    feedback,
-  });
-  const data = await generateWithSchema(
-    {
-      system,
-      user,
-      schema,
-      repairBuilder: ({ invalidText, zodError }) =>
-        buildRepairPrompt({ category: 'recipes', invalidText, zodError, rag: false }),
-    },
-    deps
-  );
-
-  const safeFallbackRecs = data.recommendations.filter((rec) => {
-    const check = recipeViolatesDietaryRules(rec.ingredients, preferences);
-    if (check.violated) {
-      console.warn(
-        JSON.stringify({
-          event: 'fallback_diet_postcheck_drop',
-          requestId,
-          title: rec.title,
-          reason: check.reason,
-        })
-      );
-      return false;
-    }
-    return true;
-  });
-
-  return {
-    ...data,
-    recommendations: safeFallbackRecs.length > 0 ? safeFallbackRecs : data.recommendations,
-    retrievalFallback: true,
-    retrievalFallbackReason: fallbackReason,
-    retrievalCount: 0,
-    retrievalTier: retrieval.tier || null,
-  };
 }
 
 async function generateTasteProfile({ liked, disliked, saved }, deps = {}) {
@@ -446,18 +620,48 @@ function sendError(res, error, fallbackMessage, requestId = null) {
 
 export function createApp(deps = {}) {
   const app = express();
+  const getDb = deps.getDb || defaultGetDb;
+  const requireAuth = createRequireAuth(getDb);
+  const recommendCache = new Map();
+
+  const authRateLimiter = createRateLimiter({
+    windowMs: 60_000,
+    max: deps.authRateMax || 30,
+    message: 'Too many authentication attempts. Please wait a minute and try again.',
+  });
+
+  const recommendRateLimiter = createRateLimiter({
+    windowMs: 60_000,
+    max: deps.recommendRateMax || 20,
+    message: 'Rate limit reached on recommendations. Please wait a moment before trying again.',
+  });
+
   app.use(express.json({ limit: '1mb' }));
+  app.use(sanitizeBodyMiddleware);
+  app.use(requireCsrf);
 
   app.get('/api/health', (_req, res) => {
+    // Ensure DB initializes cleanly on health check
+    getDb();
     res.json({ ok: true });
   });
 
-  app.post('/api/recommend', async (req, res) => {
+  // Auth & User management
+  app.use('/api/auth', createAuthRouter({ getDb, requireAuth, authRateLimiter }));
+  app.use('/api/profile', createProfileRouter({ getDb, requireAuth }));
+  app.use('/api/dashboard', createDashboardRouter({ getDb, requireAuth }));
+  app.use('/api/recipes', createRecipesRouter({ getDb, requireAuth }));
+  app.use('/api/favorites', createFavoritesRouter({ getDb, requireAuth }));
+  app.use('/api/history', createHistoryRouter({ getDb, requireAuth }));
+  app.use('/api/shopping-list', createShoppingListRouter({ getDb, requireAuth }));
+  app.use('/api/feedback', createFeedbackRouter({ getDb, requireAuth }));
+
+  app.post('/api/recommend', requireAuth, recommendRateLimiter, async (req, res) => {
     const startedAt = Date.now();
     const requestId = String(req.headers['x-request-id'] || '').trim() || crypto.randomUUID();
     res.setHeader('X-Request-Id', requestId);
 
-    const { category, preferences, freeText, feedback } = req.body || {};
+    const { category, preferences, freeText, feedback, forceRefresh = false } = req.body || {};
 
     try {
       if (!VALID_CATEGORIES.includes(category)) {
@@ -479,16 +683,82 @@ export function createApp(deps = {}) {
         return res.status(400).json({ error: 'feedback must be an object with liked and disliked arrays.', requestId });
       }
 
+      const db = getDb();
+      const savedPrefs = getPreferencesByUserId(db, req.user.id);
+      const effectivePrefs = mergeUserPreferences(category, savedPrefs, preferences || {});
+      const dbFeedback = listFeedbackByCategory(db, req.user.id, category);
+      const effectiveFeedback = mergeFeedback(dbFeedback, normalizeFeedbackPayload(feedback));
+      const cleanFreeText = String(freeText || '').trim();
+
+      const cacheKey = crypto
+        .createHash('sha256')
+        .update(
+          JSON.stringify({
+            userId: req.user.id,
+            category,
+            effectivePrefs,
+            cleanFreeText,
+            effectiveFeedback,
+          })
+        )
+        .digest('hex');
+
+      const cached = !forceRefresh ? recommendCache.get(cacheKey) : null;
+      if (cached && cached.expiresAt > Date.now()) {
+        const entry = addHistoryEntry(db, {
+          userId: req.user.id,
+          category,
+          preferences: effectivePrefs,
+          freeText: cleanFreeText,
+          recommendations: cached.data.recommendations,
+          retrievalFallback: cached.data.retrievalFallback,
+          retrievalFallbackReason: cached.data.retrievalFallbackReason,
+        });
+        console.log(
+          JSON.stringify({
+            event: 'recommend',
+            requestId,
+            category,
+            status: 200,
+            cached: true,
+            retrievalHits: cached.data.retrievalCount ?? 0,
+            retrievalFallback: Boolean(cached.data.retrievalFallback),
+            fallbackReason: cached.data.retrievalFallbackReason ?? null,
+            latencyMs: Date.now() - startedAt,
+          })
+        );
+        return res.json({ ...cached.data, cached: true, historyId: entry.id });
+      }
+
+      const dbRecipes = category === 'recipes' ? listAllRecipesFromDb(db) : null;
       const data = await generateValidatedRecommendations(
         {
           category,
-          preferences: preferences || {},
-          freeText: freeText || '',
-          feedback: normalizeFeedbackPayload(feedback),
+          preferences: effectivePrefs,
+          freeText: cleanFreeText,
+          feedback: effectiveFeedback,
           requestId,
+          dbRecipes,
         },
         deps
       );
+
+      if (!data.fallbackFromLocal) {
+        recommendCache.set(cacheKey, {
+          data,
+          expiresAt: Date.now() + RECOMMEND_CACHE_TTL_MS,
+        });
+      }
+
+      const historyEntry = addHistoryEntry(db, {
+        userId: req.user.id,
+        category,
+        preferences: effectivePrefs,
+        freeText: cleanFreeText,
+        recommendations: data.recommendations,
+        retrievalFallback: data.retrievalFallback,
+        retrievalFallbackReason: data.retrievalFallbackReason,
+      });
 
       console.log(
         JSON.stringify({
@@ -496,14 +766,16 @@ export function createApp(deps = {}) {
           requestId,
           category,
           status: 200,
+          cached: false,
           retrievalHits: data.retrievalCount ?? 0,
           retrievalFallback: Boolean(data.retrievalFallback),
           fallbackReason: data.retrievalFallbackReason ?? null,
+          fallbackFromLocal: Boolean(data.fallbackFromLocal),
           latencyMs: Date.now() - startedAt,
         })
       );
 
-      return res.json(data);
+      return res.json({ ...data, historyId: historyEntry.id });
     } catch (error) {
       console.warn(
         JSON.stringify({
@@ -527,17 +799,20 @@ export function createApp(deps = {}) {
     }
   });
 
-  app.post('/api/taste-profile', async (req, res) => {
+  app.post('/api/taste-profile', requireAuth, async (req, res) => {
     const requestId = String(req.headers['x-request-id'] || '').trim() || crypto.randomUUID();
     res.setHeader('X-Request-Id', requestId);
 
     try {
-      const { liked, disliked, saved } = req.body || {};
+      const db = getDb();
+      const body = req.body || {};
+      const dbFb = listAllFeedbackForUser(db, req.user.id);
+      const dbSaved = getSavedRecommendationsForTaste(db, req.user.id);
 
       const payload = {
-        liked: normalizeTasteItems(liked),
-        disliked: normalizeTasteItems(disliked),
-        saved: normalizeTasteItems(saved),
+        liked: normalizeTasteItems([...(dbFb.liked || []), ...(body.liked || [])]),
+        disliked: normalizeTasteItems([...(dbFb.disliked || []), ...(body.disliked || [])]),
+        saved: normalizeTasteItems([...dbSaved, ...(body.saved || [])]),
       };
 
       if (payload.liked.length + payload.disliked.length + payload.saved.length === 0) {
@@ -559,7 +834,15 @@ export function createApp(deps = {}) {
     }
   });
 
-  // Clean JSON error for malformed request JSON bodies or unhandled middleware errors.
+  // Serve built Vite SPA in production when dist/ exists
+  if (process.env.NODE_ENV === 'production' && fs.existsSync(DIST_DIR)) {
+    app.use(express.static(DIST_DIR));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api/')) return next();
+      return res.sendFile(path.join(DIST_DIR, 'index.html'));
+    });
+  }
+
   app.use((err, _req, res, _next) => {
     if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
       return res.status(400).json({ error: 'Invalid JSON request body.' });
@@ -584,6 +867,7 @@ function isMainModule() {
 }
 
 if (isMainModule()) {
+  defaultGetDb();
   app.listen(PORT, () => {
     console.log(`AI recommender server listening on http://localhost:${PORT}`);
   });

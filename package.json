@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "start": "node scripts/start-all.js",
     "dev": "vite",
     "dev:server": "npm run dev --prefix server",
     "dev:client": "vite",
@@ -19,6 +20,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "chart.js": "^4.6.2",
     "lucide-react": "^1.61.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

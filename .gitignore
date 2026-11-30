@@ -30,3 +30,8 @@ dist-ssr
 
 # Recipe embedding index (rebuild with npm run build:index; ~1 min)
 data/recipes.index.json
+
+# SQLite database
+data/app.db
+data/app.db-shm
+data/app.db-wal

@@ -29,7 +29,7 @@ export function getRetrievalConfig() {
   const minScore = Number(process.env.RAG_MIN_SCORE);
   const hybridEnv = String(process.env.RAG_HYBRID ?? 'true').toLowerCase();
   return {
-    topK: Number.isFinite(topK) && topK > 0 ? Math.round(topK) : 8,
+    topK: Number.isFinite(topK) && topK > 0 ? Math.round(topK) : 10,
     minK: 5,
     minScore: Number.isFinite(minScore) && minScore >= 0 ? minScore : 0.71,
     hybrid: hybridEnv !== 'false' && hybridEnv !== '0',
