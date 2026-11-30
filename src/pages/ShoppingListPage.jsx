@@ -12,7 +12,7 @@ export default function ShoppingListPage() {
   const loadList = async () => {
     try {
       const data = await apiRequest('/api/shopping-list');
-      setItems(data || []);
+      setItems(Array.isArray(data) ? data : data?.items || []);
     } catch (err) {
       error(err.message || 'Could not load shopping list.');
     } finally {
@@ -31,9 +31,12 @@ export default function ShoppingListPage() {
     try {
       const res = await apiRequest('/api/shopping-list', {
         method: 'POST',
-        body: JSON.stringify({ item_name: newItemName.trim() }),
+        body: JSON.stringify({
+          recipeTitle: 'Manual',
+          items: [{ name: newItemName.trim(), quantity: '' }],
+        }),
       });
-      setItems((prev) => [res.item, ...prev]);
+      setItems(Array.isArray(res) ? res : res?.items || []);
       setNewItemName('');
       success('Item added to shopping list!');
     } catch (err) {
@@ -44,13 +47,17 @@ export default function ShoppingListPage() {
   const handleToggle = async (item) => {
     const newChecked = !item.checked;
     try {
-      await apiRequest(`/api/shopping-list/${item.id}`, {
+      const res = await apiRequest(`/api/shopping-list/${item.id}`, {
         method: 'PATCH',
         body: JSON.stringify({ checked: newChecked }),
       });
-      setItems((prev) =>
-        prev.map((i) => (i.id === item.id ? { ...i, checked: newChecked ? 1 : 0 } : i))
-      );
+      if (Array.isArray(res?.items)) {
+        setItems(res.items);
+      } else {
+        setItems((prev) =>
+          prev.map((i) => (i.id === item.id ? { ...i, checked: newChecked ? 1 : 0 } : i))
+        );
+      }
     } catch (err) {
       error(err.message || 'Could not update item.');
     }
@@ -58,8 +65,12 @@ export default function ShoppingListPage() {
 
   const handleDelete = async (id) => {
     try {
-      await apiRequest(`/api/shopping-list/${id}`, { method: 'DELETE' });
-      setItems((prev) => prev.filter((i) => i.id !== id));
+      const res = await apiRequest(`/api/shopping-list/${id}`, { method: 'DELETE' });
+      if (Array.isArray(res?.items)) {
+        setItems(res.items);
+      } else {
+        setItems((prev) => prev.filter((i) => i.id !== id));
+      }
     } catch (err) {
       error(err.message || 'Failed to delete item.');
     }
@@ -67,15 +78,20 @@ export default function ShoppingListPage() {
 
   const handleClearCompleted = async () => {
     try {
-      await apiRequest('/api/shopping-list/clear-completed', { method: 'POST' });
-      setItems((prev) => prev.filter((i) => !i.checked));
+      const res = await apiRequest('/api/shopping-list', { method: 'DELETE' });
+      if (Array.isArray(res?.items)) {
+        setItems(res.items);
+      } else {
+        setItems((prev) => prev.filter((i) => !i.checked));
+      }
       success('Cleared completed items!');
     } catch (err) {
       error(err.message || 'Failed to clear completed items.');
     }
   };
 
-  const completedCount = items.filter((i) => i.checked).length;
+  const safeItems = Array.isArray(items) ? items : [];
+  const completedCount = safeItems.filter((i) => i.checked).length;
 
   return (
     <div className="space-y-6 pb-12 max-w-3xl">
@@ -124,9 +140,9 @@ export default function ShoppingListPage() {
           <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
           <p className="text-sm font-medium text-slate-500">Loading shopping list...</p>
         </div>
-      ) : items.length > 0 ? (
+      ) : safeItems.length > 0 ? (
         <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">
-          {items.map((item) => (
+          {safeItems.map((item) => (
             <div
               key={item.id}
               className={`p-4 flex items-center justify-between gap-3 transition-colors ${
@@ -154,7 +170,7 @@ export default function ShoppingListPage() {
                         : 'text-slate-800 dark:text-slate-200'
                     }`}
                   >
-                    {item.item_name}
+                    {item.quantity ? `${item.quantity} ` : ''}{item.item_name}
                   </p>
                   {item.recipe_title && (
                     <span className="text-[11px] text-emerald-600 dark:text-emerald-400 truncate block">

@@ -51,8 +51,9 @@ export default function RecipesPage() {
   // Load existing favorites to highlight saved recipes
   useEffect(() => {
     apiRequest('/api/favorites?category=recipes')
-      .then((favs) => {
-        setFavoritedTitles(new Set(favs.map((f) => f.title)));
+      .then((res) => {
+        const list = Array.isArray(res) ? res : res?.favorites || [];
+        setFavoritedTitles(new Set(list.map((f) => f.title)));
       })
       .catch(() => {});
   }, []);
@@ -125,7 +126,8 @@ export default function RecipesPage() {
     try {
       if (isFav) {
         // Find favorite ID
-        const favs = await apiRequest('/api/favorites?category=recipes');
+        const res = await apiRequest('/api/favorites?category=recipes');
+        const favs = Array.isArray(res) ? res : res?.favorites || [];
         const match = favs.find((f) => f.title === title);
         if (match) {
           await apiRequest(`/api/favorites/${match.id}`, { method: 'DELETE' });
@@ -177,8 +179,13 @@ export default function RecipesPage() {
       await apiRequest('/api/shopping-list', {
         method: 'POST',
         body: JSON.stringify({
-          item_name: `${item.quantity ? item.quantity + ' ' : ''}${item.name || item}`,
-          recipe_title: recipeTitle,
+          recipeTitle,
+          items: [
+            {
+              name: item.name || String(item),
+              quantity: item.quantity || '',
+            },
+          ],
         }),
       });
       setAddedIngredients((prev) => new Set(prev).add(`${recipeTitle}-${item.name || item}`));

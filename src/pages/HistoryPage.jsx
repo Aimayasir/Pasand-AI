@@ -14,7 +14,7 @@ export default function HistoryPage() {
   const loadHistory = async () => {
     try {
       const data = await apiRequest('/api/history');
-      setHistoryItems(data || []);
+      setHistoryItems(Array.isArray(data) ? data : data?.history || []);
     } catch (err) {
       error(err.message || 'Could not load recommendation history.');
     } finally {

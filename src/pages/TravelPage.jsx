@@ -34,7 +34,8 @@ export default function TravelPage() {
       setBudgetTier(preferences.travel.budget);
     }
     apiRequest('/api/favorites?category=travel')
-      .then((favs) => {
+      .then((res) => {
+        const favs = Array.isArray(res) ? res : res?.favorites || [];
         setFavoritedTitles(new Set(favs.map((f) => f.title)));
       })
       .catch(() => {});
@@ -74,7 +75,8 @@ export default function TravelPage() {
 
     try {
       if (isFav) {
-        const favs = await apiRequest('/api/favorites?category=travel');
+        const res = await apiRequest('/api/favorites?category=travel');
+        const favs = Array.isArray(res) ? res : res?.favorites || [];
         const match = favs.find((f) => f.title === title);
         if (match) {
           await apiRequest(`/api/favorites/${match.id}`, { method: 'DELETE' });

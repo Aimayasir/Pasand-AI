@@ -13,7 +13,7 @@ export default function FavoritesPage() {
   const loadFavorites = async () => {
     try {
       const data = await apiRequest('/api/favorites');
-      setFavorites(data || []);
+      setFavorites(Array.isArray(data) ? data : data?.favorites || []);
     } catch (err) {
       error(err.message || 'Could not load favorites.');
     } finally {

@@ -33,7 +33,8 @@ export default function FashionPage() {
     }
     // Load existing favorites
     apiRequest('/api/favorites?category=fashion')
-      .then((favs) => {
+      .then((res) => {
+        const favs = Array.isArray(res) ? res : res?.favorites || [];
         setFavoritedTitles(new Set(favs.map((f) => f.title)));
       })
       .catch(() => {});
@@ -75,7 +76,8 @@ export default function FashionPage() {
 
     try {
       if (isFav) {
-        const favs = await apiRequest('/api/favorites?category=fashion');
+        const res = await apiRequest('/api/favorites?category=fashion');
+        const favs = Array.isArray(res) ? res : res?.favorites || [];
         const match = favs.find((f) => f.title === title);
         if (match) {
           await apiRequest(`/api/favorites/${match.id}`, { method: 'DELETE' });

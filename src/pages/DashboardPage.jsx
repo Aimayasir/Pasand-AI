@@ -64,11 +64,12 @@ export default function DashboardPage() {
         categoryChartInstance.current.destroy();
       }
 
-      const catData = dashboardData.charts?.categoryDistribution || {
-        recipes: 0,
-        fashion: 0,
-        travel: 0,
-      };
+      const catData = dashboardData.charts?.byCategory ||
+        dashboardData.charts?.categoryDistribution || {
+          recipes: 0,
+          fashion: 0,
+          travel: 0,
+        };
 
       categoryChartInstance.current = new Chart(categoryChartRef.current, {
         type: 'doughnut',
@@ -108,7 +109,8 @@ export default function DashboardPage() {
         activityChartInstance.current.destroy();
       }
 
-      const activityData = dashboardData.charts?.activityLast7Days || [];
+      const activityData = dashboardData.charts?.last7Days ||
+        dashboardData.charts?.activityLast7Days || [];
       const labels = activityData.map((d) => {
         const parts = d.date.split('-');
         return `${parts[1]}/${parts[2]}`;
@@ -202,8 +204,10 @@ export default function DashboardPage() {
     lastActivity: 'Never',
   };
 
-  const recommendedToday = dashboardData?.recommendedToday;
-  const recentRecommendations = dashboardData?.recentRecommendations || [];
+  const rawToday = dashboardData?.recommendedToday;
+  const recommendedToday = Array.isArray(rawToday) ? rawToday[0] : rawToday;
+  const recentRecommendations =
+    dashboardData?.recent || dashboardData?.recentRecommendations || [];
 
   return (
     <div className="space-y-8 animate-fade-in pb-12">
