@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import './rag/env.js';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';

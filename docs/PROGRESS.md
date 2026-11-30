@@ -147,6 +147,27 @@ Branch: `rag-hardening`
 - `npm run lint`: **PASSED** (0 errors, 1 pre-existing warning in `src/pages/SavedPage.jsx:96`).
 - `npm run build`: **PASSED** (Vite production bundle built in 2.11s).
 
+---
+
+## Phase 6 — Full Testing, Eval, Security & Browser E2E
+
+### Changes
+- **`server/index.js`**: Fixed `dotenv` path loading by importing `./rag/env.js` so `node server/index.js` loads `server/.env` reliably regardless of working directory (root vs `server/`).
+- **`server/rag/recipes.js`**: Added conflicting free-text diet/allergy check (e.g. `Vegan` + `"beef"` without negation) so impossible combinations trigger `hard_filter_empty` and show the fallback banner instead of adapting unrelated dishes.
+- **`data/eval/queries.json` & `scripts/eval-retrieval.js`**: Created 30-query Roman Urdu + English retrieval eval benchmark; achieved **Hit@5 = 30/30 (1.000)** and **MRR@5 = 0.983**.
+- **`scripts/test-api-integration.js`**: Live API integration suite against `http://localhost:3001` (and killed-embedding server on `:3002`); all 9 checks passed with 0 `AIza` leaks.
+- **`scripts/e2e-browser.mjs`**: Headless Chrome CDP E2E suite testing Recipes RAG cards (`Based on:`), expand, like/dislike/save, RefinementBox, `/saved` page, fallback banner (`Chinese & Asian`), and stopped-server error + `Retry` state; captured 7 screenshots in `docs/screenshots/`.
+- **`docs/TEST_REPORT.md`**: Compiled full test report, eval metrics, known limitations, and user TODOs.
+
+### Test & Lint Results
+- `npm test`: **PASSED** (Tests 1–11 passed).
+- `npm run lint`: **PASSED** (0 errors, 1 pre-existing warning in `src/pages/SavedPage.jsx:96`).
+- `npm run build` + `dist/` secret scan + `git ls-files` check: **PASSED** (0 secret leaks, `.env` and `data/recipes.index.json` gitignored).
+- `node scripts/eval-retrieval.js`: **PASSED** (Hit@5 = 1.000, MRR@5 = 0.983).
+- `node scripts/test-api-integration.js`: **PASSED** (9/9 live checks).
+- `node scripts/e2e-browser.mjs`: **PASSED** (Part 1 + Part 2, 7 screenshots in `docs/screenshots/`).
+
+
 
 
 

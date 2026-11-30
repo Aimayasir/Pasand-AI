@@ -3,7 +3,12 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { embedText, getEmbedModelName, truncateForEmbedding } from './embeddings.js';
-import { recipeMatchesAllergies, recipeMatchesDietPreference } from './diet.js';
+import {
+  deriveAllergens,
+  deriveDiet,
+  recipeMatchesAllergies,
+  recipeMatchesDietPreference,
+} from './diet.js';
 import { expandRomanUrduQuery } from './synonyms.js';
 import { computeRecipeCost, scoreBudgetPreference } from './cost.js';
 import { cosineSimilarity } from './vector.js';
@@ -455,6 +460,26 @@ export async function retrieveRecipes({ preferences = {}, freeText = '', feedbac
   const allergyPref = preferences?.allergies;
   const maxMinutes = maxMinutesFromPreference(preferences?.cookingTime);
 
+  // If freeText explicitly requests an ingredient banned by strict diet/allergies (and not negated),
+  // no corpus recipe can satisfy both -> trigger hard_filter_empty fallback banner cleanly.
+  const { expandedText, englishTerms } = expandRomanUrduQuery(freeText);
+  if (expandedText && !/\b(no|without|avoid|free|substitute|instead)\b/i.test(expandedText)) {
+    const requestedTokens = expandedText.split(/\s+/).map((w) => ({ name: w }));
+    const reqDiet = deriveDiet(requestedTokens);
+    const reqAllergens = deriveAllergens(requestedTokens);
+    if (
+      (reqDiet !== 'Vegan' && !recipeMatchesDietPreference(reqDiet, dietPref)) ||
+      !recipeMatchesAllergies(reqAllergens, allergyPref)
+    ) {
+      return {
+        hits: [],
+        retrievalFallback: true,
+        reason: 'hard_filter_empty',
+        tier: 'conflicting_freetext',
+      };
+    }
+  }
+
   // Strict non-relaxable diet & allergy filters.
   const strictPool = items.filter((item) => {
     if (!recipeMatchesDietPreference(item.diet, dietPref)) return false;
@@ -471,7 +496,6 @@ export async function retrieveRecipes({ preferences = {}, freeText = '', feedbac
     };
   }
 
-  const { englishTerms } = expandRomanUrduQuery(freeText);
   const regionalPref = getRegionalPreference(preferences?.cuisine);
   const softFocus = softDietFocus(dietPref);
   const dislikedTitles = new Set(
