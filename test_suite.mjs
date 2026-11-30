@@ -810,6 +810,35 @@ async function runTests() {
   assert(csvImported.entries[0].pricePerUnit === 720 && csvImported.entries[2].pricePerUnit === null, 'CSV blank row must remain null');
   console.log('✓ Phase 4 quantity parser, alias matching, costing & CSV import passed.');
 
+  console.log('\n[Test 11] Verifying Phase 5 UI helpers (fallback banner & card fields)...');
+  const { fallbackBannerMessage } = await import('./src/utils/recommendations.js');
+  assert(fallbackBannerMessage('cuisine_out_of_dataset').toLowerCase().includes('cuisine'), 'Cuisine banner text wrong');
+  assert(fallbackBannerMessage('embed_failed').toLowerCase().includes('busy'), 'Embed busy banner text wrong');
+  assert(fallbackBannerMessage('no_hits').toLowerCase().includes('no matching recipe'), 'No hits banner text wrong');
+  const ragCardNorm = normalizeRecommendation(
+    {
+      title: 'Quick Anda Tamatar',
+      basedOn: 'Anday Tamatar (Pakistani Scrambled Eggs)',
+      sourceRecipeId: 'anday-tamatar-052',
+      source: 'ai_drafted_needs_review',
+      costLabel: 'Rs 400-560 (partial)',
+      perServingRs: 200,
+      pricedCount: 3,
+      missingCount: 1,
+      ingredients: [{ item: 'Eggs', qty: '4', unit: 'pcs' }],
+      steps: ['Cook'],
+      timeMinutes: 15,
+      calories: 320,
+      whyRecommended: LONG_WHY,
+    },
+    0,
+    'recipes'
+  );
+  assert(ragCardNorm.basedOn === 'Anday Tamatar (Pakistani Scrambled Eggs)', 'basedOn not preserved');
+  assert(ragCardNorm.source === 'ai_drafted_needs_review', 'source badge flag not preserved');
+  assert(ragCardNorm.perServingRs === 200 && ragCardNorm.pricedCount === 3 && ragCardNorm.missingCount === 1, 'Cost metadata not preserved');
+  console.log('✓ Phase 5 UI helpers passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

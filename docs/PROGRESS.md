@@ -128,6 +128,26 @@ Branch: `rag-hardening`
 - `npm test`: **PASSED** (Tests 1–10 passed).
 - `npm run lint`: **PASSED** (0 errors, 1 pre-existing warning in `src/pages/SavedPage.jsx:96`).
 
+---
+
+## Phase 5 — UI Transparency, Fallback Reasons, Costing & Draft Badges
+
+### Changes
+- **`src/utils/recommendations.js`**: Added `fallbackBannerMessage(reason)` mapping backend fallback reasons (`cuisine_out_of_dataset`, `hard_filter_empty`, `embed_failed`, `index_missing`, `index_model_mismatch`, `index_stale`, `low_similarity`, `no_hits`) to plain Urdu-friendly English; preserved `perServingRs`, `pricedCount`, `missingCount`, and `source` fields in `normalizeRecommendation()`.
+- **`src/pages/HomePage.jsx`**:
+  - Wired `retrievalFallbackReason` from `/api/recommend` into both the fallback banner (`data-testid="fallback-banner"`) and toast notification.
+  - Added non-verification disclaimer when user selects `Keto / Low-Carb`, `Paleo`, or `High-Protein`.
+- **`src/components/RecommendationCard.jsx`**:
+  - Preserved `"Based on: <recipe name>"` on RAG cards and left Fashion and Travel card layouts unchanged.
+  - Displayed per-serving PKR cost (`~Rs X / serving`), clear `estimate unavailable` / `partial (X priced · Y missing)` states, and `"AI-drafted, unverified"` badge for `source === 'ai_drafted_needs_review'`.
+- **`test_suite.mjs`**: Added `[Test 11]` verifying `fallbackBannerMessage()` and Phase 5 card normalization fields.
+
+### Test & Lint Results
+- `npm test`: **PASSED** (Tests 1–11 passed).
+- `npm run lint`: **PASSED** (0 errors, 1 pre-existing warning in `src/pages/SavedPage.jsx:96`).
+- `npm run build`: **PASSED** (Vite production bundle built in 2.11s).
+
+
 
 
 

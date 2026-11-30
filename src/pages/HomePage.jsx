@@ -21,7 +21,7 @@ import {
   listIncludesTitle,
 } from '../utils/storage';
 import { generateRecommendations } from '../services/aiService';
-import { normalizeRecommendations } from '../utils/recommendations';
+import { fallbackBannerMessage, normalizeRecommendations } from '../utils/recommendations';
 
 export default function HomePage({ onSavedUpdated }) {
   const [activeCategory, setActiveCategory] = useState('recipes');
@@ -34,6 +34,7 @@ export default function HomePage({ onSavedUpdated }) {
   const [toast, setToast] = useState(null);
   const [lastRequest, setLastRequest] = useState(null);
   const [retrievalFallback, setRetrievalFallback] = useState(false);
+  const [retrievalFallbackReason, setRetrievalFallbackReason] = useState(null);
   const requestRef = useRef(0);
   const abortRef = useRef(null);
 
@@ -85,6 +86,7 @@ export default function HomePage({ onSavedUpdated }) {
     setError(null);
     setLastRequest(null);
     setRetrievalFallback(false);
+    setRetrievalFallbackReason(null);
   };
 
   const handleResetPreferences = () => {
@@ -150,12 +152,10 @@ export default function HomePage({ onSavedUpdated }) {
 
       setRecommendations(results);
       setRetrievalFallback(Boolean(data.retrievalFallback));
+      setRetrievalFallbackReason(data.retrievalFallbackReason || null);
       setError(null);
       if (data.retrievalFallback && requestCategory === 'recipes') {
-        showToast(
-          'No close recipe matches in the local corpus — showing general LLM suggestions instead.',
-          'info'
-        );
+        showToast(fallbackBannerMessage(data.retrievalFallbackReason), 'info');
       } else if (refining) {
         showToast('Recommendations refined based on your feedback!', 'success');
       } else {
@@ -237,6 +237,11 @@ export default function HomePage({ onSavedUpdated }) {
   };
 
   const showEmpty = !isLoading && !error && !recommendations;
+  const softNutritionDiet =
+    activeCategory === 'recipes' &&
+    ['Keto / Low-Carb', 'Paleo', 'High-Protein'].includes(lastRequest?.preferences?.diet)
+      ? lastRequest.preferences.diet
+      : null;
 
   return (
     <div className="space-y-12 pb-16">
@@ -328,9 +333,17 @@ export default function HomePage({ onSavedUpdated }) {
                 {recommendations.length} personalized suggestions.
               </p>
               {retrievalFallback && activeCategory === 'recipes' && (
-                <p className="text-sm text-ink mt-2 rounded-2xl bg-white/80 border border-line px-4 py-3 max-w-xl">
-                  No relevant recipes were retrieved from the local corpus for these filters.
-                  These suggestions used the general LLM flow instead.
+                <p
+                  role="status"
+                  data-testid="fallback-banner"
+                  className="text-sm text-ink mt-2 rounded-2xl bg-white/90 border border-violet/30 px-4 py-3 max-w-xl"
+                >
+                  {fallbackBannerMessage(retrievalFallbackReason)}
+                </p>
+              )}
+              {softNutritionDiet && (
+                <p className="text-xs text-mute mt-2">
+                  Note: {softNutritionDiet} is used as a soft culinary preference — nutrition macros are not verified.
                 </p>
               )}
             </div>

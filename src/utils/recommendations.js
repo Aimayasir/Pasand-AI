@@ -56,6 +56,25 @@ function dayLine(day) {
   return plan ? `${label}: ${plan}` : label;
 }
 
+export function fallbackBannerMessage(reason) {
+  switch (reason) {
+    case 'cuisine_out_of_dataset':
+      return 'Cuisine not in our Pakistani recipe dataset yet — AI generated these fresh ideas for you.';
+    case 'hard_filter_empty':
+      return 'No matching recipe in our dataset fits these diet/allergy filters, so AI generated these.';
+    case 'embed_failed':
+      return 'Search service busy right now — AI generated these directly for you.';
+    case 'index_missing':
+    case 'index_model_mismatch':
+    case 'index_stale':
+      return 'Local recipe search index is updating — AI generated these directly for you.';
+    case 'low_similarity':
+    case 'no_hits':
+    default:
+      return 'No matching recipe in our dataset, so AI generated these.';
+  }
+}
+
 /**
  * Map a single category recommendation into the card shape while
  * preserving the original structured fields.
@@ -123,8 +142,15 @@ export function normalizeRecommendation(rec, idx = 0, category = 'recipes') {
     details: details.length > 0 ? details : ['Details tailored for you'],
     estimatedCost,
     costLabel: costLabel || estimatedCost,
+    perServingRs:
+      typeof source.perServingRs === 'number' && Number.isFinite(source.perServingRs)
+        ? Math.round(source.perServingRs)
+        : null,
+    pricedCount: typeof source.pricedCount === 'number' ? source.pricedCount : null,
+    missingCount: typeof source.missingCount === 'number' ? source.missingCount : null,
     basedOn: toLine(source.basedOn) || null,
     sourceRecipeId: toLine(source.sourceRecipeId) || null,
+    source: toLine(source.source) || null,
     tips: tips.length > 0 ? tips : ['Enjoy your personalized recommendation!'],
     whyRecommended: why,
   };

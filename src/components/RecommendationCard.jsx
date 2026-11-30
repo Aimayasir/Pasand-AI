@@ -179,6 +179,15 @@ export default function RecommendationCard({
         ? `Rs ${Math.round(item.estimatedCostRs).toLocaleString('en-PK')}`
         : '';
 
+  const isRecipe = category === 'recipes';
+  const isPartialCost = isRecipe && estimatedCost.toLowerCase().includes('(partial)');
+  const isUnavailableCost = isRecipe && estimatedCost.toLowerCase() === 'estimate unavailable';
+  const isAiDrafted = isRecipe && item?.source === 'ai_drafted_needs_review';
+  const perServingText =
+    isRecipe && typeof item?.perServingRs === 'number' && Number.isFinite(item.perServingRs)
+      ? `~Rs ${Math.round(item.perServingRs).toLocaleString('en-PK')} / serving`
+      : null;
+
   return (
     <article
       className={`bg-white rounded-3xl p-5 sm:p-6 flex flex-col shadow-[0_12px_30px_rgba(42,24,72,0.08)] ${
@@ -190,9 +199,40 @@ export default function RecommendationCard({
       }`}
     >
       <div>
-        <div className="flex items-center justify-between gap-3">
-          <span className={`rounded-full px-3 py-1 text-xs font-bold ${tone} ${category === 'fashion' ? 'text-white' : 'text-ink'}`}>{label}</span>
-          {estimatedCost && <span className="text-xs font-semibold text-mute text-right">{estimatedCost}</span>}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className={`rounded-full px-3 py-1 text-xs font-bold ${tone} ${category === 'fashion' ? 'text-white' : 'text-ink'}`}>
+              {label}
+            </span>
+            {isAiDrafted && (
+              <span className="rounded-full bg-amber-100 text-amber-900 px-2.5 py-0.5 text-[11px] font-semibold">
+                AI-drafted, unverified
+              </span>
+            )}
+          </div>
+          {estimatedCost && (
+            <div className="text-right">
+              <span
+                className={`text-xs font-semibold block ${
+                  isUnavailableCost
+                    ? 'text-mute italic'
+                    : isPartialCost
+                      ? 'text-amber-800'
+                      : 'text-mute'
+                }`}
+              >
+                {estimatedCost}
+              </span>
+              {perServingText && (
+                <span className="text-[11px] text-mute block">{perServingText}</span>
+              )}
+              {isPartialCost && item?.pricedCount != null && item?.missingCount != null && (
+                <span className="text-[10px] text-amber-700 block">
+                  {item.pricedCount} priced · {item.missingCount} missing
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
         <h3 className="font-serif text-[1.65rem] leading-[1.15] text-ink mt-3">
