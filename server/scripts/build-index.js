@@ -10,14 +10,9 @@ import dotenv from 'dotenv';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { deriveDiet } from '../rag/diet.js';
+import { enrichRecipes } from '../rag/enrich.js';
 import { embedTexts, getEmbedModelName, EMBED_MAX_CHARS } from '../rag/embeddings.js';
-import {
-  buildEmbeddingText,
-  deriveTags,
-  slugId,
-  totalRecipeMinutes,
-} from '../rag/recipes.js';
+import { buildEmbeddingText } from '../rag/recipes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -50,39 +45,31 @@ async function main() {
 
   console.log(`Building index for ${recipes.length} recipes with ${modelName}...`);
   console.log(`Embed text capped at ~${EMBED_MAX_CHARS} chars (~2048 tokens).\n`);
-  console.log('Derived diets (review these):');
-  console.log('-'.repeat(60));
+  console.log('Derived fields (review these):');
+  console.log('-'.repeat(80));
 
-  const prepared = recipes.map((recipe, index) => {
-    const id = slugId(recipe.recipe_name, index);
-    const diet = deriveDiet(recipe.ingredients);
-    const tags = deriveTags(recipe);
-    const totalMinutes = totalRecipeMinutes(recipe);
+  const enriched = enrichRecipes(recipes);
+  const prepared = enriched.map((row, index) => {
     const embeddingText = buildEmbeddingText({
-      recipe_name: recipe.recipe_name,
-      tags,
-      diet,
-      ingredients: recipe.ingredients,
+      recipe_name: row.recipe_name,
+      category: row.category,
+      region: row.region,
+      spiceLevel: row.spiceLevel,
+      tags: row.tags,
+      diet: row.diet,
+      ingredients: row.ingredients,
+      instructions: row.instructions,
     });
     console.log(
-      `${String(index + 1).padStart(2, ' ')}. [${diet.padEnd(15)}] ${recipe.recipe_name}`
+      `${String(index + 1).padStart(3, ' ')}. [${row.diet.padEnd(14)} | ${row.region.padEnd(13)} | ${row.spiceLevel.padEnd(6)}] ${row.recipe_name}`
     );
     return {
-      id,
-      recipe_name: recipe.recipe_name,
-      category: recipe.category,
-      cuisine: recipe.cuisine,
-      servings: recipe.servings,
-      diet,
-      tags,
-      totalMinutes,
-      preparation_time: recipe.preparation_time,
-      cooking_time: recipe.cooking_time,
+      ...row,
       embeddingText,
     };
   });
 
-  console.log('-'.repeat(60));
+  console.log('-'.repeat(80));
   console.log(`Embedding documents in batches of ${BATCH_SIZE}...\n`);
 
   const items = [];
@@ -107,6 +94,13 @@ async function main() {
         cuisine: row.cuisine,
         servings: row.servings,
         diet: row.diet,
+        allergens: row.allergens,
+        region: row.region,
+        spiceLevel: row.spiceLevel,
+        difficulty: row.difficulty,
+        mainProtein: row.mainProtein,
+        isNoCook: row.isNoCook,
+        source: row.source || null,
         tags: row.tags,
         totalMinutes: row.totalMinutes,
         preparation_time: row.preparation_time,

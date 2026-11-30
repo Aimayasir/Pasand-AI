@@ -9,6 +9,8 @@
     "dev:client": "vite",
     "build": "vite build",
     "build:index": "node server/scripts/build-index.js",
+    "validate:data": "node server/scripts/validate-data.js",
+    "enrich:data": "node server/scripts/enrich-recipes.js",
     "lint": "oxlint",
     "test": "node test_suite.mjs",
     "preview": "vite preview"

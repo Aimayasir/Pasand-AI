@@ -44,3 +44,31 @@ Branch: `rag-hardening`
 - `npm test`: **PASSED** (Tests 1–7 passed).
 - `npm run lint`: **PASSED** (0 errors, 1 pre-existing warning in `src/pages/SavedPage.jsx:96`).
 
+---
+
+## Phase 2 — Dataset Repair, Enrichment & Expansion
+
+### Changes
+- **`server/rag/recipes.js`**: Rewrote `parseMinutes()` to parse hours (`hours/hrs/hr/h`) and minutes (`minutes/mins/min/m`) including decimals (`1.5 hours` -> `90`) and `"0 minutes"` (`0`), fixing all 8 affected slow-cooked recipes (`Beef Nihari` 200m, `Siri Paya` 270m, `Chicken Haleem` 150m, `Yakhni Pulao` 110m, `Rajma Chawal` 90m, `Aloo Gosht` 90m, `Kheer` 70m, `Sarson Ka Saag` 85m).
+- **`server/rag/diet.js`**:
+  - Added `Pescatarian` diet derivation (fish/seafood only, no land meat/poultry) and filtering (`recipeMatchesDietPreference`).
+  - Excluded plant-based milks/butters (e.g. `Coconut Milk`, `Peanut Butter`) from false dairy matches.
+  - Added conservative `deriveAllergens()` (`gluten`, `dairy`, `nuts`, `egg`, `soy`, `shellfish`, `fish`) and `recipeMatchesAllergies()`, avoiding false positives on gluten-free flours (`Besan`, `Rice Flour`, `Cornmeal`) and `Eggplant`.
+- **`server/rag/enrich.js`** & **`server/scripts/enrich-recipes.js`**: Added derived-field pipeline (`id`, `diet`, `allergens`, `region`, `spiceLevel`, `difficulty`, `mainProtein`, `isNoCook`, `totalMinutes`, `tags`), persisted `data/recipes.enriched.json`, printed review table to console, and generated `docs/derived_labels_review.md`.
+- **`data/pakistani_recipes.json`** & **`data/ingredient_prices.json`**:
+  - Preserved all 51 existing recipes untouched.
+  - Added 64 authentic traditional Pakistani recipes (total **115 recipes**), prioritizing Breakfast, Lunch, Beverages, quick `<=15 min` dishes, Seafood/Pescatarian, light/high-protein, regional specialties (Sindhi, Balochi, Pashtun/Peshawari, Kashmiri, Punjabi), and classic sides (raita, salad, chutney, naan/roti). Every new recipe is marked `"source": "ai_drafted_needs_review"`.
+  - Synced 26 new ingredient entries into `data/ingredient_prices.json` (total **151**, all `priceRs: null`).
+- **`server/scripts/validate-data.js` & `package.json`**: Added `npm run validate:data` and `npm run enrich:data`; updated `server/scripts/build-index.js` to include all derived fields.
+- **`test_suite.mjs`**: Added `[Test 8]` testing `parseMinutes` (all 8 affected recipes + 0 min), Pescatarian/plant-milk diet rules, all 7 allergen rules, and enrichment fields.
+
+### Ambiguity Decisions
+- `Pescatarian` filter in `recipeMatchesDietPreference` strictly matches `derivedDiet === 'Pescatarian'` (fish/seafood dishes, 9 in corpus) so selecting Pescatarian returns seafood rather than generic dal/sabzi; easily extendable to include Vegetarian/Vegan if desired.
+
+### Test & Lint Results
+- `npm run validate:data`: **PASSED** (115 recipes, 0 duplicates, all times parseable, all 151 ingredients mapped in price file).
+- `npm run enrich:data`: **PASSED** (wrote `data/recipes.enriched.json` and `docs/derived_labels_review.md`).
+- `npm test`: **PASSED** (Tests 1–8 passed).
+- `npm run lint`: **PASSED** (0 errors, 1 pre-existing warning in `src/pages/SavedPage.jsx:96`).
+
+

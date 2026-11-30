@@ -19,6 +19,11 @@
     "priceRs": null,
     "notes": ""
   },
+  "Baking Soda": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Bananas": {
     "unit": "piece_or_pack",
     "priceRs": null,
@@ -44,7 +49,22 @@
     "priceRs": null,
     "notes": ""
   },
+  "Bell Peppers (Capsicum)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Biryani Masala": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Black Pepper": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Black Peppercorns": {
     "unit": "piece_or_pack",
     "priceRs": null,
     "notes": ""
@@ -55,6 +75,11 @@
     "notes": ""
   },
   "Black-Eyed Peas (Lobia)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Boiled Black Chickpeas (Kala Chana)": {
     "unit": "piece_or_pack",
     "priceRs": null,
     "notes": ""
@@ -79,6 +104,16 @@
     "priceRs": null,
     "notes": ""
   },
+  "Boondi (Fried Gram Flour Drops)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Bottle Gourd (Lauki)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Bread Crumbs": {
     "unit": "piece_or_pack",
     "priceRs": null,
@@ -95,6 +130,16 @@
     "notes": ""
   },
   "Broken Wheat (Daliya)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Burger Buns": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Butter": {
     "unit": "piece_or_pack",
     "priceRs": null,
     "notes": ""
@@ -174,6 +219,11 @@
     "priceRs": null,
     "notes": ""
   },
+  "Cucumber": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Cumin Powder": {
     "unit": "piece_or_pack",
     "priceRs": null,
@@ -190,6 +240,11 @@
     "notes": ""
   },
   "Dates (Chuhara)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Dried Plums (Aloo Bukhara)": {
     "unit": "piece_or_pack",
     "priceRs": null,
     "notes": ""
@@ -215,6 +270,16 @@
     "notes": ""
   },
   "Falooda Sev (Vermicelli Noodles)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Falsa Berries": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Fennel Powder (Saunf)": {
     "unit": "piece_or_pack",
     "priceRs": null,
     "notes": ""
@@ -274,6 +339,11 @@
     "priceRs": null,
     "notes": ""
   },
+  "Ginger Powder": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Goat Trotters (Paya)": {
     "unit": "piece_or_pack",
     "priceRs": null,
@@ -314,6 +384,11 @@
     "priceRs": null,
     "notes": ""
   },
+  "Green Tea Leaves": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Ground Rice (or Rice Flour)": {
     "unit": "piece_or_pack",
     "priceRs": null,
@@ -325,6 +400,26 @@
     "notes": ""
   },
   "Ice Cubes": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Jaggery (Gur) or Sugar": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Kashmiri Green Tea Leaves": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Kashmiri Red Chili Powder": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Kasuri Methi (Dried Fenugreek)": {
     "unit": "piece_or_pack",
     "priceRs": null,
     "notes": ""
@@ -394,6 +489,11 @@
     "priceRs": null,
     "notes": ""
   },
+  "Mutton Liver (Kaleji)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Nihari Masala": {
     "unit": "piece_or_pack",
     "priceRs": null,
@@ -429,6 +529,11 @@
     "priceRs": null,
     "notes": ""
   },
+  "Palla Fish (or Hilsa/Pomfret)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Paneer": {
     "unit": "piece_or_pack",
     "priceRs": null,
@@ -449,12 +554,22 @@
     "priceRs": null,
     "notes": ""
   },
+  "Pomfret Fish (or Rahu)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Potato": {
     "unit": "piece_or_pack",
     "priceRs": null,
     "notes": ""
   },
   "Potatoes": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Prawns (cleaned and deveined)": {
     "unit": "piece_or_pack",
     "priceRs": null,
     "notes": ""
@@ -479,6 +594,11 @@
     "priceRs": null,
     "notes": ""
   },
+  "Red Lentils (Lal Masoor Dal)": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Refined Flour (Maida)": {
     "unit": "piece_or_pack",
     "priceRs": null,
@@ -489,7 +609,17 @@
     "priceRs": null,
     "notes": ""
   },
+  "Ripe Mangoes": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
   "Roasted Cumin Powder": {
+    "unit": "piece_or_pack",
+    "priceRs": null,
+    "notes": ""
+  },
+  "Roasted Gram Flour (Chana Sattu)": {
     "unit": "piece_or_pack",
     "priceRs": null,
     "notes": ""

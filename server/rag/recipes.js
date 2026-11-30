@@ -13,9 +13,31 @@ let indexCache = null;
 let recipesById = null;
 
 export function parseMinutes(value) {
-  if (typeof value === 'number' && Number.isFinite(value)) return value;
-  const match = String(value || '').match(/(\d+)/);
-  return match ? Number(match[1]) : 0;
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return Math.max(0, Math.round(value));
+  }
+  const text = String(value || '').trim().toLowerCase();
+  if (!text) return 0;
+
+  let total = 0;
+  let matchedUnit = false;
+
+  const hourRegex = /(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|hr|h)\b/g;
+  for (const m of text.matchAll(hourRegex)) {
+    total += Number(m[1]) * 60;
+    matchedUnit = true;
+  }
+
+  const minRegex = /(\d+(?:\.\d+)?)\s*(?:minutes?|mins?|min|m)\b/g;
+  for (const m of text.matchAll(minRegex)) {
+    total += Number(m[1]);
+    matchedUnit = true;
+  }
+
+  if (matchedUnit) return Math.round(total);
+
+  const fallback = text.match(/(\d+(?:\.\d+)?)/);
+  return fallback ? Math.round(Number(fallback[1])) : 0;
 }
 
 export function totalRecipeMinutes(recipe) {

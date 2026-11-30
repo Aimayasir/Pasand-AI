@@ -465,6 +465,65 @@ async function runTests() {
   assert(!scrubbed.includes('secret123') && !scrubbed.includes('AIza'), 'scrubKey failed to redact secret');
   console.log('✓ Phase 1 fallback and error-handling checks passed.');
 
+  console.log('\n[Test 8] Verifying Phase 2 parseMinutes, diet/allergens, enrichment, and dataset...');
+  const fs = await import('fs');
+  const { parseMinutes, totalRecipeMinutes } = await import('./server/rag/recipes.js');
+  const { deriveAllergens, recipeMatchesDietPreference, recipeMatchesAllergies } = await import('./server/rag/diet.js');
+  const { enrichRecipes } = await import('./server/rag/enrich.js');
+
+  assert(parseMinutes('3 hours') === 180, `3 hours failed: ${parseMinutes('3 hours')}`);
+  assert(parseMinutes('1 hour 15 minutes') === 75, `1 hour 15 minutes failed: ${parseMinutes('1 hour 15 minutes')}`);
+  assert(parseMinutes('0 minutes') === 0, '0 minutes failed');
+  assert(parseMinutes('1.5 hours') === 90, '1.5 hours failed');
+
+  const allRecipes = JSON.parse(fs.readFileSync('./data/pakistani_recipes.json', 'utf8'));
+  assert(allRecipes.length >= 100 && allRecipes.length <= 125, `Expected 100-120+ recipes, got ${allRecipes.length}`);
+
+  const expectedTotals = {
+    'Beef Nihari': 200,
+    'Siri Paya': 270,
+    'Chicken Haleem': 150,
+    'Yakhni Pulao': 110,
+    'Rajma Chawal': 90,
+    'Aloo Gosht': 90,
+    'Kheer': 70,
+    'Sarson Ka Saag': 85,
+  };
+  for (const [name, expected] of Object.entries(expectedTotals)) {
+    const found = allRecipes.find((r) => r.recipe_name === name);
+    assert(found, `Missing recipe ${name}`);
+    const actual = totalRecipeMinutes(found);
+    assert(actual === expected, `${name}: expected ${expected} min, got ${actual}`);
+  }
+
+  // Pescatarian & plant-milk rules
+  assert(deriveDiet([{ name: 'Prawns' }, { name: 'Garlic' }]) === 'Pescatarian', 'Prawns should be Pescatarian');
+  assert(deriveDiet([{ name: 'Pomfret Fish' }, { name: 'Yogurt' }]) === 'Pescatarian', 'Fish+Yogurt should be Pescatarian');
+  assert(deriveDiet([{ name: 'Coconut Milk' }, { name: 'Spinach' }]) === 'Vegan', 'Coconut Milk should remain Vegan');
+  assert(recipeMatchesDietPreference('Pescatarian', 'Pescatarian') === true, 'Pescatarian preference should match Pescatarian');
+  assert(recipeMatchesDietPreference('Non-Vegetarian', 'Pescatarian') === false, 'Pescatarian should exclude chicken/beef');
+
+  // Allergen rules
+  assert(deriveAllergens([{ name: 'Burger Buns' }]).includes('gluten'), 'Burger Buns should flag gluten');
+  assert(!deriveAllergens([{ name: 'Gram Flour (Besan)' }]).includes('gluten'), 'Besan should not flag gluten');
+  assert(!deriveAllergens([{ name: 'Cornmeal (Makai Ka Atta)' }]).includes('gluten'), 'Cornmeal should not flag gluten');
+  assert(!deriveAllergens([{ name: 'Eggplant (Baingan)' }]).includes('egg'), 'Eggplant must not flag egg');
+  assert(deriveAllergens([{ name: 'Almonds' }]).includes('nuts'), 'Almonds should flag nuts');
+  assert(deriveAllergens([{ name: 'Soy Sauce' }]).includes('soy'), 'Soy Sauce should flag soy');
+  assert(deriveAllergens([{ name: 'Prawns' }]).includes('shellfish'), 'Prawns should flag shellfish');
+  assert(deriveAllergens([{ name: 'Rahu Fish' }]).includes('fish'), 'Fish should flag fish');
+  assert(recipeMatchesAllergies(['nuts', 'dairy'], 'Nut-Free') === false, 'Nut-Free must reject nuts');
+  assert(recipeMatchesAllergies(['gluten'], 'Nut-Free') === true, 'Nut-Free allows gluten');
+
+  const enrichedList = enrichRecipes(allRecipes);
+  const chanaChaat = enrichedList.find((r) => r.recipe_name === 'Chana Chaat');
+  assert(chanaChaat && chanaChaat.isNoCook === true, 'Chana Chaat must be isNoCook=true');
+  const kashmiriChai = enrichedList.find((r) => r.recipe_name === 'Kashmiri Chai (Pink Noon Chai)');
+  assert(kashmiriChai && kashmiriChai.region === 'Kashmiri', 'Kashmiri Chai region failed');
+  const bunKebab = enrichedList.find((r) => r.recipe_name === 'Anday Wala Bun Kebab');
+  assert(bunKebab && bunKebab.allergens.includes('gluten') && bunKebab.allergens.includes('egg'), 'Bun kebab allergens failed');
+  console.log('✓ Phase 2 dataset, parseMinutes, diet/allergens, and enrichment checks passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 
