@@ -36,10 +36,10 @@ export const authService = {
     });
   },
 
-  async resetPassword({ token, newPassword }) {
+  async resetPassword({ token, password, confirmPassword }) {
     return apiRequest('/api/auth/reset-password', {
       method: 'POST',
-      body: JSON.stringify({ token, newPassword }),
+      body: JSON.stringify({ token, password, confirmPassword }),
     });
   },
 
@@ -48,23 +48,23 @@ export const authService = {
   },
 
   async updatePreferences(category, preferences) {
-    return apiRequest('/api/profile/preferences', {
+    return apiRequest('/api/profile', {
       method: 'PUT',
-      body: JSON.stringify({ category, preferences }),
+      body: JSON.stringify({ preferences: { [category]: preferences } }),
     });
   },
 
-  async updateAllPreferences(preferences) {
-    return apiRequest('/api/profile/preferences/all', {
+  async updateAllPreferences(preferences, { onboardingCompleted = true } = {}) {
+    return apiRequest('/api/profile', {
       method: 'PUT',
-      body: JSON.stringify(preferences),
+      body: JSON.stringify({ onboardingCompleted, preferences }),
     });
   },
 
-  async changePassword({ currentPassword, newPassword }) {
+  async changePassword({ currentPassword, newPassword, confirmNewPassword }) {
     return apiRequest('/api/profile/password', {
       method: 'PUT',
-      body: JSON.stringify({ currentPassword, newPassword }),
+      body: JSON.stringify({ currentPassword, newPassword, confirmNewPassword }),
     });
   },
 

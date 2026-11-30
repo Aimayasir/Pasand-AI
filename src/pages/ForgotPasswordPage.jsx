@@ -30,10 +30,11 @@ export default function ForgotPasswordPage() {
     setLoading(true);
     try {
       const res = await authService.requestPasswordReset(email.trim());
-      // If server returned resetToken (development/mock mode), show it
-      if (res.resetToken) {
-        setMockTokenNotice(res.resetToken);
-        setToken(res.resetToken);
+      // If server returned mockResetToken (development/mock mode), show it
+      const tok = res.mockResetToken || res.resetToken;
+      if (tok) {
+        setMockTokenNotice(tok);
+        setToken(tok);
       }
       setStep(2);
       success('Reset token generated! Enter your new password below.');
@@ -63,7 +64,11 @@ export default function ForgotPasswordPage() {
 
     setLoading(true);
     try {
-      await authService.resetPassword({ token: token.trim(), newPassword });
+      await authService.resetPassword({
+        token: token.trim(),
+        password: newPassword,
+        confirmPassword,
+      });
       success('Password successfully reset! Please sign in with your new password.');
       navigate('/login');
     } catch (err) {

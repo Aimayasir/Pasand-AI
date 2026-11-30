@@ -20,9 +20,9 @@ export function ProtectedRoute({ children }) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  // If user hasn't completed onboarding and is trying to access other protected routes,
-  // redirect them to onboarding
-  if (!user?.onboarding_completed && location.pathname !== '/onboarding') {
+  const isOnboarded = Boolean(user?.onboardingCompleted ?? user?.onboarding_completed);
+
+  if (!isOnboarded && location.pathname !== '/onboarding') {
     return <Navigate to="/onboarding" replace />;
   }
 
@@ -41,7 +41,8 @@ export function PublicOnlyRoute({ children }) {
   }
 
   if (isAuthenticated) {
-    if (!user?.onboarding_completed) {
+    const isOnboarded = Boolean(user?.onboardingCompleted ?? user?.onboarding_completed);
+    if (!isOnboarded) {
       return <Navigate to="/onboarding" replace />;
     }
     return <Navigate to="/dashboard" replace />;

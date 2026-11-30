@@ -53,6 +53,10 @@ export default function RegisterPage() {
       setErrorMessage('Password must be at least 8 characters long.');
       return;
     }
+    if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) {
+      setErrorMessage('Password must include at least 1 uppercase letter, 1 lowercase letter, and 1 number.');
+      return;
+    }
     if (password !== confirmPassword) {
       setErrorMessage('Passwords do not match.');
       return;
@@ -60,7 +64,7 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      await register({ name: name.trim(), email: email.trim(), password });
+      await register({ name: name.trim(), email: email.trim(), password, confirmPassword });
       success('Account created! Welcome aboard.');
       navigate('/onboarding');
     } catch (err) {

@@ -21,16 +21,19 @@ export function AuthProvider({ children }) {
   const fetchCurrentUser = useCallback(async () => {
     try {
       const data = await authService.getMe();
-      if (data && data.authenticated && data.user) {
+      if (data && data.user) {
         setUser(data.user);
-        // Also load detailed profile preferences
-        try {
-          const profile = await authService.getProfile();
-          if (profile && profile.preferences) {
-            setPreferences(profile.preferences);
+        if (data.preferences) {
+          setPreferences(data.preferences);
+        } else {
+          try {
+            const profile = await authService.getProfile();
+            if (profile && profile.preferences) {
+              setPreferences(profile.preferences);
+            }
+          } catch {
+            // ignore
           }
-        } catch {
-          // ignore
         }
       } else {
         setUser(null);
@@ -48,12 +51,20 @@ export function AuthProvider({ children }) {
 
   const login = async (credentials) => {
     const res = await authService.login(credentials);
+    if (res && res.user) {
+      setUser(res.user);
+      if (res.preferences) setPreferences(res.preferences);
+    }
     await fetchCurrentUser();
     return res;
   };
 
   const register = async (userData) => {
     const res = await authService.register(userData);
+    if (res && res.user) {
+      setUser(res.user);
+      if (res.preferences) setPreferences(res.preferences);
+    }
     await fetchCurrentUser();
     return res;
   };
@@ -72,7 +83,7 @@ export function AuthProvider({ children }) {
     const res = await authService.updatePreferences(category, newPrefs);
     setPreferences((prev) => ({
       ...prev,
-      [category]: res.preferences || newPrefs,
+      [category]: res.preferences?.[category] || newPrefs,
     }));
     return res;
   };

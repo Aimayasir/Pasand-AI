@@ -106,7 +106,11 @@ export default function ProfilePage() {
 
     setUpdatingPassword(true);
     try {
-      await authService.changePassword({ currentPassword, newPassword });
+      await authService.changePassword({
+        currentPassword,
+        newPassword,
+        confirmNewPassword,
+      });
       success('Password successfully changed!');
       setCurrentPassword('');
       setNewPassword('');
