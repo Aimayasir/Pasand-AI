@@ -1,4 +1,5 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { scrubKey } from '../llm.js';
 
 /** gemini-embedding-001 input limit. Leave headroom vs exact tokenizer. */
 export const EMBED_MAX_TOKENS = 2048;
@@ -7,11 +8,6 @@ export const EMBED_MAX_CHARS = EMBED_MAX_TOKENS * CHARS_PER_TOKEN_EST;
 
 const RETRY_STATUSES = new Set([429, 503]);
 const BACKOFF_MS = [800, 1600, 3200];
-
-function scrubKey(message, key) {
-  if (!key) return String(message || 'Embedding request failed.');
-  return String(message || 'Embedding request failed.').split(key).join('***');
-}
 
 export function getEmbedModelName() {
   return process.env.GEMINI_EMBED_MODEL || 'gemini-embedding-001';
@@ -32,6 +28,7 @@ function classifyEmbedError(error, apiKey) {
   const status = Number(statusMatch?.[1]) || error?.status || 502;
   const err = new Error(raw);
   err.status = status >= 400 ? status : 502;
+  err.code = 'embed_failed';
   err.retryable = RETRY_STATUSES.has(err.status) || status >= 500;
   err.detail = raw;
   return err;
@@ -61,6 +58,7 @@ async function embedOnce(model, text, taskType) {
   if (!Array.isArray(values) || values.length === 0) {
     const err = new Error('Embedding API returned an empty vector.');
     err.status = 502;
+    err.code = 'embed_failed';
     err.retryable = true;
     throw err;
   }

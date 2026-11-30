@@ -242,6 +242,229 @@ async function runTests() {
   assert(truncateForEmbedding(long).length <= EMBED_MAX_CHARS, 'Embed truncation exceeded max chars');
   console.log('✓ RAG diet/vector/cost/prompt helpers OK.');
 
+  console.log('\n[Test 7] Verifying Phase 1 fallback on embedding failure and model mismatch...');
+  const { createApp, generateValidatedRecommendations } = await import('./server/index.js');
+  const { scrubKey } = await import('./server/llm.js');
+
+  const samplePlainLlmJson = JSON.stringify({
+    recommendations: [
+      {
+        title: 'Fallback Chicken Karahi',
+        ingredients: [{ item: 'Chicken', qty: '500', unit: 'g' }],
+        steps: ['Fry chicken with tomatoes'],
+        timeMinutes: 30,
+        estimatedCostRs: 700,
+        calories: 520,
+        whyRecommended: LONG_WHY,
+      },
+      {
+        title: 'Fallback Dal Tadka',
+        ingredients: [{ item: 'Lentils', qty: '1', unit: 'cup' }],
+        steps: ['Boil lentils and add tadka'],
+        timeMinutes: 25,
+        estimatedCostRs: 300,
+        calories: 380,
+        whyRecommended: LONG_WHY,
+      },
+      {
+        title: 'Fallback Aloo Paratha',
+        ingredients: [{ item: 'Potatoes', qty: '3', unit: 'pcs' }],
+        steps: ['Stuff dough and pan-fry'],
+        timeMinutes: 30,
+        estimatedCostRs: 250,
+        calories: 440,
+        whyRecommended: LONG_WHY,
+      },
+    ],
+  });
+
+  // 7a: Embedding 429 error falls back cleanly instead of throwing 502
+  const embed429Result = await generateValidatedRecommendations(
+    {
+      category: 'recipes',
+      preferences: DEFAULT_PREFERENCES.recipes,
+      freeText: 'chicken',
+      feedback: { liked: [], disliked: [] },
+      requestId: 'test-429',
+    },
+    {
+      loadRecipeIndex: () => ({
+        model: 'gemini-embedding-001',
+        items: [{ id: 'x-001', recipe_name: 'X', diet: 'Non-Vegetarian', totalMinutes: 25, embedding: [1, 0] }],
+      }),
+      embedText: async () => {
+        const err = new Error('[429 Too Many Requests] quota exceeded');
+        err.status = 429;
+        err.code = 'embed_failed';
+        throw err;
+      },
+      generateText: async () => samplePlainLlmJson,
+    }
+  );
+  assert(embed429Result.retrievalFallback === true, 'Expected retrievalFallback=true on embed 429');
+  assert(
+    embed429Result.retrievalFallbackReason === 'embed_failed',
+    `Expected embed_failed, got ${embed429Result.retrievalFallbackReason}`
+  );
+  assert(embed429Result.recommendations.length === 3, 'Expected 3 fallback recommendations');
+
+  // 7b: Empty vector from embedText falls back cleanly with embed_failed
+  const emptyVecResult = await generateValidatedRecommendations(
+    {
+      category: 'recipes',
+      preferences: DEFAULT_PREFERENCES.recipes,
+      freeText: 'chicken',
+      feedback: { liked: [], disliked: [] },
+      requestId: 'test-empty-vec',
+    },
+    {
+      loadRecipeIndex: () => ({
+        model: 'gemini-embedding-001',
+        items: [{ id: 'x-001', recipe_name: 'X', diet: 'Non-Vegetarian', totalMinutes: 25, embedding: [1, 0] }],
+      }),
+      embedText: async () => [],
+      generateText: async () => samplePlainLlmJson,
+    }
+  );
+  assert(emptyVecResult.retrievalFallback === true, 'Expected fallback on empty vector');
+  assert(emptyVecResult.retrievalFallbackReason === 'embed_failed', 'Expected embed_failed on empty vector');
+
+  // 7c: Model mismatch falls back cleanly instead of throwing 502
+  const mismatchResult = await generateValidatedRecommendations(
+    {
+      category: 'recipes',
+      preferences: DEFAULT_PREFERENCES.recipes,
+      freeText: 'chicken',
+      feedback: { liked: [], disliked: [] },
+      requestId: 'test-mismatch',
+    },
+    {
+      loadRecipeIndex: () => {
+        const err = new Error('Model mismatch');
+        err.status = 503;
+        err.code = 'index_model_mismatch';
+        throw err;
+      },
+      generateText: async () => samplePlainLlmJson,
+    }
+  );
+  assert(mismatchResult.retrievalFallback === true, 'Expected fallback on index_model_mismatch');
+  assert(
+    mismatchResult.retrievalFallbackReason === 'index_model_mismatch',
+    `Expected index_model_mismatch, got ${mismatchResult.retrievalFallbackReason}`
+  );
+
+  // 7d: In-process Express app test (200 on embed failure, clean JSON on final LLM failure)
+  const { Readable } = await import('stream');
+  const invokeApp = (expressApp, { method = 'POST', url = '/api/recommend', headers = {}, body }) =>
+    new Promise((resolve, reject) => {
+      const raw = typeof body === 'string' ? body : JSON.stringify(body ?? {});
+      const req = Readable.from([Buffer.from(raw, 'utf8')]);
+      req.method = method;
+      req.url = url;
+      req.headers = {
+        'content-type': 'application/json',
+        'content-length': String(Buffer.byteLength(raw)),
+        ...headers,
+      };
+      req.socket = { remoteAddress: '127.0.0.1' };
+      req.connection = req.socket;
+
+      const resHeaders = {};
+      const chunks = [];
+      const res = {
+        statusCode: 200,
+        locals: {},
+        setHeader(k, v) {
+          resHeaders[k.toLowerCase()] = v;
+        },
+        getHeader(k) {
+          return resHeaders[k.toLowerCase()];
+        },
+        removeHeader(k) {
+          delete resHeaders[k.toLowerCase()];
+        },
+        writeHead(code, hdrs = {}) {
+          this.statusCode = code;
+          for (const [k, v] of Object.entries(hdrs)) this.setHeader(k, v);
+        },
+        write(chunk) {
+          chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk)));
+          return true;
+        },
+        end(chunk) {
+          if (chunk) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk)));
+          const text = Buffer.concat(chunks).toString('utf8');
+          let json = null;
+          try {
+            json = JSON.parse(text);
+          } catch {
+            json = text;
+          }
+          resolve({ status: this.statusCode, headers: resHeaders, body: json });
+        },
+        on() { return this; },
+        once() { return this; },
+        emit() { return false; },
+      };
+
+      expressApp(req, res, (err) => {
+        if (err) reject(err);
+      });
+    });
+
+  const testAppOk = createApp({
+    loadRecipeIndex: () => ({
+      model: 'gemini-embedding-001',
+      items: [{ id: 'x-001', recipe_name: 'X', diet: 'Non-Vegetarian', totalMinutes: 25, embedding: [1, 0] }],
+    }),
+    embedText: async () => {
+      throw new Error('503 Service Unavailable');
+    },
+    generateText: async () => samplePlainLlmJson,
+  });
+
+  const okRes = await invokeApp(testAppOk, {
+    body: {
+      category: 'recipes',
+      preferences: DEFAULT_PREFERENCES.recipes,
+      freeText: 'chicken',
+    },
+  });
+  assert(okRes.status === 200, `Expected HTTP 200 on embed fallback, got ${okRes.status}`);
+  assert(okRes.body.retrievalFallback === true, 'Expected HTTP body retrievalFallback=true');
+  assert(okRes.body.retrievalFallbackReason === 'embed_failed', 'Expected HTTP body embed_failed');
+  assert(okRes.headers['x-request-id'], 'Expected X-Request-Id header');
+
+  const testAppLlmFail = createApp({
+    retrieveRecipes: async () => ({ hits: [], retrievalFallback: true, reason: 'no_hits' }),
+    generateText: async () => {
+      const err = new Error('The LLM is busy or rate-limited. Please retry shortly.');
+      err.status = 503;
+      err.retryable = true;
+      throw err;
+    },
+  });
+
+  const failRes = await invokeApp(testAppLlmFail, {
+    body: {
+      category: 'recipes',
+      preferences: DEFAULT_PREFERENCES.recipes,
+      freeText: 'chicken',
+    },
+  });
+  assert(failRes.status === 503, `Expected HTTP 503 on LLM fail, got ${failRes.status}`);
+  assert(
+    typeof failRes.body.error === 'string' && failRes.body.error.toLowerCase().includes('retry'),
+    'Expected retry-friendly error message'
+  );
+  assert(failRes.body.retryable === true, 'Expected retryable=true in error JSON');
+
+  // 7e: Secret scrubbing check
+  const scrubbed = scrubKey('Failed with key=secret123 and AIzaSyDummySecretKey123456789012345', 'secret123');
+  assert(!scrubbed.includes('secret123') && !scrubbed.includes('AIza'), 'scrubKey failed to redact secret');
+  console.log('✓ Phase 1 fallback and error-handling checks passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

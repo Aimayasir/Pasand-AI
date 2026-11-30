@@ -136,13 +136,16 @@ const TOP_K = 8;
 const MIN_K = 5;
 
 /**
- * Hard-filter then cosine retrieve. Returns { hits, retrievalFallback }.
+ * Hard-filter then cosine retrieve. Returns { hits, retrievalFallback, reason }.
  */
-export async function retrieveRecipes({ preferences, freeText, feedback }) {
-  const index = loadRecipeIndex();
+export async function retrieveRecipes({ preferences, freeText, feedback }, deps = {}) {
+  const loadIndex = deps.loadRecipeIndex || loadRecipeIndex;
+  const embed = deps.embedText || embedText;
+
+  const index = loadIndex();
   const items = Array.isArray(index.items) ? index.items : [];
   if (items.length === 0) {
-    return { hits: [], retrievalFallback: true, reason: 'empty_index' };
+    return { hits: [], retrievalFallback: true, reason: 'no_hits' };
   }
 
   const dietPref = preferences?.diet;
@@ -162,7 +165,15 @@ export async function retrieveRecipes({ preferences, freeText, feedback }) {
   }
 
   const queryText = truncateForEmbedding(buildQueryText({ preferences, freeText, feedback }));
-  const queryEmbedding = await embedText(queryText, 'RETRIEVAL_QUERY');
+  const queryEmbedding = await embed(queryText, 'RETRIEVAL_QUERY');
+  if (!Array.isArray(queryEmbedding) || queryEmbedding.length === 0) {
+    const err = new Error('Embedding API returned an empty vector.');
+    err.status = 502;
+    err.code = 'embed_failed';
+    err.retryable = true;
+    throw err;
+  }
+
   const k = Math.min(TOP_K, Math.max(MIN_K, Math.min(filtered.length, TOP_K)));
   const ranked = topKByCosine(queryEmbedding, filtered, k);
 

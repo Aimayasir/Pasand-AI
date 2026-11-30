@@ -8,9 +8,12 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 const RETRY_STATUSES = new Set([429, 503]);
 const BACKOFF_MS = [800, 1600];
 
-function scrubKey(message, key) {
-  if (!key) return String(message || 'LLM request failed.');
-  return String(message || 'LLM request failed.').split(key).join('***');
+export function scrubKey(message, key = process.env.GEMINI_API_KEY) {
+  let text = String(message || 'LLM request failed.');
+  if (key) {
+    text = text.split(key).join('***');
+  }
+  return text.replace(/AIza[0-9A-Za-z_-]{20,}/g, '***');
 }
 
 function sleep(ms) {

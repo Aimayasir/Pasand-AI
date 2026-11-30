@@ -1,6 +1,10 @@
 import 'dotenv/config';
+import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import express from 'express';
-import { generateText } from './llm.js';
+import { generateText, scrubKey } from './llm.js';
 import {
   buildSystemPrompt,
   buildUserPrompt,
@@ -19,10 +23,24 @@ import {
 import { retrieveRecipes } from './rag/recipes.js';
 import { computeRecipeCost } from './rag/cost.js';
 
-const app = express();
 const PORT = Number(process.env.PORT) || 3001;
 
-app.use(express.json({ limit: '1mb' }));
+const KNOWN_FALLBACK_REASONS = new Set([
+  'index_missing',
+  'index_model_mismatch',
+  'index_stale',
+  'embed_failed',
+  'no_hits',
+  'hard_filter_empty',
+  'low_similarity',
+  'cuisine_out_of_dataset',
+]);
+
+function normalizeFallbackReason(reason, hadError = false) {
+  if (reason && KNOWN_FALLBACK_REASONS.has(reason)) return reason;
+  if (reason === 'empty_index') return 'no_hits';
+  return hadError ? 'embed_failed' : 'no_hits';
+}
 
 function extractJson(rawText) {
   if (typeof rawText !== 'string' || !rawText.trim()) {
@@ -108,8 +126,10 @@ function normalizeTasteItems(list) {
     .slice(0, 30);
 }
 
-async function generateWithSchema({ system, user, schema, repairBuilder }) {
-  let rawText = await generateText({ system, user });
+async function generateWithSchema({ system, user, schema, repairBuilder }, deps = {}) {
+  const genText = deps.generateText || generateText;
+
+  let rawText = await genText({ system, user });
   let parsed = null;
   let firstParseError = 'Could not parse JSON.';
   try {
@@ -131,18 +151,28 @@ async function generateWithSchema({ system, user, schema, repairBuilder }) {
     : result.error?.message || 'Schema validation failed.';
 
   const repairUser = repairBuilder({
-    invalidText: rawText.slice(0, 6000),
+    invalidText: String(rawText || '').slice(0, 6000),
     zodError,
   });
 
-  rawText = await generateText({ system, user: repairUser });
-  parsed = extractJson(rawText);
-  result = schema.safeParse(parsed);
+  rawText = await genText({ system, user: repairUser });
+  let repairedParsed = null;
+  let repairParseError = null;
+  try {
+    repairedParsed = extractJson(rawText);
+  } catch (parseErr) {
+    repairParseError = parseErr;
+  }
+
+  result = repairedParsed
+    ? schema.safeParse(repairedParsed)
+    : { success: false, error: { message: repairParseError?.message || 'Could not parse JSON.' } };
 
   if (!result.success) {
     const err = new Error('Could not produce a valid response. Please try again.');
     err.status = 502;
     err.code = 'validation_failed';
+    err.retryable = true;
     throw err;
   }
 
@@ -162,45 +192,57 @@ function applyRecipeCosts(recommendations, { rag = false } = {}) {
   });
 }
 
-async function generateValidatedRecommendations({ category, preferences, freeText, feedback }) {
+export async function generateValidatedRecommendations(
+  { category, preferences, freeText, feedback, requestId = null },
+  deps = {}
+) {
   if (category !== 'recipes') {
     const schema = schemaForCategory(category);
     const system = buildSystemPrompt(category);
     const user = buildUserPrompt({ category, preferences, freeText, feedback });
     return {
-      ...(await generateWithSchema({
-        system,
-        user,
-        schema,
-        repairBuilder: ({ invalidText, zodError }) =>
-          buildRepairPrompt({ category, invalidText, zodError, rag: false }),
-      })),
+      ...(await generateWithSchema(
+        {
+          system,
+          user,
+          schema,
+          repairBuilder: ({ invalidText, zodError }) =>
+            buildRepairPrompt({ category, invalidText, zodError, rag: false }),
+        },
+        deps
+      )),
       retrievalFallback: false,
+      retrievalCount: 0,
+      retrievalFallbackReason: null,
     };
   }
 
-  // Recipes: try RAG first; fall back to plain LLM if nothing relevant.
-  let retrieval = { hits: [], retrievalFallback: true, reason: 'skipped' };
+  // Recipes: try RAG first; ANY retrieval error logs a scrubbed reason and falls back cleanly.
+  const retrieve = deps.retrieveRecipes || retrieveRecipes;
+  let retrieval = { hits: [], retrievalFallback: true, reason: 'no_hits' };
+
   try {
-    retrieval = await retrieveRecipes({ preferences, freeText, feedback });
+    retrieval = await retrieve({ preferences, freeText, feedback }, deps);
   } catch (error) {
-    if (error.code === 'index_missing' || error.code === 'index_model_mismatch') {
-      console.warn('[rag]', error.message);
-      retrieval = {
-        hits: [],
-        retrievalFallback: true,
-        reason: error.code,
-      };
-      // Model mismatch should surface clearly rather than silently inventing recipes.
-      if (error.code === 'index_model_mismatch') {
-        throw error;
-      }
-    } else {
-      throw error;
-    }
+    const reason = normalizeFallbackReason(error?.code, true);
+    const safeMessage = scrubKey(error?.detail || error?.message || 'Retrieval failed');
+    console.warn(
+      JSON.stringify({
+        event: 'rag_fallback',
+        requestId,
+        errorCode: error?.code || 'unknown',
+        reason,
+        message: safeMessage,
+      })
+    );
+    retrieval = {
+      hits: [],
+      retrievalFallback: true,
+      reason,
+    };
   }
 
-  if (!retrieval.retrievalFallback && retrieval.hits.length > 0) {
+  if (!retrieval.retrievalFallback && Array.isArray(retrieval.hits) && retrieval.hits.length > 0) {
     const schema = schemaForCategory('recipes', { rag: true });
     const system = buildRecipesRagSystemPrompt();
     const user = buildRecipesRagUserPrompt({
@@ -209,13 +251,16 @@ async function generateValidatedRecommendations({ category, preferences, freeTex
       feedback,
       contextRecipes: retrieval.hits,
     });
-    const data = await generateWithSchema({
-      system,
-      user,
-      schema,
-      repairBuilder: ({ invalidText, zodError }) =>
-        buildRepairPrompt({ category: 'recipes', invalidText, zodError, rag: true }),
-    });
+    const data = await generateWithSchema(
+      {
+        system,
+        user,
+        schema,
+        repairBuilder: ({ invalidText, zodError }) =>
+          buildRepairPrompt({ category: 'recipes', invalidText, zodError, rag: true }),
+      },
+      deps
+    );
 
     // Attach basedOn from corpus when model omits it; always compute cost in code.
     const byId = new Map(retrieval.hits.map((h) => [h.id, h]));
@@ -235,9 +280,11 @@ async function generateValidatedRecommendations({ category, preferences, freeTex
       recommendations,
       retrievalFallback: false,
       retrievalCount: retrieval.hits.length,
+      retrievalFallbackReason: null,
     };
   }
 
+  const fallbackReason = normalizeFallbackReason(retrieval.reason, false);
   const schema = schemaForCategory('recipes', { rag: false });
   const system = buildSystemPrompt('recipes');
   const user = buildUserPrompt({
@@ -246,110 +293,212 @@ async function generateValidatedRecommendations({ category, preferences, freeTex
     freeText,
     feedback,
   });
-  const data = await generateWithSchema({
-    system,
-    user,
-    schema,
-    repairBuilder: ({ invalidText, zodError }) =>
-      buildRepairPrompt({ category: 'recipes', invalidText, zodError, rag: false }),
-  });
+  const data = await generateWithSchema(
+    {
+      system,
+      user,
+      schema,
+      repairBuilder: ({ invalidText, zodError }) =>
+        buildRepairPrompt({ category: 'recipes', invalidText, zodError, rag: false }),
+    },
+    deps
+  );
 
   return {
     ...data,
     retrievalFallback: true,
-    retrievalFallbackReason: retrieval.reason || 'no_hits',
+    retrievalFallbackReason: fallbackReason,
+    retrievalCount: 0,
   };
 }
 
-async function generateTasteProfile({ liked, disliked, saved }) {
+async function generateTasteProfile({ liked, disliked, saved }, deps = {}) {
   const system = buildTasteProfileSystemPrompt();
   const user = buildTasteProfileUserPrompt({ liked, disliked, saved });
 
-  return generateWithSchema({
-    system,
-    user,
-    schema: tasteProfileSchema,
-    repairBuilder: ({ invalidText, zodError }) =>
-      buildTasteProfileRepairPrompt({ invalidText, zodError }),
-  });
+  return generateWithSchema(
+    {
+      system,
+      user,
+      schema: tasteProfileSchema,
+      repairBuilder: ({ invalidText, zodError }) =>
+        buildTasteProfileRepairPrompt({ invalidText, zodError }),
+    },
+    deps
+  );
 }
 
-function sendError(res, error, fallbackMessage) {
-  console.error('[api]', error?.detail || error?.code || error?.message || error);
+function sendError(res, error, fallbackMessage, requestId = null) {
+  const safeDetail = scrubKey(error?.detail || error?.message || error?.code || 'Unknown error');
+  console.error(
+    JSON.stringify({
+      event: 'api_error',
+      requestId,
+      status: error?.status || 500,
+      code: error?.code || null,
+      message: safeDetail,
+    })
+  );
   const status = error?.status && Number.isInteger(error.status) ? error.status : 500;
+  const isRetryable = error?.retryable !== undefined
+    ? Boolean(error.retryable)
+    : status >= 500 || status === 429;
   const message =
     error?.code === 'missing_key' ||
     error?.code === 'validation_failed' ||
     error?.code === 'index_missing' ||
     error?.code === 'index_model_mismatch' ||
     error?.retryable
-      ? error.message
+      ? scrubKey(error.message)
       : fallbackMessage;
-  return res.status(status >= 400 ? status : 500).json({ error: message });
+  return res.status(status >= 400 ? status : 500).json({
+    error: message,
+    retryable: isRetryable,
+    ...(requestId ? { requestId } : {}),
+  });
 }
 
-app.get('/api/health', (_req, res) => {
-  res.json({ ok: true });
-});
+export function createApp(deps = {}) {
+  const app = express();
+  app.use(express.json({ limit: '1mb' }));
 
-app.post('/api/recommend', async (req, res) => {
-  try {
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true });
+  });
+
+  app.post('/api/recommend', async (req, res) => {
+    const startedAt = Date.now();
+    const requestId = String(req.headers['x-request-id'] || '').trim() || crypto.randomUUID();
+    res.setHeader('X-Request-Id', requestId);
+
     const { category, preferences, freeText, feedback } = req.body || {};
 
-    if (!VALID_CATEGORIES.includes(category)) {
-      return res.status(400).json({
-        error: 'Invalid category. Use recipes, fashion, or travel.',
-      });
+    try {
+      if (!VALID_CATEGORIES.includes(category)) {
+        return res.status(400).json({
+          error: 'Invalid category. Use recipes, fashion, or travel.',
+          requestId,
+        });
+      }
+
+      if (preferences !== undefined && (typeof preferences !== 'object' || preferences === null || Array.isArray(preferences))) {
+        return res.status(400).json({ error: 'preferences must be an object.', requestId });
+      }
+
+      if (freeText !== undefined && freeText !== null && typeof freeText !== 'string') {
+        return res.status(400).json({ error: 'freeText must be a string.', requestId });
+      }
+
+      if (feedback !== undefined && feedback !== null && (typeof feedback !== 'object' || Array.isArray(feedback))) {
+        return res.status(400).json({ error: 'feedback must be an object with liked and disliked arrays.', requestId });
+      }
+
+      const data = await generateValidatedRecommendations(
+        {
+          category,
+          preferences: preferences || {},
+          freeText: freeText || '',
+          feedback: normalizeFeedbackPayload(feedback),
+          requestId,
+        },
+        deps
+      );
+
+      console.log(
+        JSON.stringify({
+          event: 'recommend',
+          requestId,
+          category,
+          status: 200,
+          retrievalHits: data.retrievalCount ?? 0,
+          retrievalFallback: Boolean(data.retrievalFallback),
+          fallbackReason: data.retrievalFallbackReason ?? null,
+          latencyMs: Date.now() - startedAt,
+        })
+      );
+
+      return res.json(data);
+    } catch (error) {
+      console.warn(
+        JSON.stringify({
+          event: 'recommend',
+          requestId,
+          category: category || null,
+          status: error?.status || 500,
+          retrievalHits: 0,
+          retrievalFallback: null,
+          fallbackReason: null,
+          latencyMs: Date.now() - startedAt,
+          errorCode: error?.code || null,
+        })
+      );
+      return sendError(
+        res,
+        error,
+        'Recommendation generation failed. Please try again.',
+        requestId
+      );
     }
+  });
 
-    if (preferences !== undefined && (typeof preferences !== 'object' || preferences === null || Array.isArray(preferences))) {
-      return res.status(400).json({ error: 'preferences must be an object.' });
+  app.post('/api/taste-profile', async (req, res) => {
+    const requestId = String(req.headers['x-request-id'] || '').trim() || crypto.randomUUID();
+    res.setHeader('X-Request-Id', requestId);
+
+    try {
+      const { liked, disliked, saved } = req.body || {};
+
+      const payload = {
+        liked: normalizeTasteItems(liked),
+        disliked: normalizeTasteItems(disliked),
+        saved: normalizeTasteItems(saved),
+      };
+
+      if (payload.liked.length + payload.disliked.length + payload.saved.length === 0) {
+        return res.status(400).json({
+          error: 'Need at least some liked, disliked, or saved items to build a taste profile.',
+          requestId,
+        });
+      }
+
+      const data = await generateTasteProfile(payload, deps);
+      return res.json(data);
+    } catch (error) {
+      return sendError(
+        res,
+        error,
+        'Taste profile generation failed. Please try again.',
+        requestId
+      );
     }
+  });
 
-    if (freeText !== undefined && freeText !== null && typeof freeText !== 'string') {
-      return res.status(400).json({ error: 'freeText must be a string.' });
+  // Clean JSON error for malformed request JSON bodies or unhandled middleware errors.
+  app.use((err, _req, res, _next) => {
+    if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+      return res.status(400).json({ error: 'Invalid JSON request body.' });
     }
+    return sendError(res, err, 'Internal server error. Please try again.');
+  });
 
-    if (feedback !== undefined && feedback !== null && (typeof feedback !== 'object' || Array.isArray(feedback))) {
-      return res.status(400).json({ error: 'feedback must be an object with liked and disliked arrays.' });
-    }
+  return app;
+}
 
-    const data = await generateValidatedRecommendations({
-      category,
-      preferences: preferences || {},
-      freeText: freeText || '',
-      feedback: normalizeFeedbackPayload(feedback),
-    });
+export const app = createApp();
 
-    return res.json(data);
-  } catch (error) {
-    return sendError(res, error, 'Recommendation generation failed. Please try again.');
-  }
-});
-
-app.post('/api/taste-profile', async (req, res) => {
+function isMainModule() {
+  if (!process.argv[1]) return false;
   try {
-    const { liked, disliked, saved } = req.body || {};
-
-    const payload = {
-      liked: normalizeTasteItems(liked),
-      disliked: normalizeTasteItems(disliked),
-      saved: normalizeTasteItems(saved),
-    };
-
-    if (payload.liked.length + payload.disliked.length + payload.saved.length === 0) {
-      return res.status(400).json({
-        error: 'Need at least some liked, disliked, or saved items to build a taste profile.',
-      });
-    }
-
-    const data = await generateTasteProfile(payload);
-    return res.json(data);
-  } catch (error) {
-    return sendError(res, error, 'Taste profile generation failed. Please try again.');
+    const entry = fs.realpathSync(path.resolve(process.argv[1]));
+    const self = fs.realpathSync(fileURLToPath(import.meta.url));
+    return entry.toLowerCase() === self.toLowerCase();
+  } catch {
+    return false;
   }
-});
+}
 
-app.listen(PORT, () => {
-  console.log(`AI recommender server listening on http://localhost:${PORT}`);
-});
+if (isMainModule()) {
+  app.listen(PORT, () => {
+    console.log(`AI recommender server listening on http://localhost:${PORT}`);
+  });
+}
