@@ -1,10 +1,24 @@
 /**
- * API Client with automatic CSRF token management and JSON handling.
+ * API Client with automatic CSRF token management (reading recs_csrf cookie) and JSON handling.
  */
 
 let cachedCsrfToken = null;
 
+function readCookie(name) {
+  if (typeof document === 'undefined') return '';
+  const match = document.cookie
+    .split(';')
+    .map((c) => c.trim())
+    .find((c) => c.startsWith(`${name}=`));
+  return match ? decodeURIComponent(match.slice(name.length + 1)) : '';
+}
+
 export async function getCsrfToken() {
+  const cookieToken = readCookie('recs_csrf');
+  if (cookieToken) {
+    cachedCsrfToken = cookieToken;
+    return cookieToken;
+  }
   if (cachedCsrfToken) return cachedCsrfToken;
   try {
     const res = await fetch('/api/auth/csrf', { credentials: 'include' });
