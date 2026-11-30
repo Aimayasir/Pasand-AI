@@ -1,0 +1,1505 @@
+[
+  {
+    "recipe_name": "Chicken Biryani",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "45 minutes",
+    "ingredients": [
+      {"name": "Chicken", "quantity": "500 grams"},
+      {"name": "Basmati Rice", "quantity": "500 grams"},
+      {"name": "Onions", "quantity": "3 medium"},
+      {"name": "Tomatoes", "quantity": "2 medium"},
+      {"name": "Yogurt", "quantity": "1 cup"},
+      {"name": "Ginger Garlic Paste", "quantity": "2 tablespoons"},
+      {"name": "Biryani Masala", "quantity": "3 tablespoons"},
+      {"name": "Green Chilies", "quantity": "4"},
+      {"name": "Fresh Coriander", "quantity": "1/2 cup"},
+      {"name": "Fresh Mint", "quantity": "1/2 cup"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Lemon Juice", "quantity": "2 tablespoons"},
+      {"name": "Yellow Food Color", "quantity": "A pinch"}
+    ],
+    "instructions": [
+      "Wash and soak the basmati rice for 30 minutes.",
+      "Heat oil in a pot and fry sliced onions until golden brown.",
+      "Add ginger garlic paste and chicken. Cook for 5 minutes.",
+      "Add tomatoes, yogurt, biryani masala, and salt.",
+      "Cook until the chicken is tender and the gravy thickens.",
+      "Boil rice in salted water until it is approximately 70 percent cooked.",
+      "Spread half of the rice over the chicken gravy.",
+      "Add coriander, mint, green chilies, and lemon juice.",
+      "Add the remaining rice and sprinkle yellow food color.",
+      "Cover the pot and cook on low heat for 15 to 20 minutes.",
+      "Gently mix the layers and serve hot."
+    ],
+    "serving_suggestions": ["Raita", "Fresh salad", "Mint chutney"]
+  },
+  {
+    "recipe_name": "Aloo Paratha",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "20 minutes",
+    "ingredients": [
+      {"name": "Whole Wheat Flour", "quantity": "3 cups"},
+      {"name": "Potatoes", "quantity": "4 medium"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cooking Oil", "quantity": "1/4 cup"}
+    ],
+    "instructions": [
+      "Boil the potatoes until soft, peel and mash them well.",
+      "Mix chopped green chilies, coriander, cumin, red chili powder and salt into the mashed potatoes.",
+      "Knead the flour with water and a pinch of salt into a soft dough and rest for 10 minutes.",
+      "Make balls from the dough, fill each with the potato mixture and seal.",
+      "Roll out each ball gently into a round paratha.",
+      "Cook on a hot griddle, applying oil on both sides until golden brown.",
+      "Serve hot."
+    ],
+    "serving_suggestions": ["Plain yogurt", "Pickle", "Chai"]
+  },
+  {
+    "recipe_name": "Masala Omelette",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "10 minutes",
+    "ingredients": [
+      {"name": "Eggs", "quantity": "8"},
+      {"name": "Onion", "quantity": "1 medium"},
+      {"name": "Tomato", "quantity": "1 medium"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Red Chili Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cooking Oil", "quantity": "4 tablespoons"}
+    ],
+    "instructions": [
+      "Finely chop the onion, tomato, green chilies and coriander.",
+      "Beat the eggs in a bowl with salt and red chili powder.",
+      "Mix the chopped vegetables into the beaten eggs.",
+      "Heat a tablespoon of oil in a pan and pour in a quarter of the mixture.",
+      "Cook on medium heat until set, flip and cook the other side for 1 minute.",
+      "Repeat with the remaining mixture and serve hot."
+    ],
+    "serving_suggestions": ["Paratha", "Toast", "Chai"]
+  },
+  {
+    "recipe_name": "Chicken Karahi",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "35 minutes",
+    "ingredients": [
+      {"name": "Chicken", "quantity": "1 kg"},
+      {"name": "Tomatoes", "quantity": "5 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "2 tablespoons"},
+      {"name": "Green Chilies", "quantity": "6"},
+      {"name": "Yogurt", "quantity": "1/2 cup"},
+      {"name": "Red Chili Powder", "quantity": "2 teaspoons"},
+      {"name": "Coriander Powder", "quantity": "1 tablespoon"},
+      {"name": "Garam Masala", "quantity": "1 teaspoon"},
+      {"name": "Fresh Ginger", "quantity": "2 inch piece, julienned"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Heat oil in a karahi and add the chicken with ginger garlic paste.",
+      "Fry on high heat for 8 to 10 minutes until the chicken changes color.",
+      "Add chopped tomatoes, salt, red chili powder and coriander powder.",
+      "Cover and cook on medium heat until the tomatoes break down and the chicken is tender.",
+      "Add yogurt and cook on high heat until the oil separates.",
+      "Add green chilies, julienned ginger and garam masala and cook for 2 more minutes.",
+      "Serve hot straight from the karahi."
+    ],
+    "serving_suggestions": ["Naan", "Tandoori roti", "Fresh salad"]
+  },
+  {
+    "recipe_name": "Dal Tadka",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "30 minutes",
+    "ingredients": [
+      {"name": "Yellow Lentils (Masoor or Moong Dal)", "quantity": "1.5 cups"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Onion", "quantity": "1 medium"},
+      {"name": "Tomato", "quantity": "1 medium"},
+      {"name": "Garlic", "quantity": "5 cloves"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Dried Red Chilies", "quantity": "3"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Cooking Oil", "quantity": "1/4 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Wash the lentils and boil with turmeric, salt and 4 cups of water until soft.",
+      "Mash the lentils lightly to a thick, smooth consistency.",
+      "Heat oil in a small pan and fry cumin seeds, dried red chilies and sliced garlic until golden.",
+      "Add chopped onion and tomato and cook until soft.",
+      "Add red chili powder and pour this tadka over the lentils.",
+      "Simmer for 5 minutes and serve hot."
+    ],
+    "serving_suggestions": ["Steamed rice", "Roti", "Onion salad"]
+  },
+  {
+    "recipe_name": "Aloo Gobi",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "30 minutes",
+    "ingredients": [
+      {"name": "Cauliflower", "quantity": "1 medium"},
+      {"name": "Potatoes", "quantity": "3 medium"},
+      {"name": "Onion", "quantity": "1 medium"},
+      {"name": "Tomatoes", "quantity": "2 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Cooking Oil", "quantity": "1/3 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Cut the cauliflower into florets and the potatoes into cubes.",
+      "Heat oil and fry cumin seeds, then add sliced onion until golden.",
+      "Add ginger garlic paste and tomatoes and cook until soft.",
+      "Add turmeric, red chili powder and salt and cook until oil separates.",
+      "Add potatoes and cauliflower, mix well and cover.",
+      "Cook on low heat for 15 to 20 minutes until the vegetables are tender.",
+      "Garnish with fresh coriander and serve."
+    ],
+    "serving_suggestions": ["Roti", "Plain yogurt", "Salad"]
+  },
+  {
+    "recipe_name": "Beef Nihari",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "3 hours",
+    "ingredients": [
+      {"name": "Beef Shank (with bone)", "quantity": "1 kg"},
+      {"name": "Onions", "quantity": "2 large"},
+      {"name": "Ginger Garlic Paste", "quantity": "2 tablespoons"},
+      {"name": "Nihari Masala", "quantity": "4 tablespoons"},
+      {"name": "Whole Wheat Flour", "quantity": "3 tablespoons"},
+      {"name": "Cooking Oil", "quantity": "3/4 cup"},
+      {"name": "Fresh Ginger", "quantity": "2 inch piece, julienned"},
+      {"name": "Green Chilies", "quantity": "4"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Lemon", "quantity": "2"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Fry sliced onions in oil until golden brown and remove half for garnish.",
+      "Add the beef and ginger garlic paste and fry for 10 minutes.",
+      "Add nihari masala and salt and mix well.",
+      "Add 6 cups of water, cover and cook on low heat for about 2.5 hours until the meat is very tender.",
+      "Dissolve the flour in a little cold water and stir it into the gravy.",
+      "Simmer for 15 minutes until the gravy is thick and glossy.",
+      "Top with fried onions, ginger, green chilies, coriander and lemon juice."
+    ],
+    "serving_suggestions": ["Naan", "Kulcha", "Lemon wedges"]
+  },
+  {
+    "recipe_name": "Chana Chaat",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "0 minutes",
+    "ingredients": [
+      {"name": "Boiled Chickpeas", "quantity": "2 cups"},
+      {"name": "Boiled Potatoes", "quantity": "2 medium"},
+      {"name": "Onion", "quantity": "1 medium"},
+      {"name": "Tomato", "quantity": "1 medium"},
+      {"name": "Green Chilies", "quantity": "2"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Chaat Masala", "quantity": "2 teaspoons"},
+      {"name": "Tamarind Chutney", "quantity": "3 tablespoons"},
+      {"name": "Lemon Juice", "quantity": "2 tablespoons"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Dice the boiled potatoes, onion, tomato and green chilies.",
+      "Combine the chickpeas and chopped ingredients in a large bowl.",
+      "Add chaat masala, salt, tamarind chutney and lemon juice.",
+      "Toss well and top with fresh coriander.",
+      "Serve immediately."
+    ],
+    "serving_suggestions": ["Papri", "Chai", "Mint chutney"]
+  },
+  {
+    "recipe_name": "Vegetable Pakora",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "ingredients": [
+      {"name": "Gram Flour (Besan)", "quantity": "1.5 cups"},
+      {"name": "Potato", "quantity": "2 medium"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Spinach", "quantity": "1 cup, chopped"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Coriander Seeds", "quantity": "1 tablespoon, crushed"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cooking Oil", "quantity": "2 cups for frying"}
+    ],
+    "instructions": [
+      "Slice the onions and potatoes thinly and chop the spinach and green chilies.",
+      "Mix gram flour with salt, red chili powder, crushed coriander and cumin.",
+      "Add the vegetables and enough water to make a thick batter.",
+      "Heat oil in a deep pan on medium heat.",
+      "Drop spoonfuls of batter into the hot oil and fry until golden and crisp.",
+      "Drain on paper towels and serve hot."
+    ],
+    "serving_suggestions": ["Mint chutney", "Tamarind chutney", "Chai"]
+  },
+  {
+    "recipe_name": "Kheer",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "1 hour",
+    "ingredients": [
+      {"name": "Full Fat Milk", "quantity": "1.5 liters"},
+      {"name": "Basmati Rice", "quantity": "1/2 cup"},
+      {"name": "Sugar", "quantity": "3/4 cup"},
+      {"name": "Green Cardamom", "quantity": "4 pods"},
+      {"name": "Almonds", "quantity": "2 tablespoons, sliced"},
+      {"name": "Pistachios", "quantity": "2 tablespoons, sliced"}
+    ],
+    "instructions": [
+      "Wash the rice and soak it for 20 minutes.",
+      "Bring the milk to a boil in a heavy-bottomed pot with the cardamom.",
+      "Add the rice and cook on low heat for 40 to 45 minutes, stirring often.",
+      "Add sugar when the rice is completely soft and the milk has thickened.",
+      "Cook for 5 more minutes and remove from heat.",
+      "Garnish with almonds and pistachios and serve warm or chilled."
+    ],
+    "serving_suggestions": ["Served chilled", "Topped with silver leaf (varq)"]
+  },
+  {
+    "recipe_name": "Gajar Ka Halwa",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "50 minutes",
+    "ingredients": [
+      {"name": "Carrots", "quantity": "1 kg, grated"},
+      {"name": "Full Fat Milk", "quantity": "1 liter"},
+      {"name": "Sugar", "quantity": "3/4 cup"},
+      {"name": "Ghee", "quantity": "1/3 cup"},
+      {"name": "Green Cardamom Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Almonds", "quantity": "2 tablespoons, sliced"},
+      {"name": "Raisins", "quantity": "2 tablespoons"}
+    ],
+    "instructions": [
+      "Cook the grated carrots with milk in a heavy pot on medium heat.",
+      "Stir occasionally until the milk has fully evaporated, about 30 minutes.",
+      "Add sugar and cook until the moisture dries up.",
+      "Add ghee and fry the halwa on low heat for 10 minutes until it turns deep red.",
+      "Mix in cardamom powder, almonds and raisins.",
+      "Serve warm."
+    ],
+    "serving_suggestions": ["Topped with khoya", "Served with vanilla ice cream"]
+  },
+  {
+    "recipe_name": "Chicken Seekh Kebab",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "15 minutes",
+    "ingredients": [
+      {"name": "Minced Chicken", "quantity": "500 grams"},
+      {"name": "Onion", "quantity": "1 medium, finely chopped"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Green Chilies", "quantity": "4"},
+      {"name": "Fresh Coriander", "quantity": "1/2 cup"},
+      {"name": "Red Chili Powder", "quantity": "2 teaspoons"},
+      {"name": "Garam Masala", "quantity": "1 teaspoon"},
+      {"name": "Cumin Powder", "quantity": "1 teaspoon"},
+      {"name": "Bread Slice", "quantity": "1"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cooking Oil", "quantity": "3 tablespoons"}
+    ],
+    "instructions": [
+      "Combine the mince with onion, ginger garlic paste, chopped chilies, coriander and all spices.",
+      "Add the bread slice crumbled fine and knead the mixture well for 5 minutes.",
+      "Rest the mixture for 15 minutes.",
+      "Shape portions around skewers into long kebabs.",
+      "Grill or pan-fry in oil on medium heat, turning until cooked and browned on all sides.",
+      "Serve hot."
+    ],
+    "serving_suggestions": ["Mint chutney", "Naan", "Onion rings with lemon"]
+  },
+  {
+    "recipe_name": "Palak Paneer",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "ingredients": [
+      {"name": "Spinach", "quantity": "700 grams"},
+      {"name": "Paneer", "quantity": "250 grams, cubed"},
+      {"name": "Onion", "quantity": "1 medium"},
+      {"name": "Tomato", "quantity": "1 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Garam Masala", "quantity": "1/2 teaspoon"},
+      {"name": "Fresh Cream", "quantity": "3 tablespoons"},
+      {"name": "Cooking Oil", "quantity": "1/4 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Blanch the spinach in boiling water for 2 minutes, then blend with green chilies into a smooth puree.",
+      "Heat oil and fry the paneer cubes lightly until golden, then set aside.",
+      "In the same oil, add cumin seeds and chopped onion and cook until golden.",
+      "Add ginger garlic paste and tomato and cook until soft.",
+      "Add the spinach puree, salt and garam masala and cook for 8 minutes.",
+      "Add the paneer and cream, simmer for 3 minutes and serve."
+    ],
+    "serving_suggestions": ["Naan", "Roti", "Steamed rice"]
+  },
+  {
+    "recipe_name": "Chicken Pulao",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "45 minutes",
+    "ingredients": [
+      {"name": "Chicken", "quantity": "500 grams"},
+      {"name": "Basmati Rice", "quantity": "2 cups"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Whole Spices (cinnamon, cloves, cardamom, bay leaf)", "quantity": "1 tablespoon mixed"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Green Chilies", "quantity": "4"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Wash and soak the rice for 30 minutes.",
+      "Fry sliced onions in oil until golden and add whole spices and cumin seeds.",
+      "Add the chicken and ginger garlic paste and fry for 8 minutes.",
+      "Add 4 cups of water, salt and green chilies and cook until the chicken is tender, forming a flavorful stock.",
+      "Add the drained rice and cook on high heat until the water reduces to the level of the rice.",
+      "Cover and cook on low heat (dum) for 15 minutes.",
+      "Gently mix and serve hot."
+    ],
+    "serving_suggestions": ["Raita", "Kachumber salad", "Pickle"]
+  },
+  {
+    "recipe_name": "Aloo Gosht",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "1 hour 15 minutes",
+    "ingredients": [
+      {"name": "Mutton", "quantity": "750 grams"},
+      {"name": "Potatoes", "quantity": "4 medium"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "3 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "2 tablespoons"},
+      {"name": "Red Chili Powder", "quantity": "2 teaspoons"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Coriander Powder", "quantity": "1 tablespoon"},
+      {"name": "Garam Masala", "quantity": "1 teaspoon"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Fry sliced onions in oil until golden brown.",
+      "Add the mutton and ginger garlic paste and fry for 10 minutes.",
+      "Add tomatoes, red chili powder, turmeric, coriander powder and salt.",
+      "Add 2 cups of water, cover and cook on low heat until the mutton is nearly tender, about 50 minutes.",
+      "Add the potatoes cut in halves and cook until soft, about 15 minutes.",
+      "Sprinkle garam masala and simmer until the gravy thickens."
+    ],
+    "serving_suggestions": ["Roti", "Naan", "Onion and lemon salad"]
+  },
+  {
+    "recipe_name": "Keema Matar",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "30 minutes",
+    "ingredients": [
+      {"name": "Minced Beef", "quantity": "500 grams"},
+      {"name": "Green Peas", "quantity": "1 cup"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "2 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1.5 tablespoons"},
+      {"name": "Red Chili Powder", "quantity": "1.5 teaspoons"},
+      {"name": "Coriander Powder", "quantity": "1 tablespoon"},
+      {"name": "Garam Masala", "quantity": "1 teaspoon"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Cooking Oil", "quantity": "1/3 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Fry chopped onions in oil until golden brown.",
+      "Add ginger garlic paste and mince and cook for 10 minutes, breaking up lumps.",
+      "Add tomatoes, red chili powder, coriander powder and salt and cook until the oil separates.",
+      "Add peas and a half cup of water, cover and cook for 10 to 12 minutes.",
+      "Add green chilies and garam masala and cook until dry.",
+      "Garnish with coriander and serve hot."
+    ],
+    "serving_suggestions": ["Roti", "Paratha", "Raita"]
+  },
+  {
+    "recipe_name": "Halwa Puri",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "40 minutes",
+    "ingredients": [
+      {"name": "Refined Flour (Maida)", "quantity": "3 cups"},
+      {"name": "Semolina (Suji)", "quantity": "1 cup"},
+      {"name": "Sugar", "quantity": "3/4 cup"},
+      {"name": "Ghee", "quantity": "1/3 cup"},
+      {"name": "Green Cardamom Powder", "quantity": "1 teaspoon"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Salt", "quantity": "1 teaspoon"},
+      {"name": "Cooking Oil", "quantity": "2 cups for frying"}
+    ],
+    "instructions": [
+      "Mix 2 cups of the flour with salt, cumin seeds and 2 tablespoons of oil, then knead into a stiff dough with water and rest for 20 minutes.",
+      "Heat ghee in a pan and roast the semolina on low heat until fragrant and light golden.",
+      "Add 3 cups of hot water and sugar and cook, stirring, until the halwa thickens and leaves the sides of the pan.",
+      "Mix in cardamom powder and keep the halwa warm.",
+      "Make small balls from the dough and roll them into thin rounds.",
+      "Deep fry the puris in hot oil, pressing gently until they puff up and turn golden.",
+      "Serve the puris hot with the halwa."
+    ],
+    "serving_suggestions": ["Chanay (chickpea curry)", "Aloo ki bhujia", "Chai"]
+  },
+  {
+    "recipe_name": "Chanay Masala",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "40 minutes",
+    "ingredients": [
+      {"name": "Boiled Chickpeas", "quantity": "3 cups"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "3 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Red Chili Powder", "quantity": "1.5 teaspoons"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Coriander Powder", "quantity": "1 tablespoon"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Cooking Oil", "quantity": "1/3 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Heat oil and fry cumin seeds, then add chopped onions and cook until golden.",
+      "Add ginger garlic paste and cook for 1 minute.",
+      "Add chopped tomatoes, red chili powder, turmeric, coriander powder and salt and cook until the oil separates.",
+      "Add the boiled chickpeas and 1.5 cups of water.",
+      "Cover and simmer on low heat for 20 minutes, lightly mashing a few chickpeas to thicken the gravy.",
+      "Add green chilies and garnish with fresh coriander."
+    ],
+    "serving_suggestions": ["Puri", "Naan", "Sliced onion and lemon"]
+  },
+  {
+    "recipe_name": "Chicken Haleem",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "2 hours",
+    "ingredients": [
+      {"name": "Boneless Chicken", "quantity": "500 grams"},
+      {"name": "Mixed Lentils and Barley (Haleem Mix)", "quantity": "1.5 cups, soaked overnight"},
+      {"name": "Broken Wheat (Daliya)", "quantity": "1/2 cup, soaked overnight"},
+      {"name": "Onions", "quantity": "3 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "2 tablespoons"},
+      {"name": "Red Chili Powder", "quantity": "2 teaspoons"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Garam Masala", "quantity": "1 teaspoon"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup"},
+      {"name": "Fresh Ginger", "quantity": "1 inch piece, julienned"},
+      {"name": "Green Chilies", "quantity": "4"},
+      {"name": "Lemon", "quantity": "2"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Boil the soaked lentils, barley and broken wheat in 8 cups of water with salt and turmeric until completely soft.",
+      "Fry sliced onions in oil until golden brown and remove half for garnish.",
+      "Add the chicken, ginger garlic paste, red chili powder and a splash of water to the remaining onions and cook until tender.",
+      "Shred the cooked chicken and mix it into the boiled lentils.",
+      "Mash and stir vigorously on low heat for 30 minutes until the mixture becomes smooth and stretchy.",
+      "Add garam masala and adjust salt.",
+      "Top with fried onions, ginger, green chilies and lemon juice."
+    ],
+    "serving_suggestions": ["Naan", "Lemon wedges", "Fresh mint"]
+  },
+  {
+    "recipe_name": "Chicken Korma",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "45 minutes",
+    "ingredients": [
+      {"name": "Chicken", "quantity": "1 kg"},
+      {"name": "Onions", "quantity": "3 medium"},
+      {"name": "Yogurt", "quantity": "1 cup"},
+      {"name": "Ginger Garlic Paste", "quantity": "2 tablespoons"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Coriander Powder", "quantity": "1 tablespoon"},
+      {"name": "Korma Masala", "quantity": "2 tablespoons"},
+      {"name": "Green Cardamom", "quantity": "4 pods"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup"},
+      {"name": "Fresh Cream", "quantity": "1/4 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Fry sliced onions until golden brown, then blend half into a paste with a little yogurt.",
+      "In the same oil, add cardamom, chicken and ginger garlic paste and fry for 8 minutes.",
+      "Add red chili powder, coriander powder, korma masala and salt.",
+      "Add the remaining yogurt and the onion paste and cook until the oil separates.",
+      "Add 1 cup of water, cover and cook on low heat for 25 minutes until the chicken is tender.",
+      "Stir in the cream and cook for 3 more minutes."
+    ],
+    "serving_suggestions": ["Naan", "Sheermal", "Steamed rice"]
+  },
+  {
+    "recipe_name": "Chapli Kebab",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "20 minutes",
+    "ingredients": [
+      {"name": "Minced Beef", "quantity": "500 grams"},
+      {"name": "Onion", "quantity": "1 large, finely chopped"},
+      {"name": "Tomato", "quantity": "1 medium, finely chopped"},
+      {"name": "Green Chilies", "quantity": "4"},
+      {"name": "Fresh Coriander", "quantity": "1/2 cup"},
+      {"name": "Coriander Seeds", "quantity": "1 tablespoon, crushed"},
+      {"name": "Pomegranate Seeds (Anardana)", "quantity": "1 tablespoon, crushed"},
+      {"name": "Red Chili Flakes", "quantity": "2 teaspoons"},
+      {"name": "Cornflour", "quantity": "2 tablespoons"},
+      {"name": "Egg", "quantity": "1"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cooking Oil", "quantity": "1 cup for shallow frying"}
+    ],
+    "instructions": [
+      "Combine the mince with onion, tomato, green chilies, coriander, crushed spices, chili flakes and salt.",
+      "Add the egg and cornflour and mix well for 3 to 5 minutes.",
+      "Rest the mixture for 15 minutes.",
+      "Shape into flat, round patties about 1 cm thick.",
+      "Shallow fry in hot oil on medium heat for 4 to 5 minutes per side until crisp and browned.",
+      "Serve hot."
+    ],
+    "serving_suggestions": ["Naan", "Mint chutney", "Sliced tomatoes and onions"]
+  },
+  {
+    "recipe_name": "Lahori Fish Fry",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "15 minutes",
+    "ingredients": [
+      {"name": "Boneless White Fish Fillets (Rahu or Singhara)", "quantity": "750 grams"},
+      {"name": "Gram Flour (Besan)", "quantity": "1/2 cup"},
+      {"name": "Rice Flour", "quantity": "2 tablespoons"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Ajwain (Carom Seeds)", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "2 teaspoons"},
+      {"name": "Coriander Seeds", "quantity": "1 tablespoon, crushed"},
+      {"name": "Lemon Juice", "quantity": "2 tablespoons"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cooking Oil", "quantity": "2 cups for frying"}
+    ],
+    "instructions": [
+      "Cut the fish into medium pieces and marinate with ginger garlic paste, lemon juice, salt and half the red chili powder for 20 minutes.",
+      "Mix gram flour, rice flour, ajwain, crushed coriander, remaining chili powder and salt with a little water to make a thick batter.",
+      "Dip each fish piece in the batter to coat evenly.",
+      "Heat oil in a deep pan on medium heat.",
+      "Fry the fish for 4 to 5 minutes per side until golden and crisp.",
+      "Drain on paper towels and serve hot."
+    ],
+    "serving_suggestions": ["Mint chutney", "Naan", "Lemon wedges"]
+  },
+  {
+    "recipe_name": "Dal Mash",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "40 minutes",
+    "ingredients": [
+      {"name": "Mash Dal (Split Black Gram, Skinless)", "quantity": "1.5 cups"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Ginger", "quantity": "1 inch piece, finely chopped"},
+      {"name": "Garlic", "quantity": "6 cloves"},
+      {"name": "Onion", "quantity": "1 medium"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Cooking Oil", "quantity": "1/4 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Wash the dal and boil with turmeric, salt, ginger and 4 cups of water until soft but still holding some shape.",
+      "Heat oil in a pan and fry cumin seeds and sliced garlic until golden.",
+      "Add chopped onion and cook until browned.",
+      "Add red chili powder and immediately pour the tadka over the dal.",
+      "Add green chilies and simmer for 5 minutes.",
+      "Garnish with fresh coriander and serve."
+    ],
+    "serving_suggestions": ["Roti", "Steamed rice", "Pickle"]
+  },
+  {
+    "recipe_name": "Sarson Ka Saag",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "1 hour",
+    "ingredients": [
+      {"name": "Mustard Greens (Sarson)", "quantity": "1 kg"},
+      {"name": "Spinach", "quantity": "250 grams"},
+      {"name": "Cornmeal (Makai Ka Atta)", "quantity": "2 tablespoons"},
+      {"name": "Onion", "quantity": "1 large"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Green Chilies", "quantity": "4"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Ghee", "quantity": "1/4 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Wash and chop the mustard greens and spinach and boil with green chilies and a little water until completely soft.",
+      "Add the cornmeal and cook for 10 minutes while stirring.",
+      "Mash or blend coarsely to a thick, rustic texture.",
+      "Heat ghee in a pan and fry chopped onion until golden.",
+      "Add ginger garlic paste and red chili powder and cook for 2 minutes.",
+      "Mix this tarka into the saag, add salt and simmer for 10 minutes."
+    ],
+    "serving_suggestions": ["Makki ki roti", "Fresh white butter", "Lassi"]
+  },
+  {
+    "recipe_name": "Bhindi Masala",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "ingredients": [
+      {"name": "Okra (Bhindi)", "quantity": "500 grams"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "2 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Coriander Powder", "quantity": "1 teaspoon"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Green Chilies", "quantity": "2"},
+      {"name": "Cooking Oil", "quantity": "1/3 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Wash the okra, dry thoroughly and cut into 2 inch pieces.",
+      "Heat a little oil and fry the okra on medium heat for 8 to 10 minutes until slightly crisp, then set aside.",
+      "In the remaining oil, fry cumin seeds and sliced onions until golden.",
+      "Add ginger garlic paste and tomatoes and cook until soft.",
+      "Add turmeric, red chili powder, coriander powder and salt and cook until the oil separates.",
+      "Return the okra and green chilies to the pan, mix gently and cook covered on low heat for 5 minutes."
+    ],
+    "serving_suggestions": ["Roti", "Dal", "Plain yogurt"]
+  },
+  {
+    "recipe_name": "Kadhi Pakora",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "50 minutes",
+    "ingredients": [
+      {"name": "Yogurt (sour)", "quantity": "2 cups"},
+      {"name": "Gram Flour (Besan)", "quantity": "1 cup (plus 1/2 cup for pakoras)"},
+      {"name": "Onion", "quantity": "1 large"},
+      {"name": "Turmeric Powder", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Fenugreek Seeds", "quantity": "1/2 teaspoon"},
+      {"name": "Dried Red Chilies", "quantity": "3"},
+      {"name": "Garlic", "quantity": "4 cloves"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup plus extra for frying"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Whisk the yogurt, 1 cup gram flour, turmeric, red chili powder, salt and 5 cups of water until smooth.",
+      "Cook the mixture on medium heat, stirring constantly until it boils, then simmer on low heat for 30 minutes.",
+      "Mix the remaining gram flour with chopped onion, salt and a little water into a thick batter and fry small pakoras until golden.",
+      "Add the pakoras to the kadhi and simmer for 10 minutes.",
+      "Heat 1/4 cup oil and fry cumin, fenugreek, dried red chilies and sliced garlic until dark golden.",
+      "Pour this tarka over the kadhi and serve."
+    ],
+    "serving_suggestions": ["Steamed rice", "Roti", "Raw onion salad"]
+  },
+  {
+    "recipe_name": "Aloo Samosa",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "40 minutes",
+    "cooking_time": "25 minutes",
+    "ingredients": [
+      {"name": "Refined Flour (Maida)", "quantity": "2 cups"},
+      {"name": "Potatoes", "quantity": "4 medium, boiled"},
+      {"name": "Green Peas", "quantity": "1/2 cup"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Coriander Seeds", "quantity": "1 tablespoon, crushed"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Ajwain (Carom Seeds)", "quantity": "1/2 teaspoon"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cooking Oil", "quantity": "2 cups for frying plus 1/4 cup for dough and filling"}
+    ],
+    "instructions": [
+      "Mix flour with ajwain, salt and 1/4 cup oil, then knead into a stiff dough with water and rest for 30 minutes.",
+      "Heat a little oil and fry cumin and crushed coriander, then add mashed potatoes, peas, red chili powder, green chilies, coriander and salt.",
+      "Cook the filling for 3 minutes and let it cool.",
+      "Divide the dough into balls, roll into ovals and cut each in half.",
+      "Shape each half into a cone, fill with the potato mixture and seal the edges with water.",
+      "Deep fry on low to medium heat for 10 to 12 minutes until golden and crisp."
+    ],
+    "serving_suggestions": ["Tamarind chutney", "Mint chutney", "Chai"]
+  },
+  {
+    "recipe_name": "Dahi Bhallay",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "20 minutes",
+    "ingredients": [
+      {"name": "Mash Dal (Split Black Gram, Skinless)", "quantity": "1 cup, soaked overnight"},
+      {"name": "Yogurt", "quantity": "3 cups"},
+      {"name": "Sugar", "quantity": "1 tablespoon"},
+      {"name": "Cumin Powder (roasted)", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Chaat Masala", "quantity": "1 teaspoon"},
+      {"name": "Tamarind Chutney", "quantity": "1/4 cup"},
+      {"name": "Green Chilies", "quantity": "2"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cooking Oil", "quantity": "2 cups for frying"}
+    ],
+    "instructions": [
+      "Drain the soaked dal and grind it to a thick, fluffy batter with minimal water, then whisk well and add salt.",
+      "Heat oil and drop spoonfuls of batter, frying until light golden.",
+      "Soak the fried bhallay in warm salted water for 10 minutes, then gently squeeze out the water.",
+      "Whisk the yogurt with sugar and salt until smooth.",
+      "Arrange the bhallay on a dish and pour the yogurt over them.",
+      "Top with roasted cumin, red chili powder, chaat masala, tamarind chutney and chopped green chilies."
+    ],
+    "serving_suggestions": ["Papri", "Chilled serving", "Chai"]
+  },
+  {
+    "recipe_name": "Zarda",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "35 minutes",
+    "ingredients": [
+      {"name": "Basmati Rice", "quantity": "2 cups"},
+      {"name": "Sugar", "quantity": "1.25 cups"},
+      {"name": "Ghee", "quantity": "1/2 cup"},
+      {"name": "Green Cardamom", "quantity": "5 pods"},
+      {"name": "Cloves", "quantity": "4"},
+      {"name": "Yellow Food Color", "quantity": "A pinch"},
+      {"name": "Almonds", "quantity": "2 tablespoons, sliced"},
+      {"name": "Pistachios", "quantity": "2 tablespoons, sliced"},
+      {"name": "Raisins", "quantity": "2 tablespoons"},
+      {"name": "Coconut (dried slices)", "quantity": "2 tablespoons"}
+    ],
+    "instructions": [
+      "Wash and soak the rice for 30 minutes.",
+      "Boil the rice with cardamom and cloves in plenty of water until 80 percent cooked and drain.",
+      "Dissolve the food color in a little water and mix it gently into the rice.",
+      "Make a sugar syrup by cooking sugar with 1/2 cup water for 5 minutes.",
+      "Layer the rice, syrup, ghee, dry fruits and coconut in a pot.",
+      "Cover tightly and cook on low heat (dum) for 15 minutes.",
+      "Gently mix and serve warm."
+    ],
+    "serving_suggestions": ["Served warm", "Topped with silver leaf (varq)"]
+  },
+  {
+    "recipe_name": "Sheer Khurma",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "30 minutes",
+    "ingredients": [
+      {"name": "Vermicelli (Seviyan)", "quantity": "1 cup"},
+      {"name": "Full Fat Milk", "quantity": "1.5 liters"},
+      {"name": "Sugar", "quantity": "1/2 cup"},
+      {"name": "Dates (Chuhara)", "quantity": "8, sliced"},
+      {"name": "Ghee", "quantity": "2 tablespoons"},
+      {"name": "Green Cardamom", "quantity": "4 pods"},
+      {"name": "Almonds", "quantity": "2 tablespoons, sliced"},
+      {"name": "Pistachios", "quantity": "2 tablespoons, sliced"},
+      {"name": "Raisins", "quantity": "2 tablespoons"}
+    ],
+    "instructions": [
+      "Heat ghee in a pot and fry the vermicelli on low heat until golden brown, then set aside.",
+      "Boil the milk with cardamom and simmer for 10 minutes until slightly reduced.",
+      "Add the fried vermicelli, dates and sugar and cook for 10 minutes.",
+      "Add the almonds, pistachios and raisins and cook for 5 more minutes until thick.",
+      "Serve warm or chilled."
+    ],
+    "serving_suggestions": ["Served warm", "Chilled with extra nuts"]
+  },
+  {
+    "recipe_name": "Shami Kebab",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "45 minutes",
+    "ingredients": [
+      {"name": "Beef Mince", "quantity": "500 grams"},
+      {"name": "Chana Dal (Split Chickpeas)", "quantity": "1/2 cup, soaked 1 hour"},
+      {"name": "Onion", "quantity": "1 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Whole Spices (cinnamon, cloves, cumin)", "quantity": "1 tablespoon mixed"},
+      {"name": "Dried Red Chilies", "quantity": "5"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Egg", "quantity": "1"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup for frying"}
+    ],
+    "instructions": [
+      "Boil the mince, chana dal, onion, ginger garlic paste, whole spices, dried red chilies and salt with 1.5 cups of water until the water dries up and the dal is soft.",
+      "Cool the mixture and grind it into a smooth, thick paste.",
+      "Mix in chopped green chilies and coriander.",
+      "Shape into round, flat patties.",
+      "Dip each patty in beaten egg and shallow fry until golden brown on both sides.",
+      "Serve hot."
+    ],
+    "serving_suggestions": ["Mint chutney", "Naan", "Burger bun"]
+  },
+  {
+    "recipe_name": "Chicken Handi",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "40 minutes",
+    "ingredients": [
+      {"name": "Chicken", "quantity": "1 kg"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "3 medium"},
+      {"name": "Yogurt", "quantity": "3/4 cup"},
+      {"name": "Ginger Garlic Paste", "quantity": "2 tablespoons"},
+      {"name": "Red Chili Powder", "quantity": "1.5 teaspoons"},
+      {"name": "Coriander Powder", "quantity": "1 tablespoon"},
+      {"name": "Garam Masala", "quantity": "1 teaspoon"},
+      {"name": "Fresh Cream", "quantity": "1/3 cup"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Heat oil in a handi and fry sliced onions until light golden.",
+      "Add chicken and ginger garlic paste and fry for 8 minutes.",
+      "Add tomatoes, yogurt, red chili powder, coriander powder and salt and cook until the oil separates.",
+      "Cover and cook on low heat for 20 minutes until the chicken is tender.",
+      "Add cream, green chilies and garam masala and cook for 5 more minutes.",
+      "Serve hot straight from the handi."
+    ],
+    "serving_suggestions": ["Naan", "Roghni naan", "Fresh salad"]
+  },
+  {
+    "recipe_name": "Sweet Lassi",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "0 minutes",
+    "ingredients": [
+      {"name": "Yogurt", "quantity": "3 cups"},
+      {"name": "Cold Milk", "quantity": "1 cup"},
+      {"name": "Sugar", "quantity": "1/3 cup"},
+      {"name": "Green Cardamom Powder", "quantity": "1/4 teaspoon"},
+      {"name": "Ice Cubes", "quantity": "1 cup"},
+      {"name": "Pistachios", "quantity": "2 tablespoons, crushed"}
+    ],
+    "instructions": [
+      "Add yogurt, milk, sugar, cardamom powder and ice cubes to a blender.",
+      "Blend for 1 to 2 minutes until thick and frothy.",
+      "Pour into tall glasses.",
+      "Garnish with crushed pistachios and serve chilled."
+    ],
+    "serving_suggestions": ["Paratha", "Halwa Puri", "Topped with malai (cream)"]
+  },
+  {
+    "recipe_name": "Chicken Tikka",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "20 minutes",
+    "ingredients": [
+      {"name": "Boneless Chicken", "quantity": "750 grams, cubed"},
+      {"name": "Yogurt", "quantity": "1/2 cup"},
+      {"name": "Ginger Garlic Paste", "quantity": "1.5 tablespoons"},
+      {"name": "Tikka Masala", "quantity": "3 tablespoons"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Lemon Juice", "quantity": "3 tablespoons"},
+      {"name": "Cooking Oil", "quantity": "1/4 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Mix yogurt, ginger garlic paste, tikka masala, red chili powder, lemon juice, oil and salt into a marinade.",
+      "Coat the chicken pieces and marinate for at least 4 hours or overnight.",
+      "Thread the chicken onto skewers.",
+      "Grill or bake at 220°C for 15 to 20 minutes, turning once, until charred and cooked through.",
+      "Serve hot."
+    ],
+    "serving_suggestions": ["Mint chutney", "Naan", "Onion rings with lemon"]
+  },
+  {
+    "recipe_name": "Moong Dal Khichdi",
+    "category": "Dinner",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "35 minutes",
+    "ingredients": [
+      {"name": "Basmati Rice", "quantity": "1 cup"},
+      {"name": "Yellow Moong Dal", "quantity": "1 cup"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Onion", "quantity": "1 medium"},
+      {"name": "Ginger", "quantity": "1 inch piece, finely chopped"},
+      {"name": "Ghee", "quantity": "3 tablespoons"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Wash and soak the rice and dal together for 20 minutes.",
+      "Heat ghee in a pot and fry cumin seeds, then add sliced onion and ginger until golden.",
+      "Add the drained rice and dal, turmeric and salt and mix well.",
+      "Add 5 cups of water and bring to a boil.",
+      "Cover and cook on low heat for 25 minutes until soft and porridge-like.",
+      "Serve hot with extra ghee on top."
+    ],
+    "serving_suggestions": ["Plain yogurt", "Papad", "Pickle"]
+  },
+  {
+    "recipe_name": "Gulab Jamun",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "30 minutes",
+    "ingredients": [
+      {"name": "Milk Powder", "quantity": "1 cup"},
+      {"name": "Refined Flour (Maida)", "quantity": "1/4 cup"},
+      {"name": "Baking Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Ghee", "quantity": "2 tablespoons"},
+      {"name": "Milk", "quantity": "1/4 cup, approximately"},
+      {"name": "Sugar", "quantity": "1.5 cups"},
+      {"name": "Green Cardamom", "quantity": "3 pods"},
+      {"name": "Rose Water", "quantity": "1 teaspoon"},
+      {"name": "Cooking Oil", "quantity": "2 cups for frying"}
+    ],
+    "instructions": [
+      "Boil sugar with 1.5 cups of water and cardamom for 8 minutes to make a light syrup and add rose water.",
+      "Mix milk powder, flour, baking powder and ghee, then add milk gradually to make a soft dough.",
+      "Roll the dough into smooth, crack-free small balls.",
+      "Fry the balls in oil on low heat, turning constantly, until deep golden brown.",
+      "Soak the fried balls in warm syrup for at least 1 hour.",
+      "Serve warm or at room temperature."
+    ],
+    "serving_suggestions": ["Served warm", "Topped with crushed pistachios"]
+  },
+  {
+    "recipe_name": "Siri Paya",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "4 hours",
+    "ingredients": [
+      {"name": "Goat Trotters (Paya)", "quantity": "1 kg"},
+      {"name": "Onions", "quantity": "2 large"},
+      {"name": "Ginger Garlic Paste", "quantity": "2 tablespoons"},
+      {"name": "Yogurt", "quantity": "1/2 cup"},
+      {"name": "Red Chili Powder", "quantity": "2 teaspoons"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Coriander Powder", "quantity": "1 tablespoon"},
+      {"name": "Garam Masala", "quantity": "1 teaspoon"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup"},
+      {"name": "Fresh Ginger", "quantity": "2 inch piece, julienned"},
+      {"name": "Green Chilies", "quantity": "4"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Lemon", "quantity": "2"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Clean the trotters well, boil for 10 minutes and discard the water.",
+      "Fry sliced onions in oil until golden brown and remove a handful for garnish.",
+      "Add ginger garlic paste, yogurt, red chili powder, turmeric, coriander powder and salt and cook for 5 minutes.",
+      "Add the trotters and fry for 10 minutes.",
+      "Add 8 cups of water, cover and cook on low heat for about 4 hours (or pressure cook for 1 hour) until the meat is falling off the bone.",
+      "Simmer uncovered until the gravy thickens and add garam masala.",
+      "Top with fried onions, ginger, green chilies, coriander and lemon juice."
+    ],
+    "serving_suggestions": ["Naan", "Kulcha", "Lemon wedges"]
+  },
+  {
+    "recipe_name": "Anda Curry",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "25 minutes",
+    "ingredients": [
+      {"name": "Eggs", "quantity": "6, boiled and peeled"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "3 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Coriander Powder", "quantity": "1 teaspoon"},
+      {"name": "Garam Masala", "quantity": "1/2 teaspoon"},
+      {"name": "Green Chilies", "quantity": "2"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Cooking Oil", "quantity": "1/3 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Make small slits in the boiled eggs and lightly fry them in a little oil until the skin turns golden, then set aside.",
+      "In the remaining oil, fry cumin seeds and chopped onions until golden brown.",
+      "Add ginger garlic paste and chopped tomatoes and cook until soft.",
+      "Add red chili powder, turmeric, coriander powder and salt and cook until the oil separates.",
+      "Add 1 cup of water and simmer for 8 minutes to make the gravy.",
+      "Add the eggs, green chilies and garam masala and simmer for 3 minutes.",
+      "Garnish with fresh coriander and serve."
+    ],
+    "serving_suggestions": ["Roti", "Paratha", "Steamed rice"]
+  },
+  {
+    "recipe_name": "Baingan Bharta",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "30 minutes",
+    "ingredients": [
+      {"name": "Eggplant (Baingan)", "quantity": "2 large, about 800 grams"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "2 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Cooking Oil", "quantity": "1/4 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Rub the eggplants with a little oil and roast them over an open flame for 15 minutes, turning often, until the skin is charred and the flesh is soft.",
+      "Cool slightly, peel off the skin and mash the flesh.",
+      "Heat oil and fry cumin seeds, then add chopped onions and cook until golden.",
+      "Add ginger garlic paste and tomatoes and cook until soft.",
+      "Add turmeric, red chili powder and salt and cook until the oil separates.",
+      "Add the mashed eggplant and green chilies and cook on low heat for 8 minutes.",
+      "Garnish with fresh coriander and serve."
+    ],
+    "serving_suggestions": ["Roti", "Plain yogurt", "Onion salad"]
+  },
+  {
+    "recipe_name": "Lobia Masala",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "45 minutes",
+    "ingredients": [
+      {"name": "Black-Eyed Peas (Lobia)", "quantity": "1.5 cups, soaked overnight"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "2 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Coriander Powder", "quantity": "1 tablespoon"},
+      {"name": "Green Chilies", "quantity": "2"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Cooking Oil", "quantity": "1/3 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Boil the soaked black-eyed peas with salt in 4 cups of water until tender, about 25 minutes.",
+      "Heat oil and fry cumin seeds, then add chopped onions and cook until golden.",
+      "Add ginger garlic paste and tomatoes and cook until soft.",
+      "Add red chili powder, turmeric, coriander powder and cook until the oil separates.",
+      "Add the boiled peas with their liquid and simmer for 12 to 15 minutes until the gravy thickens.",
+      "Add green chilies, garnish with fresh coriander and serve."
+    ],
+    "serving_suggestions": ["Roti", "Steamed rice", "Raw onion salad"]
+  },
+  {
+    "recipe_name": "Rajma Chawal",
+    "category": "Lunch",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "1 hour 15 minutes",
+    "ingredients": [
+      {"name": "Red Kidney Beans (Rajma)", "quantity": "1.5 cups, soaked overnight"},
+      {"name": "Basmati Rice", "quantity": "2 cups"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "3 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Coriander Powder", "quantity": "1 tablespoon"},
+      {"name": "Garam Masala", "quantity": "1 teaspoon"},
+      {"name": "Cooking Oil", "quantity": "1/3 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Boil the soaked kidney beans with salt in 5 cups of water until completely soft, about 50 minutes.",
+      "Heat oil and fry cumin seeds, then add chopped onions and cook until golden.",
+      "Add ginger garlic paste and tomatoes and cook until soft.",
+      "Add red chili powder, turmeric and coriander powder and cook until the oil separates.",
+      "Add the boiled beans with their liquid and simmer for 15 minutes, lightly mashing a few beans to thicken the gravy.",
+      "Sprinkle garam masala.",
+      "Boil the rice in salted water until fluffy and serve with the rajma."
+    ],
+    "serving_suggestions": ["Plain yogurt", "Onion and lemon salad", "Pickle"]
+  },
+  {
+    "recipe_name": "Tinda Masala",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "30 minutes",
+    "ingredients": [
+      {"name": "Tinda (Apple Gourd)", "quantity": "500 grams"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "2 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Coriander Powder", "quantity": "1 teaspoon"},
+      {"name": "Green Chilies", "quantity": "2"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Cooking Oil", "quantity": "1/3 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Peel the tinda and cut each into quarters.",
+      "Heat oil and fry cumin seeds, then add sliced onions and cook until golden.",
+      "Add ginger garlic paste and tomatoes and cook until soft.",
+      "Add turmeric, red chili powder, coriander powder and salt and cook until the oil separates.",
+      "Add the tinda and 1/2 cup of water, cover and cook on low heat for 15 to 20 minutes until tender.",
+      "Add green chilies, garnish with fresh coriander and serve."
+    ],
+    "serving_suggestions": ["Roti", "Plain yogurt", "Dal"]
+  },
+  {
+    "recipe_name": "Kofta Curry",
+    "category": "Dinner",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "40 minutes",
+    "ingredients": [
+      {"name": "Minced Beef", "quantity": "500 grams"},
+      {"name": "Onion (for koftay)", "quantity": "1 medium, grated"},
+      {"name": "Gram Flour (Besan)", "quantity": "2 tablespoons"},
+      {"name": "Ginger Garlic Paste", "quantity": "1.5 tablespoons"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Garam Masala", "quantity": "1 teaspoon"},
+      {"name": "Onions (for gravy)", "quantity": "2 medium"},
+      {"name": "Tomatoes", "quantity": "3 medium"},
+      {"name": "Yogurt", "quantity": "1/2 cup"},
+      {"name": "Red Chili Powder", "quantity": "1.5 teaspoons"},
+      {"name": "Turmeric Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Coriander Powder", "quantity": "1 tablespoon"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Mix the mince with grated onion, gram flour, half the ginger garlic paste, chopped green chilies, garam masala and salt and knead well.",
+      "Shape into small round koftay.",
+      "Heat oil and fry sliced onions until golden, then add the remaining ginger garlic paste and tomatoes and cook until soft.",
+      "Add yogurt, red chili powder, turmeric, coriander powder and salt and cook until the oil separates.",
+      "Add 2.5 cups of water and bring to a boil.",
+      "Gently drop in the koftay, cover and cook on low heat for 25 minutes without stirring.",
+      "Garnish with fresh coriander and serve."
+    ],
+    "serving_suggestions": ["Naan", "Roti", "Steamed rice"]
+  },
+  {
+    "recipe_name": "Yakhni Pulao",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "1 hour 30 minutes",
+    "ingredients": [
+      {"name": "Mutton", "quantity": "750 grams"},
+      {"name": "Basmati Rice", "quantity": "2 cups"},
+      {"name": "Onions", "quantity": "2 medium"},
+      {"name": "Ginger Garlic Paste", "quantity": "1 tablespoon"},
+      {"name": "Yogurt", "quantity": "1/2 cup"},
+      {"name": "Whole Spices (cinnamon, cloves, cardamom, bay leaf, black peppercorns)", "quantity": "1 tablespoon mixed"},
+      {"name": "Cumin Seeds", "quantity": "1 teaspoon"},
+      {"name": "Green Chilies", "quantity": "4"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup"},
+      {"name": "Salt", "quantity": "To taste"}
+    ],
+    "instructions": [
+      "Wash and soak the rice for 30 minutes.",
+      "Boil the mutton with half the whole spices, ginger garlic paste, one onion and salt in 6 cups of water until tender, about 1 hour.",
+      "Strain and keep 4 cups of the yakhni (stock) and set the meat aside.",
+      "Fry the remaining sliced onion in oil until golden, then add the remaining whole spices and cumin seeds.",
+      "Add the mutton and yogurt and fry for 5 minutes.",
+      "Add the yakhni, green chilies and drained rice and cook on high heat until the liquid reduces to the level of the rice.",
+      "Cover and cook on low heat (dum) for 15 minutes, then gently mix and serve."
+    ],
+    "serving_suggestions": ["Raita", "Kachumber salad", "Pickle"]
+  },
+  {
+    "recipe_name": "Golgappay",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "0 minutes",
+    "ingredients": [
+      {"name": "Golgappay Shells (ready-made puris)", "quantity": "24"},
+      {"name": "Boiled Chickpeas", "quantity": "1 cup"},
+      {"name": "Boiled Potatoes", "quantity": "2 medium"},
+      {"name": "Tamarind Pulp", "quantity": "1/2 cup"},
+      {"name": "Fresh Mint", "quantity": "1 cup"},
+      {"name": "Fresh Coriander", "quantity": "1/2 cup"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Roasted Cumin Powder", "quantity": "1 teaspoon"},
+      {"name": "Black Salt", "quantity": "1 teaspoon"},
+      {"name": "Chaat Masala", "quantity": "1 teaspoon"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cold Water", "quantity": "4 cups"}
+    ],
+    "instructions": [
+      "Blend the mint, coriander and green chilies with 1 cup of water into a smooth paste.",
+      "Mix it with the tamarind pulp, roasted cumin, black salt, chaat masala, salt and the remaining cold water to make the pani.",
+      "Chill the pani for at least 30 minutes.",
+      "Mash the boiled potatoes and mix them with the chickpeas and a little salt for the filling.",
+      "Crack a small hole in each golgappa shell and fill with the potato and chickpea mixture.",
+      "Pour in the chilled pani and eat immediately."
+    ],
+    "serving_suggestions": ["Extra spicy pani", "Sweet tamarind chutney", "Chilled water"]
+  },
+  {
+    "recipe_name": "Aloo Tikki",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "ingredients": [
+      {"name": "Potatoes", "quantity": "4 medium, boiled"},
+      {"name": "Bread Crumbs", "quantity": "1/2 cup"},
+      {"name": "Green Chilies", "quantity": "3"},
+      {"name": "Fresh Coriander", "quantity": "1/4 cup"},
+      {"name": "Roasted Cumin Powder", "quantity": "1 teaspoon"},
+      {"name": "Red Chili Powder", "quantity": "1 teaspoon"},
+      {"name": "Chaat Masala", "quantity": "1 teaspoon"},
+      {"name": "Salt", "quantity": "To taste"},
+      {"name": "Cooking Oil", "quantity": "1/2 cup for shallow frying"}
+    ],
+    "instructions": [
+      "Peel and mash the boiled potatoes until smooth.",
+      "Mix in the bread crumbs, chopped green chilies, coriander, cumin, red chili powder, chaat masala and salt.",
+      "Shape the mixture into round, flat patties.",
+      "Heat oil in a pan on medium heat.",
+      "Shallow fry the tikkis for 3 to 4 minutes per side until golden and crisp.",
+      "Serve hot."
+    ],
+    "serving_suggestions": ["Mint chutney", "Tamarind chutney", "Chai"]
+  },
+  {
+    "recipe_name": "Fruit Chaat",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "0 minutes",
+    "ingredients": [
+      {"name": "Apples", "quantity": "2 medium, diced"},
+      {"name": "Bananas", "quantity": "2, sliced"},
+      {"name": "Guavas", "quantity": "2, diced"},
+      {"name": "Oranges", "quantity": "2, segmented"},
+      {"name": "Grapes", "quantity": "1 cup"},
+      {"name": "Pomegranate Seeds", "quantity": "1/2 cup"},
+      {"name": "Chaat Masala", "quantity": "1.5 teaspoons"},
+      {"name": "Black Salt", "quantity": "1/2 teaspoon"},
+      {"name": "Lemon Juice", "quantity": "2 tablespoons"},
+      {"name": "Sugar", "quantity": "1 tablespoon"}
+    ],
+    "instructions": [
+      "Cut all the fruits into bite-sized pieces and place them in a large bowl.",
+      "Add the grapes and pomegranate seeds.",
+      "Sprinkle chaat masala, black salt, sugar and lemon juice.",
+      "Toss gently to coat the fruit evenly.",
+      "Chill for 15 minutes and serve."
+    ],
+    "serving_suggestions": ["Chilled serving", "Dahi bhallay", "Samosa"]
+  },
+  {
+    "recipe_name": "Phirni",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "25 minutes",
+    "ingredients": [
+      {"name": "Full Fat Milk", "quantity": "1 liter"},
+      {"name": "Ground Rice (or Rice Flour)", "quantity": "1/3 cup"},
+      {"name": "Sugar", "quantity": "1/2 cup"},
+      {"name": "Green Cardamom Powder", "quantity": "1/2 teaspoon"},
+      {"name": "Kewra Water", "quantity": "1 teaspoon"},
+      {"name": "Pistachios", "quantity": "2 tablespoons, sliced"},
+      {"name": "Almonds", "quantity": "2 tablespoons, sliced"}
+    ],
+    "instructions": [
+      "Mix the ground rice with 1/2 cup of cold milk into a smooth paste with no lumps.",
+      "Bring the remaining milk to a boil in a heavy-bottomed pot and lower the heat.",
+      "Slowly add the rice paste while stirring continuously.",
+      "Cook for 15 to 20 minutes, stirring, until the mixture thickens like custard.",
+      "Add sugar, cardamom powder and kewra water and cook for 3 more minutes.",
+      "Pour into small clay bowls (shakori) and chill for at least 3 hours.",
+      "Garnish with pistachios and almonds before serving."
+    ],
+    "serving_suggestions": ["Served chilled", "Topped with silver leaf (varq)"]
+  },
+  {
+    "recipe_name": "Shahi Tukray",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "40 minutes",
+    "ingredients": [
+      {"name": "Bread Slices", "quantity": "8"},
+      {"name": "Ghee", "quantity": "3/4 cup for frying"},
+      {"name": "Full Fat Milk", "quantity": "1 liter"},
+      {"name": "Sugar", "quantity": "1 cup"},
+      {"name": "Fresh Cream", "quantity": "1/2 cup"},
+      {"name": "Green Cardamom", "quantity": "4 pods"},
+      {"name": "Saffron", "quantity": "A pinch"},
+      {"name": "Almonds", "quantity": "2 tablespoons, sliced"},
+      {"name": "Pistachios", "quantity": "2 tablespoons, sliced"}
+    ],
+    "instructions": [
+      "Trim the bread slices and cut each into triangles.",
+      "Fry the bread in ghee until golden and crisp and drain on paper towels.",
+      "Boil 1/2 cup sugar with 1/2 cup water for 5 minutes to make a light syrup.",
+      "Boil the milk with cardamom and saffron on medium heat until reduced to about half.",
+      "Add the remaining sugar and the cream and cook for 5 minutes to make the rabri.",
+      "Quickly dip the fried bread in the syrup and arrange on a serving dish.",
+      "Pour the rabri over the bread and garnish with almonds and pistachios."
+    ],
+    "serving_suggestions": ["Served warm", "Served chilled", "Topped with silver leaf (varq)"]
+  },
+  {
+    "recipe_name": "Falooda",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "5 minutes",
+    "ingredients": [
+      {"name": "Cold Full Fat Milk", "quantity": "1 liter"},
+      {"name": "Rose Syrup", "quantity": "1/2 cup"},
+      {"name": "Falooda Sev (Vermicelli Noodles)", "quantity": "1/2 cup"},
+      {"name": "Basil Seeds (Tukh Malanga)", "quantity": "2 tablespoons, soaked in water"},
+      {"name": "Vanilla or Kulfi Ice Cream", "quantity": "4 scoops"},
+      {"name": "Pistachios", "quantity": "2 tablespoons, crushed"},
+      {"name": "Sugar", "quantity": "2 tablespoons"}
+    ],
+    "instructions": [
+      "Boil the falooda sev in water for 3 to 5 minutes until soft, drain and rinse with cold water.",
+      "Soak the basil seeds in water for 15 minutes until they swell.",
+      "Mix the cold milk with sugar until dissolved.",
+      "In each tall glass layer rose syrup, falooda sev and basil seeds.",
+      "Pour the sweetened cold milk over the top.",
+      "Add a scoop of ice cream and garnish with crushed pistachios."
+    ],
+    "serving_suggestions": ["Served chilled with a long spoon", "Extra rose syrup"]
+  },
+  {
+    "recipe_name": "Doodh Patti Chai",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "2 minutes",
+    "cooking_time": "10 minutes",
+    "ingredients": [
+      {"name": "Water", "quantity": "1.5 cups"},
+      {"name": "Full Fat Milk", "quantity": "2.5 cups"},
+      {"name": "Loose Black Tea Leaves", "quantity": "4 teaspoons"},
+      {"name": "Sugar", "quantity": "4 teaspoons"},
+      {"name": "Green Cardamom", "quantity": "2 pods, crushed"}
+    ],
+    "instructions": [
+      "Bring the water to a boil in a pot and add the tea leaves and cardamom.",
+      "Boil for 2 minutes until the water turns dark.",
+      "Add the milk and sugar and bring to a boil.",
+      "Reduce the heat and simmer for 4 to 5 minutes until the chai turns rich and creamy.",
+      "Strain into cups and serve hot."
+    ],
+    "serving_suggestions": ["Rusk", "Paratha", "Samosa"]
+  }
+]

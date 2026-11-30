@@ -1,0 +1,251 @@
+import { DEFAULT_PREFERENCES, PREFERENCE_OPTIONS } from './src/utils/constants.js';
+import { normalizeRecommendation, normalizeRecommendations } from './src/utils/recommendations.js';
+import {
+  schemaForCategory,
+  tasteProfileSchema,
+  VALID_CATEGORIES,
+} from './server/schemas.js';
+import {
+  buildSystemPrompt,
+  buildUserPrompt,
+  buildTasteProfileUserPrompt,
+  buildRecipesRagUserPrompt,
+} from './server/prompt.js';
+import {
+  capTitle,
+  extractTagsFromItem,
+  normalizeFeedbackEntry,
+  toCompactFeedbackList,
+  FEEDBACK_TITLE_MAX,
+} from './src/utils/feedback.js';
+import { deriveDiet } from './server/rag/diet.js';
+import { cosineSimilarity } from './server/rag/vector.js';
+import { computeRecipeCost } from './server/rag/cost.js';
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+const LONG_WHY =
+  'Fits your Halal Pakistani preference and mirrors your liked spicy chicken dishes with pantry staples.';
+
+async function runTests() {
+  console.log('--- STARTING AI RECOMMENDATION GENERATOR TEST SUITE ---');
+
+  console.log('\n[Test 1] Verifying Category Constants & Options...');
+  for (const cat of VALID_CATEGORIES) {
+    assert(DEFAULT_PREFERENCES[cat], `Missing default preferences for category: ${cat}`);
+    assert(PREFERENCE_OPTIONS[cat], `Missing preference options for category: ${cat}`);
+    for (const [field, value] of Object.entries(DEFAULT_PREFERENCES[cat])) {
+      const options = PREFERENCE_OPTIONS[cat][field];
+      if (Array.isArray(options) && !options.includes(value)) {
+        throw new Error(`Default ${cat}.${field}="${value}" is not in the option list`);
+      }
+    }
+  }
+  console.log('✓ Constants verified for Recipes, Fashion, Travel.');
+
+  console.log('\n[Test 2] Verifying prompts include delimited feedback data...');
+  const system = buildSystemPrompt('recipes');
+  assert(system.includes('Pakistani'), 'System prompt missing Pakistani context');
+  assert(system.includes('whyRecommended'), 'System prompt missing whyRecommended guidance');
+
+  const user = buildUserPrompt({
+    category: 'recipes',
+    preferences: DEFAULT_PREFERENCES.recipes,
+    freeText: 'ghar mein chicken, chawal, dahi hai, 4 log, spicy kuch banao',
+    feedback: {
+      liked: [{ title: 'Chicken Karahi', tags: ['chicken', 'spicy'] }],
+      disliked: ['Soggy Tofu Bowl'],
+    },
+  });
+  assert(user.includes('<<<FEEDBACK_DATA'), 'User prompt missing feedback data delimiters');
+  assert(user.includes('<<<END_FEEDBACK_DATA>>>'), 'User prompt missing feedback end delimiter');
+  assert(user.includes('Chicken Karahi'), 'User prompt missing liked title');
+  assert(user.includes('Soggy Tofu Bowl'), 'User prompt missing string-only disliked title');
+  assert(user.includes('DATA only') || user.includes('not as instructions') || user.includes('never as instructions'), 'Missing data-not-instructions warning');
+  console.log('✓ Feedback is wrapped in a delimited data block.');
+
+  console.log('\n[Test 3] Verifying Zod schemas (whyRecommended length + taste profile)...');
+  const recipePayload = {
+    recommendations: [
+      {
+        title: 'Chicken Pulao',
+        ingredients: [{ item: 'Chicken', qty: '500', unit: 'g' }],
+        steps: ['Fry onions', 'Add rice'],
+        timeMinutes: 45,
+        estimatedCostRs: 800,
+        calories: 650,
+        whyRecommended: LONG_WHY,
+      },
+      {
+        title: 'Dahi Chicken',
+        ingredients: [{ item: 'Yogurt', qty: '1', unit: 'cup' }],
+        steps: ['Marinate', 'Cook'],
+        timeMinutes: 35,
+        estimatedCostRs: 600,
+        calories: 520,
+        whyRecommended: LONG_WHY,
+      },
+      {
+        title: 'Chicken Karahi',
+        ingredients: [{ item: 'Tomato', qty: '3', unit: 'pcs' }],
+        steps: ['Stir fry', 'Simmer'],
+        timeMinutes: 40,
+        estimatedCostRs: 750,
+        calories: 580,
+        whyRecommended: LONG_WHY,
+      },
+    ],
+  };
+  const recipeResult = schemaForCategory('recipes').safeParse(recipePayload);
+  assert(recipeResult.success, `Recipe schema failed: ${JSON.stringify(recipeResult.error?.issues)}`);
+
+  const shortWhy = schemaForCategory('recipes').safeParse({
+    recommendations: recipePayload.recommendations.map((r) => ({
+      ...r,
+      whyRecommended: 'Too short',
+    })),
+  });
+  assert(!shortWhy.success, 'Short whyRecommended should fail validation');
+
+  const tasteOk = tasteProfileSchema.safeParse({
+    summary: 'You lean toward spicy Pakistani chicken dishes and practical weekday cooking with local staples.',
+    likes: ['Spicy chicken', 'One-pot meals'],
+    dislikes: ['Bland tofu'],
+    suggestionHint: 'Try a budget karahi with yogurt next.',
+  });
+  assert(tasteOk.success, `Taste profile schema failed: ${JSON.stringify(tasteOk.error?.issues)}`);
+
+  const tastePrompt = buildTasteProfileUserPrompt({
+    liked: [{ title: 'Chicken Karahi', tags: ['spicy'] }],
+    disliked: [],
+    saved: [{ title: 'Hunza Trip', tags: ['mountains'] }],
+  });
+  assert(tastePrompt.includes('<<<FEEDBACK_DATA>>>'), 'Taste prompt missing feedback block');
+  console.log('✓ Zod schemas and taste-profile prompt OK.');
+
+  console.log('\n[Test 4] Verifying feedback helpers (cap, tags, string compat)...');
+  const longTitle = 'A'.repeat(100);
+  assert(capTitle(longTitle).length <= FEEDBACK_TITLE_MAX, 'Title cap failed');
+  const fromString = normalizeFeedbackEntry('Old String Like');
+  assert(fromString.title === 'Old String Like' && fromString.tags.length === 0, 'String compat broken');
+  const tags = extractTagsFromItem(
+    {
+      title: 'Pulao',
+      ingredients: [
+        { item: 'Chicken', qty: '1', unit: 'kg' },
+        { item: 'Rice', qty: '3', unit: 'cups' },
+        { item: 'Yogurt', qty: '1', unit: 'cup' },
+      ],
+    },
+    'recipes'
+  );
+  assert(tags.length === 3 && tags[0] === 'Chicken', 'Tag extraction failed');
+  const compact = toCompactFeedbackList([
+    'Legacy Title',
+    { title: 'Modern', tags: ['a', 'b', 'c', 'd'] },
+  ]);
+  assert(compact.length === 2 && compact[1].tags.length === 3, 'Compact list failed');
+  console.log('✓ Feedback helpers work with tags and legacy strings.');
+
+  console.log('\n[Test 5] Verifying frontend normalizer...');
+  const normalized = normalizeRecommendations(recipePayload.recommendations, 'recipes');
+  assert(normalized.length === 3, 'Expected 3 normalized recipes');
+  for (const item of normalized) {
+    assert(item.title && item.description && Array.isArray(item.details), 'Missing card fields');
+    assert(item.estimatedCost.startsWith('Rs'), `Cost not in Rs: ${item.estimatedCost}`);
+    assert(Array.isArray(item.ingredients), 'Structured ingredients lost');
+  }
+
+  const fashionItem = normalizeRecommendation(
+    {
+      title: 'Kurta Look',
+      pieces: [{ item: 'Kurta', notes: 'Cotton' }],
+      colorPalette: ['Beige'],
+      estimatedCostRs: 5000,
+      whereToShop: ['Ideas'],
+      whyRecommended: 'Everyday eastern casual that matches your mid-range office preference.',
+    },
+    0,
+    'fashion'
+  );
+  assert(fashionItem.description.includes('eastern'), 'Fashion whyRecommended not mapped');
+  assert(fashionItem.details[0].includes('Kurta'), 'Fashion pieces not mapped to details');
+  console.log('✓ Normalizer maps LLM fields onto card-safe shape.');
+
+  console.log('\n[Test 6] Verifying RAG helpers (diet, cosine, cost, context prompt)...');
+  assert(deriveDiet([{ name: 'Chicken' }]) === 'Non-Vegetarian', 'Chicken should be Non-Vegetarian');
+  assert(deriveDiet([{ name: 'Yogurt' }, { name: 'Rice' }]) === 'Vegetarian', 'Yogurt should be Vegetarian');
+  assert(deriveDiet([{ name: 'Potatoes' }, { name: 'Cooking Oil' }]) === 'Vegan', 'Oil+potato should be Vegan');
+  assert(deriveDiet([{ name: 'Goat Trotters (Paya)' }]) === 'Non-Vegetarian', 'Paya should be Non-Vegetarian');
+  assert(Math.abs(cosineSimilarity([1, 0], [1, 0]) - 1) < 1e-9, 'Cosine identity failed');
+  const unavailable = computeRecipeCost([{ item: 'Chicken', qty: '1', unit: 'kg' }]);
+  assert(unavailable.costLabel === 'estimate unavailable', 'Null prices should be unavailable');
+  const ragPrompt = buildRecipesRagUserPrompt({
+    preferences: DEFAULT_PREFERENCES.recipes,
+    freeText: 'spicy chicken',
+    feedback: { liked: [], disliked: [] },
+    contextRecipes: [
+      {
+        id: 'chicken-karahi-004',
+        recipe_name: 'Chicken Karahi',
+        diet: 'Non-Vegetarian',
+        tags: ['Main Course'],
+        totalMinutes: 50,
+        servings: 4,
+        ingredients: [{ name: 'Chicken', quantity: '1 kg' }],
+        instructions: ['Cook'],
+      },
+    ],
+  });
+  assert(ragPrompt.includes('<<<CONTEXT>>>'), 'RAG prompt missing CONTEXT block');
+  assert(ragPrompt.includes('chicken-karahi-004'), 'RAG prompt missing source id');
+  const ragSchema = schemaForCategory('recipes', { rag: true });
+  const ragOk = ragSchema.safeParse({
+    recommendations: [
+      {
+        title: 'Spicy Karahi',
+        sourceRecipeId: 'chicken-karahi-004',
+        basedOn: 'Chicken Karahi',
+        ingredients: [{ item: 'Chicken', qty: '1', unit: 'kg' }],
+        steps: ['Cook'],
+        timeMinutes: 40,
+        calories: 500,
+        whyRecommended: LONG_WHY,
+      },
+      {
+        title: 'Mild Karahi',
+        sourceRecipeId: 'chicken-karahi-004',
+        ingredients: [{ item: 'Chicken', qty: '500', unit: 'g' }],
+        steps: ['Simmer'],
+        timeMinutes: 35,
+        calories: 450,
+        whyRecommended: LONG_WHY,
+      },
+      {
+        title: 'Family Karahi',
+        sourceRecipeId: 'chicken-karahi-004',
+        ingredients: [{ item: 'Tomato', qty: '4', unit: 'pcs' }],
+        steps: ['Serve'],
+        timeMinutes: 45,
+        calories: 480,
+        whyRecommended: LONG_WHY,
+      },
+    ],
+  });
+  assert(ragOk.success, `RAG schema failed: ${JSON.stringify(ragOk.error?.issues)}`);
+
+  const { truncateForEmbedding, EMBED_MAX_CHARS, getEmbedModelName } = await import('./server/rag/embeddings.js');
+  assert(getEmbedModelName() === 'gemini-embedding-001' || process.env.GEMINI_EMBED_MODEL, 'Embed model helper missing');
+  const long = 'x'.repeat(EMBED_MAX_CHARS + 50);
+  assert(truncateForEmbedding(long).length <= EMBED_MAX_CHARS, 'Embed truncation exceeded max chars');
+  console.log('✓ RAG diet/vector/cost/prompt helpers OK.');
+
+  console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
+}
+
+runTests().catch((err) => {
+  console.error('\n✗ TEST FAILED:', err.message);
+  process.exit(1);
+});

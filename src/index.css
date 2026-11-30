@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Literata", Georgia, serif;
+  --color-paper: #f4f1ff;
+  --color-card: #ffffff;
+  --color-ink: #2a1848;
+  --color-mute: #6d5d88;
+  --color-line: #eadfff;
+  --color-accent: #ff3d9a;
+  --color-accent-dark: #e01480;
+  --color-lime: #c8f542;
+  --color-cyan: #3ad7ff;
+  --color-violet: #7b5cff;
+}
+
+@layer base {
+  body {
+    @apply text-ink antialiased min-h-screen;
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(900px 420px at 8% -10%, #ffd6f1 0%, transparent 55%),
+      radial-gradient(800px 480px at 100% 0%, #c8f4ff 0%, transparent 50%),
+      radial-gradient(700px 500px at 80% 100%, #e4ffb8 0%, transparent 45%),
+      #f6f3ff;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: #c8f542;
+    color: #2a1848;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full px-3.5 py-2.5 rounded-2xl border-2 border-line bg-white text-sm text-ink outline-none transition;
+  }
+  .field:hover {
+    @apply border-violet/40;
+  }
+  .field:focus {
+    @apply border-cyan bg-white;
+  }
+  .choice {
+    @apply py-2.5 px-2 rounded-full border-2 border-line bg-white text-ink/80 text-xs sm:text-sm font-semibold transition;
+  }
+  .choice:hover {
+    @apply border-violet text-ink;
+  }
+  .choice-on {
+    @apply py-2.5 px-2 rounded-full border-2 border-transparent bg-lime text-ink text-xs sm:text-sm font-bold;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d7c8f5;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7b5cff;
+}
