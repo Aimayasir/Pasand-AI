@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'url';
+import bcrypt from 'bcryptjs';
 import { enrichRecipes } from '../rag/enrich.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -175,6 +176,21 @@ export function seedRecipesIfNeeded(db, recipesPath = RECIPES_PATH) {
   return enriched.length;
 }
 
+export function seedDemoUserIfNeeded(db) {
+  const row = db.prepare('SELECT id FROM users WHERE email = ?').get('demo@pakrecommend.pk');
+  if (row) return row.id;
+
+  const hash = bcrypt.hashSync('DemoPass123!', 10);
+  const info = db.prepare(`
+    INSERT INTO users (email, name, password_hash, onboarding_completed)
+    VALUES (?, ?, ?, 1)
+  `).run('demo@pakrecommend.pk', 'Demo User', hash);
+
+  const userId = Number(info.lastInsertRowid);
+  db.prepare(`INSERT OR IGNORE INTO preferences (user_id) VALUES (?)`).run(userId);
+  return userId;
+}
+
 export function initDb(dbPath = process.env.DB_PATH || DEFAULT_DB_PATH) {
   if (dbPath !== ':memory:') {
     fs.mkdirSync(path.dirname(dbPath), { recursive: true });
@@ -182,6 +198,7 @@ export function initDb(dbPath = process.env.DB_PATH || DEFAULT_DB_PATH) {
   const db = new DatabaseSync(dbPath);
   runMigrations(db);
   seedRecipesIfNeeded(db);
+  seedDemoUserIfNeeded(db);
   return db;
 }
 
