@@ -11,6 +11,7 @@ import {
   buildRepairPrompt,
   buildRecipesRagSystemPrompt,
   buildRecipesRagUserPrompt,
+  buildSourceIdRepairPrompt,
   buildTasteProfileSystemPrompt,
   buildTasteProfileUserPrompt,
   buildTasteProfileRepairPrompt,
@@ -21,6 +22,7 @@ import {
   VALID_CATEGORIES,
 } from './schemas.js';
 import { retrieveRecipes } from './rag/recipes.js';
+import { recipeViolatesDietaryRules } from './rag/diet.js';
 import { computeRecipeCost } from './rag/cost.js';
 
 const PORT = Number(process.env.PORT) || 3001;
@@ -242,6 +244,8 @@ export async function generateValidatedRecommendations(
     };
   }
 
+  let fallbackReason = normalizeFallbackReason(retrieval.reason, false);
+
   if (!retrieval.retrievalFallback && Array.isArray(retrieval.hits) && retrieval.hits.length > 0) {
     const schema = schemaForCategory('recipes', { rag: true });
     const system = buildRecipesRagSystemPrompt();
@@ -251,7 +255,7 @@ export async function generateValidatedRecommendations(
       feedback,
       contextRecipes: retrieval.hits,
     });
-    const data = await generateWithSchema(
+    let data = await generateWithSchema(
       {
         system,
         user,
@@ -262,29 +266,89 @@ export async function generateValidatedRecommendations(
       deps
     );
 
-    // Attach basedOn from corpus when model omits it; always compute cost in code.
     const byId = new Map(retrieval.hits.map((h) => [h.id, h]));
-    const recommendations = applyRecipeCosts(
-      data.recommendations.map((rec) => {
-        const source = byId.get(rec.sourceRecipeId);
-        return {
-          ...rec,
-          basedOn: rec.basedOn || source?.recipe_name || rec.title,
-          sourceRecipeId: rec.sourceRecipeId,
-        };
-      }),
-      { rag: true }
-    );
+    const allowedIds = [...byId.keys()];
+    let badIds = data.recommendations
+      .map((r) => r.sourceRecipeId)
+      .filter((id) => !byId.has(id));
 
-    return {
-      recommendations,
-      retrievalFallback: false,
-      retrievalCount: retrieval.hits.length,
-      retrievalFallbackReason: null,
-    };
+    // Reject/repair outputs with an unknown sourceRecipeId.
+    if (badIds.length > 0) {
+      const genText = deps.generateText || generateText;
+      try {
+        const repairedRaw = await genText({
+          system,
+          user: buildSourceIdRepairPrompt({
+            invalidText: JSON.stringify(data).slice(0, 6000),
+            allowedIds,
+            badIds,
+          }),
+        });
+        const repairedParsed = schema.safeParse(extractJson(repairedRaw));
+        if (repairedParsed.success) {
+          data = repairedParsed.data;
+          badIds = data.recommendations
+            .map((r) => r.sourceRecipeId)
+            .filter((id) => !byId.has(id));
+        }
+      } catch {
+        // Keep data; invalid sourceRecipeIds will be dropped below.
+      }
+    }
+
+    const validIdRecs = data.recommendations.filter((rec) => byId.has(rec.sourceRecipeId));
+    const safeRecs = validIdRecs.filter((rec) => {
+      const check = recipeViolatesDietaryRules(rec.ingredients, preferences);
+      if (check.violated) {
+        console.warn(
+          JSON.stringify({
+            event: 'rag_diet_postcheck_drop',
+            requestId,
+            title: rec.title,
+            reason: check.reason,
+          })
+        );
+        return false;
+      }
+      return true;
+    });
+
+    if (safeRecs.length > 0) {
+      // Attach basedOn & source from corpus; always compute cost in code.
+      const recommendations = applyRecipeCosts(
+        safeRecs.map((rec) => {
+          const source = byId.get(rec.sourceRecipeId);
+          return {
+            ...rec,
+            basedOn: source?.recipe_name || rec.basedOn || rec.title,
+            sourceRecipeId: rec.sourceRecipeId,
+            source: source?.source || null,
+            servings: source?.servings || null,
+          };
+        }),
+        { rag: true }
+      );
+
+      return {
+        recommendations,
+        retrievalFallback: false,
+        retrievalCount: retrieval.hits.length,
+        retrievalTier: retrieval.tier || null,
+        retrievalFallbackReason: null,
+      };
+    }
+
+    console.warn(
+      JSON.stringify({
+        event: 'rag_postcheck_fallback',
+        requestId,
+        badIdCount: badIds.length,
+        validIdCount: validIdRecs.length,
+      })
+    );
+    fallbackReason = 'no_hits';
   }
 
-  const fallbackReason = normalizeFallbackReason(retrieval.reason, false);
   const schema = schemaForCategory('recipes', { rag: false });
   const system = buildSystemPrompt('recipes');
   const user = buildUserPrompt({
@@ -304,11 +368,29 @@ export async function generateValidatedRecommendations(
     deps
   );
 
+  const safeFallbackRecs = data.recommendations.filter((rec) => {
+    const check = recipeViolatesDietaryRules(rec.ingredients, preferences);
+    if (check.violated) {
+      console.warn(
+        JSON.stringify({
+          event: 'fallback_diet_postcheck_drop',
+          requestId,
+          title: rec.title,
+          reason: check.reason,
+        })
+      );
+      return false;
+    }
+    return true;
+  });
+
   return {
     ...data,
+    recommendations: safeFallbackRecs.length > 0 ? safeFallbackRecs : data.recommendations,
     retrievalFallback: true,
     retrievalFallbackReason: fallbackReason,
     retrievalCount: 0,
+    retrievalTier: retrieval.tier || null,
   };
 }
 

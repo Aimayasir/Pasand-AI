@@ -71,4 +71,40 @@ Branch: `rag-hardening`
 - `npm test`: **PASSED** (Tests 1–8 passed).
 - `npm run lint`: **PASSED** (0 errors, 1 pre-existing warning in `src/pages/SavedPage.jsx:96`).
 
+---
+
+## Phase 3 — Retrieval Quality, Hybrid Scoring, Calibration & Post-Checks
+
+### Changes
+- **`server/rag/synonyms.js`**: Added editable `ROMAN_URDU_SYNONYMS` map (`chawal`, `dahi`, `aloo`, `gosht`, `murghi`, `anda`, `pyaz`, `tamatar`, `daal`, `doodh`, etc.) and `expandRomanUrduQuery()`.
+- **`server/rag/env.js`**: Shared dotenv loader for CLI scripts under `scripts/`.
+- **`server/rag/recipes.js`**:
+  - Added strict non-relaxable hard filters for `diet` (incl. `Pescatarian`) and `allergies` (`Nut-Free`, `Dairy-Free`, `Gluten-Free`, `Egg-Free`, `Shellfish-Free`, `Soy-Free`), plus `cookingTime` via fixed `parseMinutes`.
+  - Added `isCuisineOutOfDataset()`: skips RAG with `cuisine_out_of_dataset` for non-South-Asian cuisines (`Chinese & Asian`, `Continental`, `British & European`, `American Classics`, `Mediterranean`, `Middle Eastern`, `International Vegetarian`). Regional Pakistani selections (`Punjabi`, `Sindhi`, `Pashtun`, `Balochi`, `Kashmiri`) act as a `+0.06` soft boost instead of a hard filter.
+  - Handled `Keto`, `Paleo`, and `High-Protein` as soft query focus + `mainProtein` boost (`+0.05`) without claiming verified nutritional macros.
+  - Updated `buildQueryText()` to put Roman-Urdu-expanded free text first.
+  - Implemented hybrid scoring (`cosine + ingredientOverlapBonus + softBoost`, toggleable via `RAG_HYBRID=true|false`) and env-configurable `RAG_TOP_K` (default 8) and `RAG_MIN_SCORE` (calibrated to `0.71`).
+  - Implemented fallback ladder: `(a) all filters -> (b) relax time limit -> (c) relax soft prefs & minimal query -> (d) plain LLM`, never relaxing diet or allergies.
+  - Improved `buildEmbeddingText()` with `category`, `region`, `spiceLevel`, and a 2-step method summary; added SHA-256 `datasetHash` (`index_stale` detection via `validateLoadedIndex()`).
+  - Added 10-minute in-memory `Map` cache for query embeddings.
+- **`server/scripts/build-index.js`**: Rebuilt `data/recipes.index.json` (115 recipes, `3072d` `gemini-embedding-001`, 77.6s) with `datasetHash`, derived fields, and `ingredientNames`.
+- **`scripts/inspect-scores.js`**: Printed top-8 cosine & hybrid scores for 10 sample queries against the rebuilt index.
+- **`server/prompt.js` & `server/index.js`**:
+  - Added strict diet/allergy rules to plain-LLM and RAG prompts and Keto/Paleo/High-Protein non-verification guidance.
+  - Added `sourceRecipeId` verification and targeted repair (`buildSourceIdRepairPrompt`), dropping/falling back on unknown IDs.
+  - Added code-level post-check (`recipeViolatesDietaryRules`) on generated recipes to drop/fallback any card violating user diet or allergies; propagated `source` field for UI unverified-draft badge.
+
+### `MIN_SCORE` Calibration (`node scripts/inspect-scores.js`)
+- Across 9 in-domain queries (Roman Urdu, quick breakfast, Pescatarian, Sindhi, Vegan/Nut-Free, High-Protein, beverage, Kashmiri):
+  - Cosine top-1 range: `0.7171 – 0.7845`
+  - Hybrid top-1 range: `0.7971 – 0.8945`
+- Across 1 off-topic noise query (`"quantum physics textbook repair manual"`):
+  - Top-1 cosine & hybrid: `0.6900` (all top-8 `<= 0.6900`)
+- Chosen default: **`RAG_MIN_SCORE=0.71`** (rejects all off-topic noise `0.6900` while comfortably passing all in-domain cosine and hybrid results).
+
+### Test & Lint Results
+- `npm test`: **PASSED** (Tests 1–9 passed).
+- `npm run lint`: **PASSED** (0 errors, 1 pre-existing warning in `src/pages/SavedPage.jsx:96`).
+
+
 

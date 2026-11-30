@@ -12,7 +12,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { enrichRecipes } from '../rag/enrich.js';
 import { embedTexts, getEmbedModelName, EMBED_MAX_CHARS } from '../rag/embeddings.js';
-import { buildEmbeddingText } from '../rag/recipes.js';
+import { buildEmbeddingText, computeDatasetHash } from '../rag/recipes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -105,6 +105,7 @@ async function main() {
         totalMinutes: row.totalMinutes,
         preparation_time: row.preparation_time,
         cooking_time: row.cooking_time,
+        ingredientNames: (row.ingredients || []).map((ing) => String(ing?.name || '').toLowerCase()).filter(Boolean),
         embedding,
       });
       console.log(`  ok ${row.recipe_name} (${embedding.length}d, text ${row.embeddingText.length} chars)`);
@@ -115,8 +116,10 @@ async function main() {
     }
   }
 
+  const datasetHash = computeDatasetHash(RECIPES_PATH);
   const payload = {
     model: modelName,
+    datasetHash,
     builtAt: new Date().toISOString(),
     recipeCount: items.length,
     items,

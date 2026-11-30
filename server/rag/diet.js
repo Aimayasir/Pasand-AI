@@ -180,3 +180,21 @@ export function recipeMatchesAllergies(allergens = [], allergyPref = '') {
 
   return true;
 }
+
+/**
+ * Post-generation verification: check adapted/generated ingredients against strict diet & allergy rules.
+ */
+export function recipeViolatesDietaryRules(ingredients = [], preferences = {}) {
+  const recDiet = deriveDiet(ingredients);
+  if (!recipeMatchesDietPreference(recDiet, preferences?.diet)) {
+    return { violated: true, reason: `diet mismatch (${recDiet} vs ${preferences?.diet})` };
+  }
+  const recAllergens = deriveAllergens(ingredients);
+  if (!recipeMatchesAllergies(recAllergens, preferences?.allergies)) {
+    return {
+      violated: true,
+      reason: `allergen violation (${recAllergens.join(', ')} vs ${preferences?.allergies})`,
+    };
+  }
+  return { violated: false, reason: null };
+}

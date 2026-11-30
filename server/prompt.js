@@ -135,6 +135,23 @@ estimatedCostRs is approximate total trip cost in PKR per person (or clearly fra
 
 export function buildUserPrompt({ category, preferences, freeText, feedback }) {
   const note = typeof freeText === 'string' ? freeText.trim() : '';
+  const strictRules = [];
+  if (category === 'recipes') {
+    if (preferences?.diet && !String(preferences.diet).toLowerCase().includes('any')) {
+      strictRules.push(`- STRICT DIET RULE: Must strictly satisfy "${preferences.diet}".`);
+      if (/keto|paleo|high-protein/i.test(preferences.diet)) {
+        strictRules.push(
+          '  (Note: treat Keto/Paleo/High-Protein as a culinary style focus; never claim exact macros were verified.)'
+        );
+      }
+    }
+    if (preferences?.allergies && String(preferences.allergies).toLowerCase() !== 'none') {
+      strictRules.push(
+        `- STRICT ALLERGY RULE: Must be 100% "${preferences.allergies}" — NEVER include any restricted ingredient or derivative.`
+      );
+    }
+  }
+
   return `Generate exactly 3 ${category} recommendations for a Pakistani user.
 
 PREFERENCES:
@@ -147,7 +164,7 @@ ${feedbackDataBlock(feedback)}
 
 Rules:
 - Match the free-text request closely when provided (ingredients on hand, party size, spice level, budget, occasion, etc.).
-- Titles must be unique and must not repeat any title inside FEEDBACK_DATA.
+${strictRules.join('\n')}${strictRules.length ? '\n' : ''}- Titles must be unique and must not repeat any title inside FEEDBACK_DATA.
 - Lean toward what the user liked; avoid anything similar to what they disliked.
 - whyRecommended must clearly say why this fits their preferences and/or feedback (cite specific signals when available).
 - estimatedCostRs must be a number (no currency symbol in the number field).
@@ -173,10 +190,16 @@ export function buildRecipesRagUserPrompt({ preferences, freeText, feedback, con
         .map((i) => `- ${i.name}: ${i.quantity}`)
         .join('\n');
       const steps = (r.instructions || []).map((s, i) => `${i + 1}. ${s}`).join('\n');
+      const allergens = Array.isArray(r.allergens) && r.allergens.length > 0 ? r.allergens.join(', ') : 'none';
       return `Recipe ${idx + 1}
 id: ${r.id}
 recipe_name: ${r.recipe_name}
+category: ${r.category || 'Main Course'}
+region: ${r.region || 'Pan-Pakistani'}
+spiceLevel: ${r.spiceLevel || 'Medium'}
+mainProtein: ${r.mainProtein || 'Mixed'}
 diet: ${r.diet}
+allergens: ${allergens}
 tags: ${(r.tags || []).join(', ')}
 totalMinutes: ${r.totalMinutes}
 servings: ${r.servings}
@@ -186,6 +209,21 @@ instructions:
 ${steps}`;
     })
     .join('\n\n');
+
+  const dietConstraints = [];
+  if (preferences?.diet && !String(preferences.diet).toLowerCase().includes('any')) {
+    dietConstraints.push(`- Respect dietary preference "${preferences.diet}".`);
+    if (/keto|paleo|high-protein/i.test(preferences.diet)) {
+      dietConstraints.push(
+        '- For Keto/Paleo/High-Protein, emphasize low-carb/high-protein fit without claiming verified nutrition macros.'
+      );
+    }
+  }
+  if (preferences?.allergies && String(preferences.allergies).toLowerCase() !== 'none') {
+    dietConstraints.push(
+      `- STRICT ALLERGY RULE: Adapted recipes MUST remain "${preferences.allergies}" — NEVER introduce restricted allergens.`
+    );
+  }
 
   return `Adapt exactly 3 recommendations from the CONTEXT recipes for a Pakistani user.
 
@@ -206,10 +244,24 @@ ${contextBlock || '(none)'}
 
 Rules:
 - Exactly 3 recommendations, each tied to a different CONTEXT id when possible.
+- Every sourceRecipeId MUST exactly match one of the id values inside <<<CONTEXT>>>.
 - Titles may be lightly adapted but basedOn must be the source recipe_name.
 - Never invent a dish that is not grounded in CONTEXT.
-- Omit estimatedCostRs (or set null) — the server computes cost.
+${dietConstraints.join('\n')}${dietConstraints.length ? '\n' : ''}- Omit estimatedCostRs (or set null) — the server computes cost.
 - Return only the JSON object matching the required schema.`;
+}
+
+export function buildSourceIdRepairPrompt({ invalidText, allowedIds, badIds }) {
+  return `Your previous RAG response contained unknown sourceRecipeId value(s): ${badIds.join(', ')}.
+
+Every sourceRecipeId MUST be one of these exact IDs from <<<CONTEXT>>>:
+${allowedIds.join(', ')}
+
+Previous response:
+${invalidText}
+
+Fix it. Return ONLY valid JSON with exactly 3 recommendations matching this shape:
+${RECIPE_RAG_SHAPE}`;
 }
 
 export function buildRepairPrompt({ category, invalidText, zodError, rag = false }) {

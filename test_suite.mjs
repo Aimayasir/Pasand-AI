@@ -524,6 +524,216 @@ async function runTests() {
   assert(bunKebab && bunKebab.allergens.includes('gluten') && bunKebab.allergens.includes('egg'), 'Bun kebab allergens failed');
   console.log('✓ Phase 2 dataset, parseMinutes, diet/allergens, and enrichment checks passed.');
 
+  console.log('\n[Test 9] Verifying Phase 3 retrieval, synonyms, hybrid, ladder, cache & post-checks...');
+  const { expandRomanUrduQuery } = await import('./server/rag/synonyms.js');
+  const {
+    buildQueryText,
+    clearQueryEmbeddingCache,
+    isCuisineOutOfDataset,
+    retrieveRecipes,
+  } = await import('./server/rag/recipes.js');
+
+  const syn = expandRomanUrduQuery('ghar mein murghi, chawal, dahi aur aloo hai');
+  assert(
+    syn.englishTerms.includes('chicken') &&
+    syn.englishTerms.includes('rice') &&
+    syn.englishTerms.includes('yogurt') &&
+    syn.englishTerms.includes('potato'),
+    `Roman Urdu expansion failed: ${JSON.stringify(syn)}`
+  );
+
+  assert(isCuisineOutOfDataset('Chinese & Asian') === true, 'Chinese should be out of dataset');
+  assert(isCuisineOutOfDataset('Middle Eastern') === true, 'Middle Eastern should be out of dataset');
+  assert(isCuisineOutOfDataset('Pakistani & South Asian') === false, 'Pakistani & South Asian should be in dataset');
+  assert(isCuisineOutOfDataset('Sindhi') === false, 'Sindhi should be in dataset');
+
+  const qText = buildQueryText({
+    preferences: { diet: 'Halal', cuisine: 'Punjabi', cookingTime: '20 - 30 minutes', allergies: 'None' },
+    freeText: 'dahi aur chawal',
+  });
+  assert(qText.startsWith('Request:'), 'Free text must appear first in query text');
+
+  // Out-of-dataset cuisine skips embedding & returns cuisine_out_of_dataset
+  let embedCalls = 0;
+  const cuisineSkip = await retrieveRecipes(
+    { preferences: { ...DEFAULT_PREFERENCES.recipes, cuisine: 'Chinese & Asian' }, freeText: 'fried rice' },
+    {
+      embedText: async () => {
+        embedCalls += 1;
+        return [1, 0];
+      },
+    }
+  );
+  assert(cuisineSkip.retrievalFallback === true && cuisineSkip.reason === 'cuisine_out_of_dataset', 'Cuisine skip failed');
+  assert(embedCalls === 0, 'Cuisine skip must not call embedText');
+
+  // Allergy filter + fallback ladder (b) relaxing time limit + 10-min cache
+  clearQueryEmbeddingCache();
+  const mockIndex = {
+    model: 'gemini-embedding-001',
+    items: [
+      {
+        id: 'kheer-010',
+        recipe_name: 'Kheer',
+        diet: 'Vegetarian',
+        allergens: ['dairy', 'nuts'],
+        region: 'Pan-Pakistani',
+        mainProtein: 'Dairy',
+        totalMinutes: 70,
+        ingredientNames: ['full fat milk', 'basmati rice', 'almonds', 'pistachios'],
+        embedding: [1, 0],
+      },
+      {
+        id: 'dal-tadka-005',
+        recipe_name: 'Dal Tadka',
+        diet: 'Vegan',
+        allergens: [],
+        region: 'Pan-Pakistani',
+        mainProtein: 'Lentils / Legumes',
+        totalMinutes: 40,
+        ingredientNames: ['yellow lentils', 'onion', 'tomato', 'garlic'],
+        embedding: [0.95, 0],
+      },
+    ],
+  };
+
+  let cacheTestEmbedCalls = 0;
+  const cachedEmbed = async () => {
+    cacheTestEmbedCalls += 1;
+    return [1, 0];
+  };
+
+  const nutFreeRelaxTime = await retrieveRecipes(
+    {
+      preferences: { diet: 'Vegan', cuisine: 'Pakistani & South Asian', cookingTime: 'Under 15 minutes (Quick)', allergies: 'Nut-Free' },
+      freeText: 'daal',
+    },
+    {
+      loadRecipeIndex: () => mockIndex,
+      embedText: cachedEmbed,
+      useCache: true,
+      config: { minScore: 0.4, topK: 8, minK: 5, hybrid: true },
+    }
+  );
+  assert(nutFreeRelaxTime.retrievalFallback === false, 'Fallback ladder should rescue by relaxing time');
+  assert(nutFreeRelaxTime.tier === 'b_relaxed_time', `Expected b_relaxed_time, got ${nutFreeRelaxTime.tier}`);
+  assert(nutFreeRelaxTime.hits.every((h) => !h.allergens.includes('nuts')), 'Nut-Free hard filter violated');
+  assert(nutFreeRelaxTime.hits[0].recipe_name === 'Dal Tadka', 'Expected Dal Tadka');
+
+  // Identical second query uses 10-min cache
+  await retrieveRecipes(
+    {
+      preferences: { diet: 'Vegan', cuisine: 'Pakistani & South Asian', cookingTime: 'Under 15 minutes (Quick)', allergies: 'Nut-Free' },
+      freeText: 'daal',
+    },
+    {
+      loadRecipeIndex: () => mockIndex,
+      embedText: cachedEmbed,
+      useCache: true,
+      config: { minScore: 0.4, topK: 8, minK: 5, hybrid: true },
+    }
+  );
+  assert(cacheTestEmbedCalls === 1, `Expected 1 cached embed call, got ${cacheTestEmbedCalls}`);
+
+  // Never relax diet/allergy when strict pool is empty
+  const impossible = await retrieveRecipes(
+    {
+      preferences: { diet: 'Vegan', allergies: 'None', cookingTime: 'Under 15 minutes (Quick)' },
+      freeText: 'beef',
+    },
+    {
+      loadRecipeIndex: () => ({
+        model: 'gemini-embedding-001',
+        items: [{ id: 'beef-nihari-007', recipe_name: 'Beef Nihari', diet: 'Non-Vegetarian', allergens: ['gluten'], totalMinutes: 200, embedding: [1, 0] }],
+      }),
+      embedText: async () => [1, 0],
+    }
+  );
+  assert(impossible.retrievalFallback === true && impossible.reason === 'hard_filter_empty', 'Diet filter must never be relaxed');
+
+  // Unknown sourceRecipeId repair + post-check allergy violation drop
+  let callNum = 0;
+  const postCheckRes = await generateValidatedRecommendations(
+    {
+      category: 'recipes',
+      preferences: { diet: 'Vegan', cuisine: 'Pakistani & South Asian', cookingTime: '40 - 50 minutes', allergies: 'Nut-Free' },
+      freeText: 'dal',
+      feedback: { liked: [], disliked: [] },
+    },
+    {
+      retrieveRecipes: async () => ({
+        retrievalFallback: false,
+        tier: 'a_all_filters',
+        hits: [
+          {
+            id: 'dal-tadka-005',
+            recipe_name: 'Dal Tadka',
+            diet: 'Vegan',
+            allergens: [],
+            tags: ['Main Course'],
+            totalMinutes: 40,
+            servings: 4,
+            ingredients: [{ name: 'Yellow Lentils', quantity: '1.5 cups' }],
+            instructions: ['Boil'],
+          },
+        ],
+      }),
+      generateText: async () => {
+        callNum += 1;
+        if (callNum === 1) {
+          // Bad sourceRecipeId on first response triggers repair
+          return JSON.stringify({
+            recommendations: [
+              { title: 'Dal 1', sourceRecipeId: 'hallucinated-999', basedOn: 'Fake', ingredients: [{ item: 'Lentils', qty: '1', unit: 'cup' }], steps: ['Cook'], timeMinutes: 30, calories: 300, whyRecommended: LONG_WHY },
+              { title: 'Dal 2', sourceRecipeId: 'dal-tadka-005', basedOn: 'Dal Tadka', ingredients: [{ item: 'Lentils', qty: '1', unit: 'cup' }], steps: ['Cook'], timeMinutes: 30, calories: 300, whyRecommended: LONG_WHY },
+              { title: 'Dal 3', sourceRecipeId: 'dal-tadka-005', basedOn: 'Dal Tadka', ingredients: [{ item: 'Lentils', qty: '1', unit: 'cup' }], steps: ['Cook'], timeMinutes: 30, calories: 300, whyRecommended: LONG_WHY },
+            ],
+          });
+        }
+        // Repaired response fixes IDs, but sneaks Almonds into card 1 -> post-check must drop card 1!
+        return JSON.stringify({
+          recommendations: [
+            { title: 'Almond Dal', sourceRecipeId: 'dal-tadka-005', basedOn: 'Dal Tadka', ingredients: [{ item: 'Almonds', qty: '2', unit: 'tbsp' }], steps: ['Cook'], timeMinutes: 30, calories: 300, whyRecommended: LONG_WHY },
+            { title: 'Safe Dal A', sourceRecipeId: 'dal-tadka-005', basedOn: 'Dal Tadka', ingredients: [{ item: 'Yellow Lentils', qty: '1', unit: 'cup' }], steps: ['Cook'], timeMinutes: 30, calories: 300, whyRecommended: LONG_WHY },
+            { title: 'Safe Dal B', sourceRecipeId: 'dal-tadka-005', basedOn: 'Dal Tadka', ingredients: [{ item: 'Yellow Lentils', qty: '1', unit: 'cup' }], steps: ['Cook'], timeMinutes: 30, calories: 300, whyRecommended: LONG_WHY },
+          ],
+        });
+      },
+    }
+  );
+  assert(callNum === 2, 'Expected sourceRecipeId repair call');
+  assert(postCheckRes.recommendations.length === 2, `Expected 2 safe cards after dropping Nut-Free violation, got ${postCheckRes.recommendations.length}`);
+  assert(!postCheckRes.recommendations.some((r) => r.title === 'Almond Dal'), 'Allergy-violating card was not dropped');
+
+  // Hybrid vs cosine-only (RAG_HYBRID=false)
+  const hybridRes = await retrieveRecipes(
+    { preferences: { diet: 'Any Diet', cuisine: 'Pakistani & South Asian', cookingTime: '1 hour+' }, freeText: 'lentils garlic' },
+    { loadRecipeIndex: () => mockIndex, embedText: async () => [0.98, 0], config: { minScore: 0.7, topK: 8, minK: 5, hybrid: true } }
+  );
+  const cosineOnlyRes = await retrieveRecipes(
+    { preferences: { diet: 'Any Diet', cuisine: 'Pakistani & South Asian', cookingTime: '1 hour+' }, freeText: 'lentils garlic' },
+    { loadRecipeIndex: () => mockIndex, embedText: async () => [0.98, 0], config: { minScore: 0.7, topK: 8, minK: 5, hybrid: false } }
+  );
+  assert(hybridRes.hits[0].recipe_name === 'Dal Tadka', 'Hybrid should boost Dal Tadka via ingredient overlap');
+  assert(cosineOnlyRes.hits[0].recipe_name === 'Kheer', 'Cosine-only should rank Kheer first by pure cosine');
+
+  // Stale index detection via validateLoadedIndex & computeDatasetHash
+  const { computeDatasetHash, validateLoadedIndex } = await import('./server/rag/recipes.js');
+  const currentHash = computeDatasetHash();
+  assert(typeof currentHash === 'string' && currentHash.length === 64, 'Expected SHA-256 dataset hash');
+  let staleCode = null;
+  try {
+    validateLoadedIndex({ model: 'gemini-embedding-001', datasetHash: 'outdated-hash' }, { expectedModel: 'gemini-embedding-001', currentHash });
+  } catch (e) {
+    staleCode = e.code;
+  }
+  assert(staleCode === 'index_stale', `Expected index_stale, got ${staleCode}`);
+  if (fs.existsSync('./data/recipes.index.json')) {
+    const realIndex = JSON.parse(fs.readFileSync('./data/recipes.index.json', 'utf8'));
+    assert(realIndex.datasetHash === currentHash, 'Rebuilt index datasetHash must match current pakistani_recipes.json');
+  }
+  console.log('✓ Phase 3 retrieval quality, synonyms, ladder, cache & post-checks passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 
