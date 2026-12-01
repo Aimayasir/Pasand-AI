@@ -40,7 +40,7 @@ export default function FavoritesPage() {
     const matchSearch =
       !searchQuery ||
       fav.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      JSON.stringify(fav.data || {}).toLowerCase().includes(searchQuery.toLowerCase());
+      JSON.stringify(fav).toLowerCase().includes(searchQuery.toLowerCase());
     return matchCat && matchSearch;
   });
 
@@ -96,8 +96,9 @@ export default function FavoritesPage() {
       ) : filtered.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filtered.map((fav) => {
-            const data = fav.data || {};
-            const desc = data.description || data.overview || '';
+            const data = fav.data || fav;
+            const desc = data.whyRecommended || data.description || data.overview || '';
+            const savedDate = fav.savedAt || fav.created_at;
 
             return (
               <div
@@ -127,7 +128,7 @@ export default function FavoritesPage() {
                           {fav.title}
                         </h3>
                         <span className="text-[10px] uppercase font-semibold text-slate-500">
-                          {fav.category} • Saved on {new Date(fav.created_at).toLocaleDateString()}
+                          {fav.category} • Saved on {savedDate ? new Date(savedDate).toLocaleDateString() : 'Recently'}
                         </span>
                       </div>
                     </div>

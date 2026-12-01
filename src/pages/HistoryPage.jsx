@@ -28,11 +28,11 @@ export default function HistoryPage() {
 
   const handleRegenerate = (item) => {
     info(`Re-opening ${item.category} recommendation...`);
-    // Navigate to corresponding category page and pass initial prompt/state
     navigate(`/${item.category}`, {
       state: {
-        reRunPrompt: item.prompt_text,
-        reRunPrefs: item.preferences_snapshot,
+        reRunPrompt: item.freeText || item.prompt_text || '',
+        reRunPrefs: item.preferences || item.preferences_snapshot,
+        initialResults: Array.isArray(item.recommendations) ? item.recommendations : [],
       },
     });
   };
@@ -103,11 +103,11 @@ export default function HistoryPage() {
 
                 <div className="min-w-0">
                   <h3 className="font-bold text-sm text-slate-900 dark:text-white truncate">
-                    {item.title}
+                    {item.title || item.recommendations?.[0]?.title || `${item.category} recommendation`}
                   </h3>
-                  {item.prompt_text && (
+                  {(item.freeText || item.prompt_text) && (
                     <p className="text-xs text-slate-500 dark:text-slate-400 italic truncate mt-0.5">
-                      &ldquo;{item.prompt_text}&rdquo;
+                      &ldquo;{item.freeText || item.prompt_text}&rdquo;
                     </p>
                   )}
                   <div className="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
@@ -115,7 +115,7 @@ export default function HistoryPage() {
                       {item.category}
                     </span>
                     <span>•</span>
-                    <span>{new Date(item.created_at).toLocaleString()}</span>
+                    <span>{new Date(item.createdAt || item.created_at).toLocaleString()}</span>
                   </div>
                 </div>
               </div>

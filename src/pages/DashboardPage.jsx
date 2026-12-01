@@ -467,10 +467,10 @@ export default function DashboardPage() {
                   <div key={rec.id} className="py-2.5 flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">
-                        {rec.title}
+                        {rec.title || rec.recommendations?.[0]?.title || `${rec.category} recommendation`}
                       </p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 capitalize">
-                        {rec.category} • {new Date(rec.created_at).toLocaleDateString()}
+                        {rec.category} • {new Date(rec.createdAt || rec.created_at).toLocaleDateString()}
                       </p>
                     </div>
                     <span className="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 uppercase">

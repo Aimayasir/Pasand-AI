@@ -170,11 +170,11 @@ export default function ShoppingListPage() {
                         : 'text-slate-800 dark:text-slate-200'
                     }`}
                   >
-                    {item.quantity ? `${item.quantity} ` : ''}{item.item_name}
+                    {item.quantity ? `${item.quantity} ` : ''}{item.itemName || item.item_name}
                   </p>
-                  {item.recipe_title && (
+                  {(item.recipeTitle || item.recipe_title) && (
                     <span className="text-[11px] text-emerald-600 dark:text-emerald-400 truncate block">
-                      From: {item.recipe_title}
+                      From: {item.recipeTitle || item.recipe_title}
                     </span>
                   )}
                 </div>
