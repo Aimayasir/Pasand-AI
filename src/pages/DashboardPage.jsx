@@ -173,14 +173,18 @@ export default function DashboardPage() {
         method: 'POST',
         body: JSON.stringify({
           category: quickCategory,
-          userPreferences: {
-            text: quickInput || undefined,
-          },
+          freeText: quickInput || '',
+          preferences: {},
         }),
       });
-      success(`Generated a quick ${quickCategory.slice(0, -1)} recommendation!`);
-      // Navigate to corresponding category page with result
-      navigate(`/${quickCategory}`, { state: { initialResult: res.recommendation } });
+      const list = Array.isArray(res.recommendations)
+        ? res.recommendations
+        : res.recommendation
+        ? [res.recommendation]
+        : [];
+      success(`Generated ${list.length || 1} quick ${quickCategory.slice(0, -1)} recommendation(s)!`);
+      // Navigate to corresponding category page with results
+      navigate(`/${quickCategory}`, { state: { initialResults: list } });
     } catch (err) {
       error(err.message || 'Quick generate failed. Please try again.');
     } finally {

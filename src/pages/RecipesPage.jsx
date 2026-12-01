@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   UtensilsCrossed,
   Sparkles,
@@ -25,11 +26,14 @@ import { scaleQuantityString } from '../utils/quantityScaler';
 export default function RecipesPage() {
   const { preferences } = useAuth();
   const { success, error, info } = useToast();
+  const location = useLocation();
 
   const [activeTab, setActiveTab] = useState('generate'); // 'generate' | 'catalog'
-  const [promptInput, setPromptInput] = useState('');
+  const [promptInput, setPromptInput] = useState(location.state?.reRunPrompt || '');
   const [generating, setGenerating] = useState(false);
-  const [recommendations, setRecommendations] = useState([]);
+  const [recommendations, setRecommendations] = useState(
+    () => location.state?.initialResults || []
+  );
   const [retrievalMeta, setRetrievalMeta] = useState(null);
 
   // Catalog state
@@ -89,18 +93,22 @@ export default function RecipesPage() {
         method: 'POST',
         body: JSON.stringify({
           category: 'recipes',
-          userPreferences: {
-            text: promptInput || undefined,
+          freeText: promptInput || '',
+          preferences: {
             diet: preferences?.food?.diet,
             spiceLevel: preferences?.food?.spiceLevel,
-            preferredCookingTime: preferences?.food?.preferredCookingTime,
+            cookingTime: preferences?.food?.preferredCookingTime || preferences?.food?.cookingTime,
             allergies: preferences?.food?.allergies,
           },
         }),
       });
 
-      const rec = res.recommendation;
-      setRecommendations(Array.isArray(rec) ? rec : [rec]);
+      const list = Array.isArray(res.recommendations)
+        ? res.recommendations.filter(Boolean)
+        : res.recommendation
+        ? [res.recommendation]
+        : [];
+      setRecommendations(list);
       setRetrievalMeta({
         retrievalHits: res.retrievalHits,
         retrievalFallback: res.retrievalFallback,
@@ -109,8 +117,10 @@ export default function RecipesPage() {
 
       if (res.retrievalFallback) {
         info('Generated with local recipe engine fallback.');
+      } else if (list.length > 0) {
+        success(`Curated ${list.length} grounded recipe(s) based on your tastes!`);
       } else {
-        success('Curated grounded recipes based on your tastes!');
+        info('No recipes matched. Try a broader search.');
       }
     } catch (err) {
       error(err.message || 'Failed to generate recipe recommendation.');
@@ -125,7 +135,6 @@ export default function RecipesPage() {
 
     try {
       if (isFav) {
-        // Find favorite ID
         const res = await apiRequest('/api/favorites?category=recipes');
         const favs = Array.isArray(res) ? res : res?.favorites || [];
         const match = favs.find((f) => f.title === title);
@@ -144,7 +153,7 @@ export default function RecipesPage() {
           body: JSON.stringify({
             category: 'recipes',
             title,
-            data: rec,
+            item: rec,
           }),
         });
         setFavoritedTitles((prev) => new Set(prev).add(title));
@@ -155,20 +164,20 @@ export default function RecipesPage() {
     }
   };
 
-  const handleFeedback = async (rec, rating) => {
+  const handleFeedback = async (rec, sentiment) => {
     const title = rec.title || rec.recipe_name;
     try {
       await apiRequest('/api/feedback', {
         method: 'POST',
         body: JSON.stringify({
           category: 'recipes',
-          item_title: title,
-          rating,
-          metadata: { diet: rec.diet, spiceLevel: rec.spiceLevel },
+          title,
+          sentiment,
+          tags: [rec.diet, rec.spiceLevel].filter(Boolean),
         }),
       });
-      setFeedbackMap((prev) => ({ ...prev, [title]: rating }));
-      success(`Thanks! We'll use your ${rating} to refine future dishes.`);
+      setFeedbackMap((prev) => ({ ...prev, [title]: sentiment }));
+      success(`Thanks! We'll use your ${sentiment} to refine future dishes.`);
     } catch (err) {
       error(err.message || 'Feedback could not be recorded.');
     }
@@ -208,12 +217,19 @@ export default function RecipesPage() {
   };
 
   const renderRecipeCard = (recipe, idx) => {
-    const title = recipe.title || recipe.recipe_name;
+    if (!recipe) return null;
+    const title = recipe.title || recipe.recipe_name || `Recipe ${idx + 1}`;
     const baseServings = recipe.servings ? parseInt(recipe.servings, 10) || 4 : 4;
     const currentServings = servingsMap[title] || baseServings;
     const isFav = favoritedTitles.has(title);
     const feedback = feedbackMap[title];
     const isExpanded = expandedCards[title] ?? true;
+    const whyText = recipe.whyRecommended || recipe.why_recommended;
+    const stepsList = recipe.steps || recipe.instructions || [];
+    const timeLabel =
+      recipe.cooking_time ||
+      recipe.preparation_time ||
+      (recipe.timeMinutes ? `${recipe.timeMinutes} min` : '');
 
     return (
       <div
@@ -236,9 +252,9 @@ export default function RecipesPage() {
                 {recipe.description}
               </p>
             )}
-            {recipe.why_recommended && (
+            {whyText && (
               <div className="mt-2 text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/40 p-2.5 rounded-xl border border-emerald-200/60 dark:border-emerald-800/40">
-                ✨ <strong>Why recommended:</strong> {recipe.why_recommended}
+                ✨ <strong>Why recommended:</strong> {whyText}
               </div>
             )}
           </div>
@@ -283,10 +299,15 @@ export default function RecipesPage() {
 
         {/* Quick Meta Pills */}
         <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400">
-          {(recipe.preparation_time || recipe.cooking_time) && (
+          {timeLabel && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">
               <Clock className="w-3.5 h-3.5 text-amber-500" />
-              {recipe.cooking_time || recipe.preparation_time}
+              {timeLabel}
+            </span>
+          )}
+          {recipe.calories > 0 && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">
+              🔥 {recipe.calories} kcal
             </span>
           )}
           {recipe.diet && (
@@ -303,6 +324,11 @@ export default function RecipesPage() {
           {recipe.region && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">
               📍 {recipe.region}
+            </span>
+          )}
+          {recipe.costLabel && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300">
+              {recipe.costLabel}
             </span>
           )}
         </div>
@@ -352,9 +378,12 @@ export default function RecipesPage() {
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {recipe.ingredients.map((ing, iIdx) => {
-                    const ingName = typeof ing === 'string' ? ing : ing.name;
-                    const baseQty = typeof ing === 'string' ? '' : ing.quantity || '';
-                    const scaledQty = scaleQuantityString(baseQty, baseServings, currentServings);
+                    const ingName = typeof ing === 'string' ? ing : ing.item || ing.name || '';
+                    const rawQty = typeof ing === 'string' ? '' : ing.qty ?? ing.quantity ?? '';
+                    const unit = typeof ing === 'string' ? '' : ing.unit || '';
+                    const baseQty = [rawQty, unit].filter(Boolean).join(' ');
+                    const scaledQty = scaleQuantityString(rawQty, baseServings, currentServings);
+                    const displayQty = [scaledQty, unit].filter(Boolean).join(' ') || baseQty;
                     const isAdded = addedIngredients.has(`${title}-${ingName}`);
 
                     return (
@@ -363,11 +392,11 @@ export default function RecipesPage() {
                         className="flex items-center justify-between p-2 rounded-xl bg-slate-50/70 dark:bg-slate-800/40 text-xs"
                       >
                         <span className="text-slate-800 dark:text-slate-200">
-                          {scaledQty && <strong className="font-semibold">{scaledQty} </strong>}
+                          {displayQty && <strong className="font-semibold">{displayQty} </strong>}
                           {ingName}
                         </span>
                         <button
-                          onClick={() => handleAddToShoppingList({ name: ingName, quantity: scaledQty }, title)}
+                          onClick={() => handleAddToShoppingList({ name: ingName, quantity: displayQty }, title)}
                           disabled={isAdded}
                           title="Add to shopping list"
                           className={`p-1 rounded-lg transition-colors ${
@@ -386,13 +415,13 @@ export default function RecipesPage() {
             )}
 
             {/* Instructions */}
-            {recipe.instructions && (
+            {stepsList.length > 0 && (
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                   Step-by-Step Instructions
                 </h4>
                 <ol className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
-                  {recipe.instructions.map((step, sIdx) => (
+                  {stepsList.map((step, sIdx) => (
                     <li key={sIdx} className="flex gap-2.5">
                       <span className="font-bold text-emerald-600 shrink-0">{sIdx + 1}.</span>
                       <span className="leading-relaxed">{step}</span>

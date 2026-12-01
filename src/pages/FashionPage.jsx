@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   Sparkles,
   Shirt,
@@ -7,6 +8,8 @@ import {
   ThumbsDown,
   Loader2,
   Palette,
+  ShoppingBag,
+  Wallet,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
@@ -15,13 +18,16 @@ import { useToast } from '../context/ToastContext';
 export default function FashionPage() {
   const { preferences } = useAuth();
   const { success, error, info } = useToast();
+  const location = useLocation();
 
-  const [occasion, setOccasion] = useState('Festive / Wedding');
+  const [occasion, setOccasion] = useState('Festive & Wedding');
   const [weather, setWeather] = useState('Mild / Pleasant');
   const [stylePreference, setStylePreference] = useState('');
   const [notes, setNotes] = useState('');
   const [generating, setGenerating] = useState(false);
-  const [recommendations, setRecommendations] = useState([]);
+  const [recommendations, setRecommendations] = useState(
+    () => location.state?.initialResults || []
+  );
 
   // Favorites & Feedback
   const [favoritedTitles, setFavoritedTitles] = useState(new Set());
@@ -31,14 +37,16 @@ export default function FashionPage() {
     if (preferences?.fashion?.style) {
       setStylePreference(preferences.fashion.style);
     }
-    // Load existing favorites
+    if (location.state?.reRunPrompt) {
+      setNotes(location.state.reRunPrompt);
+    }
     apiRequest('/api/favorites?category=fashion')
       .then((res) => {
         const favs = Array.isArray(res) ? res : res?.favorites || [];
         setFavoritedTitles(new Set(favs.map((f) => f.title)));
       })
       .catch(() => {});
-  }, [preferences]);
+  }, [preferences, location.state]);
 
   const handleGenerate = async (e) => {
     e?.preventDefault();
@@ -48,21 +56,29 @@ export default function FashionPage() {
         method: 'POST',
         body: JSON.stringify({
           category: 'fashion',
-          userPreferences: {
+          freeText: notes || '',
+          preferences: {
             occasion,
-            weather,
+            season: weather,
             style: stylePreference || preferences?.fashion?.style,
             colors: preferences?.fashion?.colors,
             size: preferences?.fashion?.size,
             budget: preferences?.fashion?.budget,
-            text: notes || undefined,
           },
         }),
       });
 
-      const rec = res.recommendation;
-      setRecommendations(Array.isArray(rec) ? rec : [rec]);
-      success('Curated stylish outfit combinations!');
+      const list = Array.isArray(res.recommendations)
+        ? res.recommendations.filter(Boolean)
+        : res.recommendation
+        ? [res.recommendation]
+        : [];
+      setRecommendations(list);
+      if (list.length > 0) {
+        success(`Curated ${list.length} stylish outfit combination(s)!`);
+      } else {
+        info('No outfits returned. Please try adjusting your filters.');
+      }
     } catch (err) {
       error(err.message || 'Failed to generate fashion recommendation.');
     } finally {
@@ -71,7 +87,7 @@ export default function FashionPage() {
   };
 
   const toggleFavorite = async (rec) => {
-    const title = rec.title || rec.outfit_name;
+    const title = rec.title || rec.outfit_name || 'Outfit';
     const isFav = favoritedTitles.has(title);
 
     try {
@@ -94,7 +110,7 @@ export default function FashionPage() {
           body: JSON.stringify({
             category: 'fashion',
             title,
-            data: rec,
+            item: rec,
           }),
         });
         setFavoritedTitles((prev) => new Set(prev).add(title));
@@ -105,20 +121,20 @@ export default function FashionPage() {
     }
   };
 
-  const handleFeedback = async (rec, rating) => {
-    const title = rec.title || rec.outfit_name;
+  const handleFeedback = async (rec, sentiment) => {
+    const title = rec.title || rec.outfit_name || 'Outfit';
     try {
       await apiRequest('/api/feedback', {
         method: 'POST',
         body: JSON.stringify({
           category: 'fashion',
-          item_title: title,
-          rating,
-          metadata: { occasion, weather },
+          title,
+          sentiment,
+          tags: [occasion, weather].filter(Boolean),
         }),
       });
-      setFeedbackMap((prev) => ({ ...prev, [title]: rating }));
-      success(`Thanks! We'll use your ${rating} to refine future styles.`);
+      setFeedbackMap((prev) => ({ ...prev, [title]: sentiment }));
+      success(`Thanks! We'll use your ${sentiment} to refine future styles.`);
     } catch (err) {
       error(err.message || 'Feedback could not be recorded.');
     }
@@ -149,11 +165,11 @@ export default function FashionPage() {
               onChange={(e) => setOccasion(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             >
-              <option value="Festive / Wedding">Festive Mehndi / Barat / Walima</option>
-              <option value="Casual Day Out">Casual Brunch / Mall Outing</option>
-              <option value="Smart Office">Office / Formal Meeting</option>
-              <option value="Eid Celebration">Eid Festive Traditional</option>
-              <option value="University / College">College / Street Smart</option>
+              <option value="Festive & Wedding">Festive Mehndi / Barat / Walima</option>
+              <option value="Casual Dinner">Casual Brunch / Dinner Outing</option>
+              <option value="Office & Professional Work">Office / Formal Meeting</option>
+              <option value="Eid & Festive Gathering">Eid Festive Traditional</option>
+              <option value="University & Campus">College / Street Smart</option>
             </select>
           </div>
 
@@ -166,9 +182,9 @@ export default function FashionPage() {
               onChange={(e) => setWeather(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             >
-              <option value="Hot / Humid Summer">Hot / Humid Summer (Breathable Lawn/Cotton)</option>
+              <option value="Summer">Hot / Humid Summer (Breathable Lawn/Cotton)</option>
               <option value="Mild / Pleasant">Mild / Pleasant (Spring/Autumn Silk/Jacquard)</option>
-              <option value="Chilly Winter">Chilly Winter (Velvet / Pashmina Shawls / Khaddar)</option>
+              <option value="Winter">Chilly Winter (Velvet / Pashmina Shawls / Khaddar)</option>
             </select>
           </div>
         </div>
@@ -214,9 +230,13 @@ export default function FashionPage() {
       ) : recommendations.length > 0 ? (
         <div className="space-y-6">
           {recommendations.map((outfit, idx) => {
-            const title = outfit.title || outfit.outfit_name;
+            if (!outfit) return null;
+            const title = outfit.title || outfit.outfit_name || `Outfit ${idx + 1}`;
             const isFav = favoritedTitles.has(title);
             const feedback = feedbackMap[title];
+            const palette = outfit.colorPalette || outfit.color_palette || [];
+            const shops = outfit.whereToShop || outfit.where_to_shop || [];
+            const why = outfit.whyRecommended || outfit.why_recommended || outfit.description;
 
             return (
               <div
@@ -224,18 +244,19 @@ export default function FashionPage() {
                 className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-md p-6 sm:p-7 space-y-5 animate-fade-in"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-xl font-bold text-slate-900 dark:text-white">{title}</h3>
-                      {outfit.aesthetic && (
-                        <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
-                          {outfit.aesthetic}
+                      {outfit.estimatedCostRs && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                          <Wallet className="w-3 h-3" />
+                          Rs. {Number(outfit.estimatedCostRs).toLocaleString()}
                         </span>
                       )}
                     </div>
-                    {outfit.description && (
+                    {why && (
                       <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                        {outfit.description}
+                        {why}
                       </p>
                     )}
                   </div>
@@ -283,17 +304,17 @@ export default function FashionPage() {
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                       Ensemble Breakdown
                     </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                       {outfit.pieces.map((piece, pIdx) => (
                         <div
                           key={pIdx}
                           className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60"
                         >
                           <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">
-                            {piece.item || 'Piece'}
+                            {typeof piece === 'string' ? `Piece ${pIdx + 1}` : piece.item || 'Piece'}
                           </span>
                           <p className="text-xs font-medium text-slate-800 dark:text-slate-200">
-                            {piece.details || piece.description || piece}
+                            {typeof piece === 'string' ? piece : piece.notes || piece.details || piece.description || ''}
                           </p>
                         </div>
                       ))}
@@ -301,16 +322,16 @@ export default function FashionPage() {
                   </div>
                 )}
 
-                {/* Color Palette & Styling Tips */}
+                {/* Color Palette & Where to Shop */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                  {outfit.color_palette && (
+                  {palette.length > 0 && (
                     <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                       <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                         <Palette className="w-3.5 h-3.5 text-indigo-500" />
                         Color Palette
                       </div>
                       <div className="flex flex-wrap gap-1.5">
-                        {outfit.color_palette.map((col, cIdx) => (
+                        {palette.map((col, cIdx) => (
                           <span
                             key={cIdx}
                             className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 shadow-2xs border border-slate-200 dark:border-slate-600"
@@ -322,14 +343,22 @@ export default function FashionPage() {
                     </div>
                   )}
 
-                  {outfit.styling_tips && (
+                  {shops.length > 0 && (
                     <div className="p-3.5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40">
-                      <span className="text-xs font-bold text-indigo-900 dark:text-indigo-200 block mb-1">
-                        Styling & Grooming Note
-                      </span>
-                      <p className="text-xs text-indigo-800 dark:text-indigo-300 leading-relaxed">
-                        {outfit.styling_tips}
-                      </p>
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-900 dark:text-indigo-200 mb-2">
+                        <ShoppingBag className="w-3.5 h-3.5 text-indigo-500" />
+                        Where to Shop
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {shops.map((shop, sIdx) => (
+                          <span
+                            key={sIdx}
+                            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/80 dark:bg-slate-800 text-indigo-800 dark:text-indigo-200 border border-indigo-200/50 dark:border-indigo-800/50"
+                          >
+                            {shop}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
