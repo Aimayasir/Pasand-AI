@@ -1045,6 +1045,126 @@ async function runTests() {
   assert(dashRes.status === 200 && dashRes.body.stats.totalRecommendations === 3, 'Dashboard stats mismatch');
   console.log('✓ Phase 12 Auth, Onboarding/Profile, Scorer, CSRF, Caching & Rate Limiting passed.');
 
+  // =========================================================
+  // TEST 13: Multilingual AI Chatbot (/api/chat)
+  // =========================================================
+  console.log('\n[Test 13] Verifying Multilingual Chatbot (EN, UR, Hinglish, Off-topic, Allergy)...');
+  const { detectLanguage } = await import('./server/services/chatService.js');
+  assert(detectLanguage('Suggest a quick chicken dinner') === 'en', 'English detection failed');
+  assert(detectLanguage('مجھے کوئی آسان سبزی کی ترکیب بتائیں') === 'ur', 'Urdu detection failed');
+  assert(detectLanguage('Mujhe Eid ke liye koi acha outfit batao') === 'hinglish', 'Hinglish detection failed');
+
+  let capturedSystemPrompt = '';
+  let capturedUserPrompt = '';
+  const chatApp = createApp({
+    getDb: () => upgradeDb,
+    generateChatReply: async ({ system, user, language, cleanMessage }) => {
+      capturedSystemPrompt = system;
+      capturedUserPrompt = user;
+      if (/python|code|sorting/i.test(cleanMessage)) {
+        return 'I can only help with Pakistani recipes, fashion, and travel.';
+      }
+      if (language === 'ur') {
+        return 'آپ آلو گوبھی آزما سکتے ہیں۔ براہ کرم کھانے سے پہلے الرجی کے اجزاء ضرور چیک کریں۔';
+      }
+      if (language === 'hinglish') {
+        return 'Eid ke liye aap Emerald Green Kurta try kar sakte hain!';
+      }
+      if (/allergy|nut/i.test(cleanMessage)) {
+        return 'You can try Fruit Chaat from our dataset. Always double-check ingredients for nut allergies.';
+      }
+      return 'You can try Chicken Karahi from our dataset. Please check ingredients for allergies.';
+    },
+  });
+
+  // 1. English recipe message
+  const enChat = await invokeApp(chatApp, {
+    url: '/api/chat',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { message: 'Suggest a quick chicken dinner recipe' },
+  });
+  assert(enChat.status === 200 && enChat.body.language === 'en', 'EN chat failed');
+  assert(enChat.body.matchedRecipesCount > 0, 'EN recipe query should retrieve dataset matches');
+  assert(capturedSystemPrompt.includes('MATCHED_RECIPES_DATASET'), 'System prompt must include dataset recipes');
+
+  // 2. Urdu message
+  const urChat = await invokeApp(chatApp, {
+    url: '/api/chat',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { message: 'مجھے کوئی آسان سبزی کی ترکیب بتائیں' },
+  });
+  assert(urChat.status === 200 && urChat.body.language === 'ur', 'UR chat failed');
+  assert(/[\u0600-\u06FF]/.test(urChat.body.reply), 'UR reply must be in Urdu script');
+  assert(capturedSystemPrompt.includes('Urdu (Arabic script)'), 'System prompt must enforce Urdu');
+
+  // 3. Hinglish message
+  const hinglishChat = await invokeApp(chatApp, {
+    url: '/api/chat',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { message: 'Mujhe Eid ke liye koi acha outfit batao' },
+  });
+  assert(hinglishChat.status === 200 && hinglishChat.body.language === 'hinglish', 'Hinglish chat failed');
+  assert(capturedSystemPrompt.includes('Hinglish / Roman Urdu'), 'System prompt must enforce Hinglish');
+
+  // 4. Off-topic question
+  const offTopicChat = await invokeApp(chatApp, {
+    url: '/api/chat',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { message: 'Write a Python sorting algorithm' },
+  });
+  assert(offTopicChat.status === 200 && /only help with/i.test(offTopicChat.body.reply), 'Off-topic refusal failed');
+  assert(capturedSystemPrompt.includes('SCOPE RULE'), 'System prompt must include SCOPE RULE');
+
+  // 5. Allergy question
+  const allergyChat = await invokeApp(chatApp, {
+    url: '/api/chat',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { message: 'I have a nut allergy, what sweet dish can I eat?' },
+  });
+  assert(allergyChat.status === 200 && /allerg/i.test(allergyChat.body.reply), 'Allergy chat failed');
+  assert(capturedSystemPrompt.includes('ALLERGY RULE'), 'System prompt must include ALLERGY RULE');
+  assert(capturedUserPrompt.includes('RECENT CONVERSATION'), 'Chat must include recent messages context');
+
+  // Verify DB persistence (5 user + 5 assistant = 10 messages)
+  const histChat = await invokeApp(chatApp, {
+    url: '/api/chat',
+    method: 'GET',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+  });
+  assert(histChat.status === 200 && histChat.body.messages.length === 10, `Expected 10 persisted messages, got ${histChat.body.messages?.length}`);
+
+  // Verify input length validation (>1000 chars rejected)
+  const longChat = await invokeApp(chatApp, {
+    url: '/api/chat',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { message: 'a'.repeat(1005) },
+  });
+  assert(longChat.status === 400, 'Expected 400 for >1000 char chat message');
+
+  // Verify fallback in Urdu when LLM throws
+  const failChatApp = createApp({
+    getDb: () => upgradeDb,
+    generateChatReply: async () => {
+      throw new Error('503 Service Unavailable');
+    },
+  });
+  const failUrChat = await invokeApp(failChatApp, {
+    url: '/api/chat',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { message: 'مجھے بریانی کی ترکیب چاہیے' },
+  });
+  assert(failUrChat.status === 200 && failUrChat.body.fallback === true && /[\u0600-\u06FF]/.test(failUrChat.body.reply), 'Urdu fallback failed');
+
+  // Verify clear chat
+  const clearRes = await invokeApp(chatApp, {
+    url: '/api/chat',
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+  });
+  assert(clearRes.status === 200 && clearRes.body.ok === true, 'Clear chat failed');
+
+  console.log('✓ Phase 13 Multilingual Chatbot passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

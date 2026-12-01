@@ -61,12 +61,19 @@ function classifyGeminiError(error, apiKey) {
   return err;
 }
 
-async function callGeminiOnce({ system, user, responseSchema, apiKey, modelName }) {
+async function callGeminiOnce({
+  system,
+  user,
+  responseSchema,
+  responseMimeType = 'application/json',
+  apiKey,
+  modelName,
+}) {
   const genAI = new GoogleGenerativeAI(apiKey);
   const generationConfig = {
     temperature: 0.7,
     maxOutputTokens: 4096,
-    responseMimeType: 'application/json',
+    responseMimeType,
   };
   if (responseSchema) {
     generationConfig.responseSchema = responseSchema;
@@ -89,7 +96,7 @@ async function callGeminiOnce({ system, user, responseSchema, apiKey, modelName 
   return text;
 }
 
-async function generateWithGemini({ system, user, responseSchema }) {
+async function generateWithGemini({ system, user, responseSchema, responseMimeType }) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey === 'your_gemini_api_key_here') {
     const err = new Error('GEMINI_API_KEY is missing. Set it in server/.env');
@@ -103,7 +110,14 @@ async function generateWithGemini({ system, user, responseSchema }) {
 
   for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt += 1) {
     try {
-      return await callGeminiOnce({ system, user, responseSchema, apiKey, modelName });
+      return await callGeminiOnce({
+        system,
+        user,
+        responseSchema,
+        responseMimeType,
+        apiKey,
+        modelName,
+      });
     } catch (error) {
       if (error.code === 'missing_key') throw error;
       const classified =
@@ -128,11 +142,11 @@ async function generateWithGemini({ system, user, responseSchema }) {
  * @param {{ system: string, user: string, responseSchema?: object }} params
  * @returns {Promise<string>}
  */
-export async function generateText({ system, user, responseSchema } = {}) {
+export async function generateText({ system, user, responseSchema, responseMimeType } = {}) {
   const provider = (process.env.LLM_PROVIDER || 'gemini').toLowerCase();
 
   if (provider === 'gemini') {
-    return generateWithGemini({ system, user, responseSchema });
+    return generateWithGemini({ system, user, responseSchema, responseMimeType });
   }
 
   const err = new Error(`Unsupported LLM_PROVIDER: ${provider}. Use "gemini".`);

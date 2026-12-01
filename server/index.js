@@ -37,6 +37,7 @@ import { createFavoritesRouter } from './routes/favoritesRoutes.js';
 import { createHistoryRouter } from './routes/historyRoutes.js';
 import { createShoppingListRouter } from './routes/shoppingListRoutes.js';
 import { createFeedbackRouter } from './routes/feedbackRoutes.js';
+import { createChatRouter } from './routes/chatRoutes.js';
 import { getPreferencesByUserId } from './models/preferencesModel.js';
 import { listAllRecipesFromDb } from './models/recipeModel.js';
 import { addHistoryEntry } from './models/historyModel.js';
@@ -636,6 +637,12 @@ export function createApp(deps = {}) {
     message: 'Rate limit reached on recommendations. Please wait a moment before trying again.',
   });
 
+  const chatRateLimiter = createRateLimiter({
+    windowMs: 60_000,
+    max: deps.chatRateMax || 30,
+    message: 'Rate limit reached on chat. Please wait a moment before sending another message.',
+  });
+
   app.use(express.json({ limit: '1mb' }));
   app.use(sanitizeBodyMiddleware);
   app.use(requireCsrf);
@@ -655,6 +662,12 @@ export function createApp(deps = {}) {
   app.use('/api/history', createHistoryRouter({ getDb, requireAuth }));
   app.use('/api/shopping-list', createShoppingListRouter({ getDb, requireAuth }));
   app.use('/api/feedback', createFeedbackRouter({ getDb, requireAuth }));
+  app.use('/api/chat', createChatRouter({
+    getDb,
+    requireAuth,
+    chatRateLimiter,
+    generateChatReply: deps.generateChatReply,
+  }));
 
   app.post('/api/recommend', requireAuth, recommendRateLimiter, async (req, res) => {
     const startedAt = Date.now();
