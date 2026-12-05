@@ -1,6 +1,8 @@
-# PakRecommend — AI Personalized Lifestyle Recommendation Generator
+# Pasand AI — Aap ki pasand, AI ki samajh.
 
-A full-stack, production-grade lifestyle web application tailored for Pakistan. It generates personalized recommendations for **Pakistani Recipes**, **Desi & Fusion Fashion**, and **Travel Itineraries across Pakistan** using the Google Gemini API, grounded retrieval, and a personalized user preference engine.
+> **آپ کی پسند، AI کی سمجھ**
+
+Personalized Pakistani recipes, fashion and travel recommendations — powered by the Google Gemini API, grounded retrieval, weekly meal planning, multilingual chat (Pasand Assistant), and a multi-tenant B2B API.
 
 ---
 

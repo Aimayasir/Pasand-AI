@@ -220,7 +220,7 @@ function runMigrations(db) {
       allowed_domains_json TEXT NOT NULL DEFAULT '[]',
       fallback_to_public INTEGER NOT NULL DEFAULT 1,
       widget_key TEXT NOT NULL UNIQUE,
-      widget_config_json TEXT NOT NULL DEFAULT '{"primaryColor":"#10b981","logoUrl":"","language":"en","category":"recipes","title":"PakRecommend Assistant"}',
+      widget_config_json TEXT NOT NULL DEFAULT '{"primaryColor":"#10b981","logoUrl":"","language":"en","category":"recipes","title":"Pasand Assistant"}',
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );

@@ -55,7 +55,7 @@ export function createAdminRouter({ getDb, requireAuth }) {
   router.get('/usage/export', (_req, res) => {
     const csv = buildUsageCsvReport(getDb());
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="pakrecommend-b2b-usage.csv"');
+    res.setHeader('Content-Disposition', 'attachment; filename="pasand-ai-b2b-usage.csv"');
     return res.send(csv);
   });
 

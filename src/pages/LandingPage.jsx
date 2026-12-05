@@ -26,10 +26,10 @@ export default function LandingPage() {
             </div>
             <div className="flex flex-col">
               <span className="font-bold text-slate-900 dark:text-white tracking-tight leading-tight text-base">
-                PakRecommend
+                Pasand <span className="text-emerald-600 dark:text-emerald-400">AI</span>
               </span>
-              <span className="text-[10px] uppercase font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">
-                Lifestyle AI
+              <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                Aap ki pasand, AI ki samajh.
               </span>
             </div>
           </Link>
@@ -70,14 +70,21 @@ export default function LandingPage() {
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-            Personalized Recommendations for{' '}
+            Pasand <span className="text-emerald-600 dark:text-emerald-400">AI</span> —{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-indigo-600">
-              Food, Fashion & Travel
+              Aap ki pasand, AI ki samajh.
             </span>
           </h1>
 
+          <p
+            dir="rtl"
+            className="font-urdu text-xl sm:text-2xl text-emerald-700 dark:text-emerald-300 font-semibold"
+          >
+            آپ کی پسند، AI کی سمجھ
+          </p>
+
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Grounded in authentic Pakistani heritage dishes, contemporary festive wardrobe aesthetics, and breathtaking journeys through our northern valleys and coastal highways.
+            Personalized Pakistani recipes, fashion and travel recommendations.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -254,8 +261,8 @@ export default function LandingPage() {
       <footer className="mt-auto border-t border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-700 dark:text-slate-300">PakRecommend</span>
-            <span>• Built for Pakistan with Gemini AI</span>
+            <span className="font-bold text-slate-700 dark:text-slate-300">© Pasand AI</span>
+            <span>• Aap ki pasand, AI ki samajh.</span>
           </div>
           <div>Allergen Disclaimer: Always inspect recipe ingredients before cooking.</div>
         </div>

@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import process from 'node:process';
 
-console.log('🚀 Starting AI Personalized Recommendation Generator (Backend + Frontend)...\n');
+console.log('🚀 Starting Pasand AI — Aap ki pasand, AI ki samajh. (Backend + Frontend)...\n');
 
 const serverProc = spawn('node', ['server/index.js'], {
   stdio: 'inherit',

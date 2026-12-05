@@ -53,9 +53,12 @@ export default function LoginPage() {
             AI
           </div>
           <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            PakRecommend
+            Pasand <span className="text-emerald-600 dark:text-emerald-400">AI</span>
           </span>
         </Link>
+        <p className="text-center text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-2">
+          Aap ki pasand, AI ki samajh.
+        </p>
         <h2 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Sign in to your account
         </h2>

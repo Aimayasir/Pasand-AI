@@ -118,7 +118,7 @@ export default function ShoppingListPage() {
               </button>
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(
-                  `*PakRecommend Shopping List*\n` +
+                  `*Pasand AI Shopping List*\n` +
                     safeItems
                       .filter((i) => !i.checked)
                       .map((i) => `- ${i.quantity ? `${i.quantity} ` : ''}${i.itemName || i.item_name}`)

@@ -1,6 +1,6 @@
 # RAG Hardening Progress Log
 
-Project: AI Personalized Recommendation Generator (`ishmal-project`)
+Project: Pasand AI (`ishmal-project`) — Aap ki pasand, AI ki samajh.
 Branch: `rag-hardening`
 
 ---

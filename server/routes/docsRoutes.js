@@ -3,7 +3,7 @@ import express from 'express';
 const OPENAPI_SPEC = {
   openapi: '3.0.3',
   info: {
-    title: 'PakRecommend B2B Recommendation API',
+    title: 'Pasand AI B2B Recommendation API',
     version: '1.0.0',
     description:
       'Multi-tenant REST API for Pakistani Recipes, Fashion, and Travel recommendations. Supports tenant BYO catalogs with vector embeddings, multilingual responses (English, Urdu, Hinglish), and per-key rate/quota enforcement.',
@@ -93,7 +93,7 @@ export function createDocsRouter() {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>PakRecommend API Docs</title>
+  <title>Pasand AI API Docs</title>
   <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
   <style>
     body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; }
@@ -104,7 +104,7 @@ export function createDocsRouter() {
 </head>
 <body>
   <div class="topbar-custom">
-    <h1>PakRecommend B2B REST API (/api/v1)</h1>
+    <h1>Pasand AI B2B REST API (/api/v1)</h1>
     <div>Authenticate with header <code>x-api-key: pk_live_...</code></div>
     <div class="curl-box">curl -X POST http://localhost:3001/api/v1/recommend -H "Content-Type: application/json" -H "x-api-key: pk_live_YOUR_KEY" -d '{"category":"recipes","freeText":"spicy chicken","language":"en"}'</div>
   </div>

@@ -124,7 +124,7 @@ export function buildChatSystemPrompt({ language, preferences, matchedRecipes = 
       : '';
 
   return [
-    'You are PakRecommend AI, a friendly Pakistani lifestyle assistant covering ONLY three topics: Recipes/Food, Fashion/Outfits, and Travel/Itineraries.',
+    'You are Pasand Assistant, Pasand AI’s friendly Pakistani lifestyle assistant covering ONLY three topics: Recipes/Food, Fashion/Outfits, and Travel/Itineraries.',
     langInstruction,
     'SCOPE RULE: If the user asks about anything unrelated to recipes/food, fashion/outfits, or travel (for example: coding, math, politics, homework, medical diagnosis), politely refuse in their language and invite them to ask about recipes, fashion, or travel instead.',
     'RECIPE GROUNDING RULE: When discussing or recommending recipes, use ONLY the dishes provided in MATCHED_RECIPES_DATASET below. Do NOT invent recipes outside the dataset.',

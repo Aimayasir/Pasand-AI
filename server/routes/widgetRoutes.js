@@ -178,7 +178,7 @@ export function createWidgetRouter({ getDb, generateValidatedRecommendations, de
       var color = c.primaryColor || '#10b981';
       var isUrdu = c.language === 'ur';
       var host = document.createElement('div');
-      host.id = 'pakrecommend-widget-root';
+      host.id = 'pasand-ai-widget-root';
       document.body.appendChild(host);
       var shadow = host.attachShadow({ mode: 'open' });
       shadow.innerHTML = '<style>' +

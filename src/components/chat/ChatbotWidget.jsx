@@ -105,9 +105,9 @@ export default function ChatbotWidget() {
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="font-bold text-sm leading-tight">PakRecommend AI</h3>
+                <h3 className="font-bold text-sm leading-tight">Pasand Assistant</h3>
                 <p className="text-[11px] text-emerald-100">
-                  English • اردو • Hinglish
+                  Pasand AI • English • اردو • Hinglish
                 </p>
               </div>
             </div>
@@ -137,13 +137,16 @@ export default function ChatbotWidget() {
           {/* Messages Area */}
           <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/70 dark:bg-slate-950/60">
             {messages.length === 0 && !sending && (
-              <div className="text-center py-6 px-3 space-y-2">
-                <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  Ask me about Pakistani Recipes, Fashion, or Travel!
-                </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Write in English, اردو, or Hinglish — I will reply in the same language.
-                </p>
+              <div className="py-3 px-2 space-y-2.5">
+                <div className="bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs text-slate-700 dark:text-slate-200 shadow-2xs space-y-2">
+                  <p>Hi! I&apos;m Pasand Assistant. Ask me for recipes, outfits or travel plans.</p>
+                  <p dir="rtl" className="font-urdu text-right text-emerald-700 dark:text-emerald-300">
+                    السلام علیکم! میں پسند اسسٹنٹ ہوں۔ مجھ سے ریسیپی، لباس یا سفر کے منصوبے پوچھیں۔
+                  </p>
+                  <p className="text-slate-600 dark:text-slate-300">
+                    Salam! Main Pasand Assistant hoon. Mujhse recipe, outfit ya travel plan pooch sakte ho.
+                  </p>
+                </div>
               </div>
             )}
 

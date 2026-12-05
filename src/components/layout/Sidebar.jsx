@@ -53,10 +53,10 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
           </div>
           <div className="flex flex-col">
             <span className="font-bold text-slate-900 dark:text-white tracking-tight leading-tight text-base">
-              PakRecommend
+              Pasand <span className="text-emerald-600 dark:text-emerald-400">AI</span>
             </span>
-            <span className="text-[10px] uppercase font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">
-              Lifestyle AI
+            <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-[145px]">
+              Aap ki pasand, AI ki samajh.
             </span>
           </div>
         </NavLink>

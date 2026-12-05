@@ -196,7 +196,7 @@ export function createPlannerRouter({ getDb, requireAuth }) {
     const recipesById = new Map(recipes.map((r) => [String(r.id), r]));
     const merged = mergeMealPlanIngredients(plan.items, recipesById);
 
-    const lines = [`*PakRecommend Weekly Shopping List (${plan.occasionMode.toUpperCase()})*`];
+    const lines = [`*Pasand AI Weekly Shopping List (${plan.occasionMode.toUpperCase()})*`];
     const groups = new Map();
     for (const it of merged.items) {
       if (!groups.has(it.category)) groups.set(it.category, []);

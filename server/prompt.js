@@ -103,7 +103,7 @@ const TASTE_PROFILE_SHAPE = `{
 }`;
 
 export function buildSystemPrompt(category) {
-  const base = `You are a precise recommendation engine for Pakistani users.
+  const base = `You are Pasand AI, a precise recommendation engine for Pakistani users.
 Always use Pakistani Rupees (Rs / PKR) for costs as numbers (estimatedCostRs).
 Prefer locally relevant options: Pakistani dishes and markets, local fashion brands and fabric markets, and realistic Pakistan-based or outbound travel from Pakistan.
 Use metric units and practical, everyday language. Halal by default for food unless the user says otherwise.
