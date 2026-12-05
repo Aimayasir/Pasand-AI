@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, Lock, Mail, User, Loader2, Sparkles, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -16,6 +16,8 @@ export default function RegisterPage() {
   const { register } = useAuth();
   const { success } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const referralCode = searchParams.get('ref') || '';
 
   // Password strength calculator
   const getPasswordStrength = (pass) => {
@@ -64,7 +66,13 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      await register({ name: name.trim(), email: email.trim(), password, confirmPassword });
+      await register({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+        confirmPassword,
+        ...(referralCode.trim() ? { referralCode: referralCode.trim().toUpperCase() } : {}),
+      });
       success('Account created! Welcome aboard.');
       navigate('/onboarding');
     } catch (err) {
@@ -88,6 +96,11 @@ export default function RegisterPage() {
         <p className="text-center text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-2">
           Aap ki pasand, AI ki samajh.
         </p>
+        {referralCode && (
+          <div className="mb-3 mx-auto max-w-sm px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-center text-xs text-emerald-800 dark:text-emerald-200 font-semibold">
+            Invited with referral code: <span className="font-mono">{referralCode}</span> (7 days Premium after onboarding!)
+          </div>
+        )}
         <h2 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Create your free account
         </h2>

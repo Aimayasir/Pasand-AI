@@ -588,6 +588,22 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Invite Friends Referral Card */}
+      <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h3 className="text-base font-bold">Invite friends, get Premium days</h3>
+          <p className="text-xs text-emerald-100 max-w-xl">
+            Share your Pasand AI referral link. When a friend signs up, finishes onboarding, and tries their first recommendation, you both get 7 days of Premium!
+          </p>
+        </div>
+        <Link
+          to="/referrals"
+          className="px-4 py-2.5 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-xs inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center shadow-xs"
+        >
+          Open Referrals <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
     </div>
   );
 }

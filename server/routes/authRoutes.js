@@ -17,6 +17,7 @@ import {
   updateUserPassword,
 } from '../models/userModel.js';
 import { getPreferencesByUserId } from '../models/preferencesModel.js';
+import { registerReferral } from '../services/referralService.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -34,6 +35,7 @@ const registerSchema = z.object({
   email: z.string().regex(EMAIL_REGEX, 'Please enter a valid email address.'),
   password: z.string().min(8).max(128),
   confirmPassword: z.string().min(1, 'Please confirm your password.'),
+  referralCode: z.string().trim().max(24).optional(),
 });
 
 const loginSchema = z.object({
@@ -75,6 +77,13 @@ export function createAuthRouter({ getDb, requireAuth, authRateLimiter }) {
 
     const passwordHash = await bcrypt.hash(password, 10);
     const userRow = createUser(db, { name, email, passwordHash });
+    if (parsed.data.referralCode) {
+      registerReferral(db, {
+        referredUserId: userRow.id,
+        code: parsed.data.referralCode,
+        signupIp: req.ip || '',
+      });
+    }
     const preferences = getPreferencesByUserId(db, userRow.id);
 
     const token = signJwt({ sub: userRow.id, email: userRow.email }, 86400);

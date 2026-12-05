@@ -150,6 +150,37 @@ export function activateSubscription(db, userId, { planId = 'premium', provider 
   return getUserPlanAndUsage(db, userId);
 }
 
+export function grantPremiumDays(db, userId, days = 7, providerRef = 'referral') {
+  const existing = db
+    .prepare('SELECT plan_id, status, current_period_end FROM subscriptions WHERE user_id = ?')
+    .get(Number(userId));
+  const now = new Date();
+  const baseTime =
+    existing &&
+    existing.plan_id === 'premium' &&
+    existing.status === 'active' &&
+    existing.current_period_end &&
+    new Date(existing.current_period_end).getTime() > now.getTime()
+      ? new Date(existing.current_period_end).getTime()
+      : now.getTime();
+
+  const nextEnd = new Date(baseTime + Number(days) * 24 * 60 * 60 * 1000);
+  db.prepare(`
+    INSERT INTO subscriptions (user_id, plan_id, status, provider, provider_ref, current_period_start, current_period_end)
+    VALUES (?, 'premium', 'active', 'referral', ?, ?, ?)
+    ON CONFLICT(user_id)
+    DO UPDATE SET
+      plan_id = 'premium',
+      status = 'active',
+      provider = 'referral',
+      provider_ref = excluded.provider_ref,
+      current_period_end = excluded.current_period_end,
+      updated_at = datetime('now')
+  `).run(Number(userId), String(providerRef), now.toISOString(), nextEnd.toISOString());
+
+  return getUserPlanAndUsage(db, userId);
+}
+
 export function cancelSubscription(db, userId) {
   db.prepare(`
     UPDATE subscriptions

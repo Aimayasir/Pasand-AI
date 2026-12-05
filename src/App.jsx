@@ -24,6 +24,8 @@ import PricingPage from './pages/PricingPage';
 import BillingPage from './pages/BillingPage';
 import B2BPortalPage from './pages/B2BPortalPage';
 import AdminPage from './pages/AdminPage';
+import CookModePage from './pages/CookModePage';
+import ReferralsPage from './pages/ReferralsPage';
 
 export default function App() {
   return (
@@ -76,6 +78,16 @@ export default function App() {
                 }
               />
 
+              {/* Full-screen Cooking Mode (Protected) */}
+              <Route
+                path="/cook/:recipeId"
+                element={
+                  <ProtectedRoute>
+                    <CookModePage />
+                  </ProtectedRoute>
+                }
+              />
+
               {/* Authenticated Dashboard & Feature routes wrapped in AppLayout */}
               <Route
                 element={
@@ -94,6 +106,7 @@ export default function App() {
                 <Route path="/planner" element={<PlannerPage />} />
                 <Route path="/pricing" element={<PricingPage />} />
                 <Route path="/billing" element={<BillingPage />} />
+                <Route path="/referrals" element={<ReferralsPage />} />
                 <Route path="/b2b" element={<B2BPortalPage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route path="/profile" element={<ProfilePage />} />

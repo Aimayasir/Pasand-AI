@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Bookmark, Search, Trash2, UtensilsCrossed, Shirt, Compass, Loader2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Bookmark, Search, Trash2, UtensilsCrossed, Shirt, Compass, Loader2, Play } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useToast } from '../context/ToastContext';
 import { VerifiedMediaHero } from '../components/VerifiedMediaHero';
@@ -11,6 +12,7 @@ export default function FavoritesPage() {
   const [genderFilter, setGenderFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const { success, error } = useToast();
+  const navigate = useNavigate();
 
   const loadFavorites = async () => {
     try {
@@ -167,13 +169,28 @@ export default function FavoritesPage() {
                       </div>
                     </div>
 
-                    <button
-                      onClick={() => handleDelete(fav.id, fav.title)}
-                      className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
-                      title="Remove favorite"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                    <div className="flex items-center gap-1">
+                      {fav.category === 'recipes' && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const rid = data.sourceRecipeId || data.id || fav.title;
+                            navigate(`/cook/${encodeURIComponent(rid)}`, { state: { recipe: data } });
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold inline-flex items-center gap-1"
+                        >
+                          <Play className="w-3 h-3" />
+                          Cook
+                        </button>
+                      )}
+                      <button
+                        onClick={() => handleDelete(fav.id, fav.title)}
+                        className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                        title="Remove favorite"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
 
                   {desc && (

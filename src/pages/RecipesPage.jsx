@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   UtensilsCrossed,
   Sparkles,
@@ -17,16 +17,20 @@ import {
   Loader2,
   ChevronDown,
   ChevronUp,
+  Play,
+  Share2,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { ShareCardModal } from '../components/ShareCardModal';
 import { scaleQuantityString } from '../utils/quantityScaler';
 
 export default function RecipesPage() {
   const { preferences } = useAuth();
   const { success, error, info } = useToast();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState('generate'); // 'generate' | 'catalog'
   const [promptInput, setPromptInput] = useState(location.state?.reRunPrompt || '');
@@ -45,7 +49,8 @@ export default function RecipesPage() {
 
   // Favorites & Feedback state
   const [favoritedTitles, setFavoritedTitles] = useState(new Set());
-  const [feedbackMap, setFeedbackMap] = useState({}); // title -> 'like' | 'dislike'
+  const [feedbackMap, setFeedbackMap] = useState({});
+  const [shareTarget, setShareTarget] = useState(null); // title -> 'like' | 'dislike'
   const [addedIngredients, setAddedIngredients] = useState(new Set());
 
   // Serving counts state (recipeTitle -> count, default 4)
@@ -259,8 +264,39 @@ export default function RecipesPage() {
             )}
           </div>
 
-          {/* Action buttons: Favorite, Like, Dislike */}
+          {/* Action buttons: Start Cooking, Favorite, Like, Dislike */}
           <div className="flex items-center gap-1.5 self-end sm:self-start shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                const rid = recipe.sourceRecipeId || recipe.id || encodeURIComponent(title);
+                navigate(`/cook/${encodeURIComponent(rid)}`, { state: { recipe } });
+              }}
+              className="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs transition-colors"
+              title="Open full-screen Cooking Mode"
+            >
+              <Play className="w-3.5 h-3.5" />
+              Start Cooking
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setShareTarget({
+                  title,
+                  item: recipe,
+                  facts: [
+                    timeLabel || '30 min',
+                    `${currentServings} servings`,
+                    recipe.costLabel || (recipe.estimatedCostRs ? `Rs. ${recipe.estimatedCostRs}` : 'Pakistani Dish'),
+                  ],
+                })
+              }
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-emerald-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              title="Share recipe card"
+              aria-label="Share recipe card"
+            >
+              <Share2 className="w-4 h-4" />
+            </button>
             <button
               onClick={() => handleFeedback(recipe, 'like')}
               className={`p-2 rounded-xl border transition-colors ${
@@ -631,6 +667,14 @@ export default function RecipesPage() {
           )}
         </div>
       )}
+      <ShareCardModal
+        open={Boolean(shareTarget)}
+        onClose={() => setShareTarget(null)}
+        category="recipes"
+        title={shareTarget?.title || ''}
+        item={shareTarget?.item}
+        facts={shareTarget?.facts || []}
+      />
     </div>
   );
 }

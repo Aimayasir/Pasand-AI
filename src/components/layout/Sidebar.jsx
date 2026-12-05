@@ -11,6 +11,7 @@ import {
   CalendarDays,
   Crown,
   CreditCard,
+  Gift,
   Building2,
   Shield,
   User,
@@ -30,6 +31,7 @@ const NAV_ITEMS = [
   { name: 'Shopping List', path: '/shopping-list', icon: ShoppingBag },
   { name: 'Pricing', path: '/pricing', icon: Crown },
   { name: 'Billing & Family', path: '/billing', icon: CreditCard },
+  { name: 'Referrals', path: '/referrals', icon: Gift },
   { name: 'B2B Portal', path: '/b2b', icon: Building2 },
   { name: 'Profile & Settings', path: '/profile', icon: User },
 ];

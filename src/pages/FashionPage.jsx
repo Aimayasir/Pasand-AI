@@ -10,10 +10,12 @@ import {
   Palette,
   ShoppingBag,
   Wallet,
+  Share2,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { ShareCardModal } from '../components/ShareCardModal';
 import { PREFERENCE_OPTIONS } from '../utils/constants';
 
 const GENDER_BADGE = {
@@ -45,6 +47,7 @@ export default function FashionPage() {
   // Favorites & Feedback
   const [favoritedTitles, setFavoritedTitles] = useState(new Set());
   const [feedbackMap, setFeedbackMap] = useState({});
+  const [shareTarget, setShareTarget] = useState(null);
 
   useEffect(() => {
     if (preferences?.fashion?.fashionGender) {
@@ -359,6 +362,25 @@ export default function FashionPage() {
 
                   <div className="flex items-center gap-1.5 self-end sm:self-start shrink-0">
                     <button
+                      type="button"
+                      onClick={() =>
+                        setShareTarget({
+                          title,
+                          item: outfit,
+                          facts: [
+                            occasion,
+                            weather,
+                            outfit.estimatedCostRs ? `Rs. ${Number(outfit.estimatedCostRs).toLocaleString()}` : 'Pakistani Style',
+                          ],
+                        })
+                      }
+                      className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                      title="Share outfit card"
+                      aria-label="Share outfit card"
+                    >
+                      <Share2 className="w-4 h-4" />
+                    </button>
+                    <button
                       onClick={() => handleFeedback(outfit, 'like')}
                       className={`p-2 rounded-xl border transition-colors ${
                         feedback === 'like'
@@ -475,6 +497,14 @@ export default function FashionPage() {
           </p>
         </div>
       )}
+      <ShareCardModal
+        open={Boolean(shareTarget)}
+        onClose={() => setShareTarget(null)}
+        category="fashion"
+        title={shareTarget?.title || ''}
+        item={shareTarget?.item}
+        facts={shareTarget?.facts || []}
+      />
     </div>
   );
 }

@@ -61,6 +61,13 @@ import { createV1Router } from './routes/v1Routes.js';
 import { createWidgetRouter } from './routes/widgetRoutes.js';
 import { createAdminRouter } from './routes/adminRoutes.js';
 import { createDocsRouter } from './routes/docsRoutes.js';
+import {
+  createShareRouter,
+  getActiveSharedItem,
+  renderPublicShareHtml,
+} from './routes/shareRoutes.js';
+import { createReferralRouter } from './routes/referralRoutes.js';
+import { tryQualifyAndRewardReferral } from './services/referralService.js';
 import { createApiKeyAuthMiddleware } from './middleware/apiKeyAuth.js';
 import { requireAiQuota } from './middleware/usageLimits.js';
 import { getDailyPeriodKey, incrementUsageCounter } from './models/subscriptionModel.js';
@@ -871,6 +878,36 @@ export function createApp(deps = {}) {
   app.use('/api/billing', createBillingRouter({ getDb, requireAuth }));
   app.use('/api/b2b', createB2bRouter({ getDb, requireAuth, deps }));
   app.use('/api/admin', createAdminRouter({ getDb, requireAuth }));
+  app.use('/api/share', createShareRouter({ getDb, requireAuth }));
+  app.use(
+    '/api/referrals',
+    createReferralRouter({
+      getDb,
+      requireAuth,
+      referralRateLimiter: createRateLimiter({
+        windowMs: 60_000,
+        max: 30,
+        message: 'Too many referral requests. Please try again shortly.',
+      }),
+    })
+  );
+
+  if (deps.generateText) {
+    app.locals.generateText = deps.generateText;
+  }
+
+  app.get('/s/:token', (req, res) => {
+    const db = getDb();
+    const shared = getActiveSharedItem(db, req.params.token);
+    if (!shared) {
+      return res
+        .status(404)
+        .type('html')
+        .send('<!doctype html><html><body style="font-family:sans-serif;padding:40px;text-align:center;"><h2>Shared link not found or revoked</h2><a href="/">Go to Pasand AI</a></body></html>');
+    }
+    const origin = `${req.protocol}://${req.get('host')}`;
+    return res.type('html').send(renderPublicShareHtml(shared, origin));
+  });
 
   const apiKeyAuth = createApiKeyAuthMiddleware(getDb);
   app.use(
@@ -990,6 +1027,11 @@ export function createApp(deps = {}) {
       });
 
       incrementUsageCounter(db, req.user.id, 'ai_recommendations', getDailyPeriodKey());
+      try {
+        tryQualifyAndRewardReferral(db, req.user.id);
+      } catch {
+        // Non-blocking referral qualification check
+      }
 
       console.log(
         JSON.stringify({

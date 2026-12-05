@@ -12,10 +12,12 @@ import {
   CheckCircle2,
   Mountain,
   ExternalLink,
+  Share2,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { ShareCardModal } from '../components/ShareCardModal';
 
 function TravelHeroImage({ plan, title }) {
   const [loaded, setLoaded] = useState(false);
@@ -69,6 +71,14 @@ function TravelHeroImage({ plan, title }) {
           )}
         </div>
       )}
+      <ShareCardModal
+        open={Boolean(shareTarget)}
+        onClose={() => setShareTarget(null)}
+        category="travel"
+        title={shareTarget?.title || ''}
+        item={shareTarget?.item}
+        facts={shareTarget?.facts || []}
+      />
     </div>
   );
 }
@@ -90,6 +100,7 @@ export default function TravelPage() {
   // Favorites & Feedback
   const [favoritedTitles, setFavoritedTitles] = useState(new Set());
   const [feedbackMap, setFeedbackMap] = useState({});
+  const [shareTarget, setShareTarget] = useState(null);
 
   useEffect(() => {
     if (preferences?.travel?.budget) {
@@ -336,6 +347,25 @@ export default function TravelPage() {
 
                   <div className="flex items-center gap-1.5 self-end sm:self-start shrink-0">
                     <button
+                      type="button"
+                      onClick={() =>
+                        setShareTarget({
+                          title,
+                          item: plan,
+                          facts: [
+                            plan.destination || region,
+                            `${(plan.days || []).length || 3} days`,
+                            plan.estimatedCostRs ? `Rs. ${Number(plan.estimatedCostRs).toLocaleString()}` : budgetTier,
+                          ],
+                        })
+                      }
+                      className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-teal-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                      title="Share trip card"
+                      aria-label="Share trip card"
+                    >
+                      <Share2 className="w-4 h-4" />
+                    </button>
+                    <button
                       onClick={() => handleFeedback(plan, 'like')}
                       className={`p-2 rounded-xl border transition-colors ${
                         feedback === 'like'
@@ -442,6 +472,14 @@ export default function TravelPage() {
           </p>
         </div>
       )}
+      <ShareCardModal
+        open={Boolean(shareTarget)}
+        onClose={() => setShareTarget(null)}
+        category="travel"
+        title={shareTarget?.title || ''}
+        item={shareTarget?.item}
+        facts={shareTarget?.facts || []}
+      />
     </div>
   );
 }

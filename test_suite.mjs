@@ -1629,6 +1629,142 @@ async function runTests() {
 
   console.log('✓ Phase 18 Fashion Gender Support passed.');
 
+  console.log('\n[Test 19] Verifying Growth Features (Step Timers, Translation Cache, Share Tokens, Referrals)...');
+  const { parseStepDurationMinutes } = await import('./src/utils/stepDuration.js');
+  const {
+    ensureReferralCode,
+    registerReferral,
+    tryQualifyAndRewardReferral,
+    getReferralStats,
+  } = await import('./server/services/referralService.js');
+  const {
+    createShareToken,
+    getActiveSharedItem,
+    renderPublicShareHtml,
+  } = await import('./server/routes/shareRoutes.js');
+
+  // 1. Duration parsing for steps
+  assert(parseStepDurationMinutes('Simmer for 10 minutes on low heat.') === 10, '10 minutes failed');
+  assert(parseStepDurationMinutes('Bake for 1 hour 15 minutes until golden.') === 75, '1 hour 15 minutes failed');
+  assert(parseStepDurationMinutes('Marinate for 2.5 hours in the fridge.') === 150, '2.5 hours failed');
+  assert(parseStepDurationMinutes('Garnish with fresh coriander and serve.') === null, 'Step without duration must return null');
+
+  // 2. Referral rules (self-referral blocked, idempotent reward, cap)
+  const osMod = await import('node:os');
+  const pathMod = await import('node:path');
+  const { getDb } = await import('./server/config/db.js');
+  const { createUser } = await import('./server/models/userModel.js');
+  const { addHistoryEntry } = await import('./server/models/historyModel.js');
+  const refDb = getDb(pathMod.default.join(osMod.default.tmpdir(), `pasand-growth-${Date.now()}.db`));
+  const ts = Date.now();
+  const u1 = createUser(refDb, { name: 'Referrer', email: `ref1-${ts}@example.com`, passwordHash: 'hash1' });
+  const u2 = createUser(refDb, { name: 'Friend', email: `friend1-${ts}@example.com`, passwordHash: 'hash2' });
+  const refCode = ensureReferralCode(refDb, u1.id);
+  assert(refCode && refCode.length >= 6, 'Referral code should be generated');
+
+  const selfAttempt = registerReferral(refDb, { referredUserId: u1.id, code: refCode, signupIp: '10.0.0.1' });
+  assert(!selfAttempt.ok && selfAttempt.reason === 'self_referral_blocked', 'Self-referral must be blocked');
+
+  const validRef = registerReferral(refDb, { referredUserId: u2.id, code: refCode, signupIp: '10.0.0.2' });
+  assert(validRef.ok, 'Valid referral should succeed');
+
+  const uDupIp = createUser(refDb, { name: 'DupIp', email: `dup-${ts}@example.com`, passwordHash: 'hash3' });
+  const dupAttempt = registerReferral(refDb, { referredUserId: uDupIp.id, code: refCode, signupIp: '10.0.0.2' });
+  assert(!dupAttempt.ok && dupAttempt.reason === 'duplicate_ip_blocked', 'Same-IP abuse must be blocked');
+
+  // Before onboarding + recommendation: should not reward
+  const preQual = tryQualifyAndRewardReferral(refDb, u2.id);
+  assert(!preQual.rewarded, 'Should not reward before onboarding & recommendation');
+
+  // Complete onboarding + add 1 history entry
+  refDb.prepare('UPDATE users SET onboarding_completed = 1 WHERE id = ?').run(u2.id);
+  addHistoryEntry(refDb, {
+    userId: u2.id,
+    category: 'recipes',
+    preferences: {},
+    freeText: 'biryani',
+    recommendations: [{ title: 'Chicken Biryani' }],
+  });
+
+  const reward1 = tryQualifyAndRewardReferral(refDb, u2.id);
+  assert(reward1.rewarded === true && reward1.days === 7, 'First qualification should grant 7 days');
+
+  // Idempotent: calling again must NOT reward twice
+  const reward2 = tryQualifyAndRewardReferral(refDb, u2.id);
+  assert(reward2.rewarded === false && reward2.reason === 'already_rewarded', 'Reward grant must be idempotent');
+
+  const refStats = getReferralStats(refDb, u1.id);
+  assert(refStats.rewardedCount === 1 && refStats.totalDaysEarned === 7, 'Referrer stats must reflect 1 reward (7 days)');
+
+  // 3. Share token generation/revocation and public HTML PII/XSS safety
+  const sToken = createShareToken();
+  assert(sToken.length === 32, 'Share token should be 32 hex chars');
+  refDb.prepare(
+    'INSERT INTO shared_items (token, user_id, category, title, item_json) VALUES (?, ?, ?, ?, ?)'
+  ).run(
+    sToken,
+    u1.id,
+    'recipes',
+    'Test <script>alert(1)</script> Biryani',
+    JSON.stringify({ email: 'secret@example.com', allergies: 'Peanuts', timeMinutes: 45, whyRecommended: 'Tasty dish' })
+  );
+  const activeShare = getActiveSharedItem(refDb, sToken);
+  assert(activeShare && !activeShare.item.email && !activeShare.item.allergies, 'Shared item must strip email & allergies');
+  const shareHtml = renderPublicShareHtml(activeShare, 'http://localhost:3001');
+  assert(!shareHtml.includes('secret@example.com') && !shareHtml.includes('<script>alert(1)</script>'), 'Public share HTML must escape XSS and leak zero PII');
+
+  // Revoke share token
+  refDb.prepare("UPDATE shared_items SET revoked_at = datetime('now') WHERE token = ?").run(sToken);
+  assert(getActiveSharedItem(refDb, sToken) === null, 'Revoked share token must not resolve');
+
+  // 4. Translation caching (calls LLM once, second time from DB cache)
+  let translateCalls = 0;
+  const growthApp = createApp({
+    getDb: () => refDb,
+    generateText: async () => {
+      translateCalls += 1;
+      return JSON.stringify({ steps: ['پہلا مرحلہ', 'دوسرا مرحلہ'] });
+    },
+  });
+  const growthSrv = growthApp.listen(0);
+  const growthPort = growthSrv.address().port;
+  try {
+    const tCookieRes = await fetch(`http://127.0.0.1:${growthPort}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'TransUser',
+        email: `trans-${ts}@example.com`,
+        password: 'Password123!',
+        confirmPassword: 'Password123!',
+      }),
+    });
+    const rawCookies = typeof tCookieRes.headers.getSetCookie === 'function'
+      ? tCookieRes.headers.getSetCookie()
+      : [tCookieRes.headers.get('set-cookie') || ''];
+    const authCookie = rawCookies.map((c) => c.split(';')[0]).join('; ');
+    const csrfMatch = authCookie.match(/recs_csrf=([^;]+)/);
+    const csrfTok = csrfMatch ? decodeURIComponent(csrfMatch[1]) : '';
+
+    const t1 = await fetch(`http://127.0.0.1:${growthPort}/api/recipes/chicken-biryani-001/translate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: authCookie, 'X-CSRF-Token': csrfTok },
+      body: JSON.stringify({ language: 'ur', steps: ['Step 1', 'Step 2'] }),
+    }).then((r) => r.json());
+    assert(t1.aiTranslated === true && t1.cached === false && translateCalls === 1, 'First translate should call LLM');
+
+    const t2 = await fetch(`http://127.0.0.1:${growthPort}/api/recipes/chicken-biryani-001/translate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: authCookie, 'X-CSRF-Token': csrfTok },
+      body: JSON.stringify({ language: 'ur', steps: ['Step 1', 'Step 2'] }),
+    }).then((r) => r.json());
+    assert(t2.aiTranslated === true && t2.cached === true && translateCalls === 1, 'Second translate must hit DB cache');
+  } finally {
+    growthSrv.close();
+  }
+
+  console.log('✓ Phase 19 Growth Features passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

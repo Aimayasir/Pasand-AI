@@ -8,6 +8,7 @@ import {
   Trash2,
   ShoppingCart,
   Printer,
+  Play,
   Share2,
   Sparkles,
   Loader2,
@@ -344,11 +345,22 @@ export default function PlannerPage() {
                               <div className="font-semibold text-slate-900 dark:text-slate-100">
                                 {slotItem.recipeName}
                               </div>
-                              <div className="text-[11px] text-slate-500 mt-0.5">
-                                {slotItem.servings} servings
-                                {slotItem.perServingCostRs !== null && slotItem.perServingCostRs !== undefined
-                                  ? ` • ~Rs. ${Math.round(slotItem.perServingCostRs)}/serving`
-                                  : ''}
+                              <div className="text-[11px] text-slate-500 mt-0.5 flex items-center justify-between gap-2">
+                                <span>
+                                  {slotItem.servings} servings
+                                  {slotItem.perServingCostRs !== null && slotItem.perServingCostRs !== undefined
+                                    ? ` • ~Rs. ${Math.round(slotItem.perServingCostRs)}/serving`
+                                    : ''}
+                                </span>
+                                {slotItem.recipeId && (
+                                  <Link
+                                    to={`/cook/${encodeURIComponent(slotItem.recipeId)}`}
+                                    className="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-700 font-semibold"
+                                  >
+                                    <Play className="w-3 h-3" />
+                                    Cook
+                                  </Link>
+                                )}
                               </div>
                             </>
                           ) : (

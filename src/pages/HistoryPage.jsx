@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { History as HistoryIcon, RotateCcw, UtensilsCrossed, Shirt, Compass, Loader2 } from 'lucide-react';
+import { History as HistoryIcon, RotateCcw, UtensilsCrossed, Shirt, Compass, Loader2, Play } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useToast } from '../context/ToastContext';
 
@@ -153,13 +153,29 @@ export default function HistoryPage() {
                 </div>
               </div>
 
-              <button
-                onClick={() => handleRegenerate(item)}
-                className="self-end sm:self-auto py-2 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                Regenerate
-              </button>
+              <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                {item.category === 'recipes' && item.recommendations?.[0] && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const rec = item.recommendations[0];
+                      const rid = rec.sourceRecipeId || rec.id || rec.title;
+                      navigate(`/cook/${encodeURIComponent(rid)}`, { state: { recipe: rec } });
+                    }}
+                    className="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                  >
+                    <Play className="w-3.5 h-3.5" />
+                    Start Cooking
+                  </button>
+                )}
+                <button
+                  onClick={() => handleRegenerate(item)}
+                  className="py-2 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Regenerate
+                </button>
+              </div>
             </div>
           ))}
         </div>

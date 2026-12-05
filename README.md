@@ -199,3 +199,18 @@ Pasand AI never asks the AI model to generate or invent external image URLs. All
   - Download & approve selected images: `npm run apply:fashion-images`
 - **Local / User photos**: Drop `<id>.jpg` into `public/images/recipes/` or `public/images/fashion/` and run the corresponding `apply:*` script.
 - **Validation**: `npm run validate:images` verifies that all approved entries have existing image files on disk and no duplicate IDs.
+
+---
+
+## 🚀 Growth features
+
+1. **Cooking Mode (`/cook/:recipeId`)**:
+   - Step-by-step full-screen view with large typography (`A-` / `A+`), keyboard navigation (`←`/`→`), Screen Wake Lock, and an interactive ingredient checklist with servings scaling.
+   - Automatic duration detection in steps (`parseStepDurationMinutes`) with concurrent countdown timers and chime/vibration alerts.
+   - On-demand AI translation (`POST /api/recipes/:id/translate`) cached in SQLite (`recipe_translations`) for English, Urdu (RTL), and Hinglish, plus Web Speech voice commands (`next`, `back`, `repeat`, `start timer`, `agla`, `peechay`, `dobara`) and Read Aloud (`speechSynthesis`).
+2. **Chatbot Voice Input**:
+   - Browser-native `SpeechRecognition` microphone button inside `ChatbotWidget` supporting English (`en-US`), Urdu (`ur-PK`), and Hinglish (`en-IN`), with live interim transcripts and zero server audio storage.
+3. **Branded Share Cards & Public Pages (`/s/:token`)**:
+   - Client-side Canvas API generator (`1080×1080` square and `1080×1920` story PNGs) with Urdu RTL (`Noto Nastaliq Urdu`) support, WhatsApp sharing, Web Share API, and revocable public share links (`POST /api/share`, `DELETE /api/share/:token`, `GET /s/:token` with Open Graph/Twitter meta tags).
+4. **Referral Program (`/referrals` & `/register?ref=CODE`)**:
+   - Unique referral codes (`referral_codes`), abuse checks (self-referral and same-IP blocking), max 10 rewards cap, and idempotent 7-day Premium rewards (`grantPremiumDays`) when a referred friend completes onboarding and generates their first recommendation.
