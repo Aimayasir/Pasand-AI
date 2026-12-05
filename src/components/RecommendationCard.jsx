@@ -240,17 +240,16 @@ export default function RecommendationCard({
           {typeof item.title === 'string' ? item.title : 'Recommendation'}
         </h3>
 
-        {(category === 'recipes' || category === 'fashion' || item.imageUrl) && (
+        {category === 'travel' && item.imageUrl && (
           <div className="mt-3">
             <VerifiedMediaHero
               title={typeof item.title === 'string' ? item.title : 'Recommendation'}
-              category={category}
+              category="travel"
               imageUrl={item.imageUrl}
               imageCredit={item.imageCredit}
               imageLicense={item.imageLicense}
               imageSource={item.imageSource}
               imageSourceUrl={item.imageSourceUrl}
-              photos={item.photos}
               compact
             />
           </div>

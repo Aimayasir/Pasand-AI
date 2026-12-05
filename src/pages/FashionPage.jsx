@@ -14,7 +14,6 @@ import {
 import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
-import { VerifiedMediaHero } from '../components/VerifiedMediaHero';
 import { PREFERENCE_OPTIONS } from '../utils/constants';
 
 const GENDER_BADGE = {
@@ -330,16 +329,6 @@ export default function FashionPage() {
                 key={idx}
                 className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-md p-6 sm:p-7 space-y-5 animate-fade-in"
               >
-                <VerifiedMediaHero
-                  title={title}
-                  category="fashion"
-                  imageUrl={outfit.imageUrl}
-                  imageCredit={outfit.imageCredit}
-                  imageLicense={outfit.imageLicense}
-                  imageSource={outfit.imageSource}
-                  imageSourceUrl={outfit.imageSourceUrl}
-                  photos={outfit.photos}
-                />
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">

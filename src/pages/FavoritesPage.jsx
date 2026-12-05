@@ -128,17 +128,18 @@ export default function FavoritesPage() {
                 className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-4 animate-fade-in"
               >
                 <div className="space-y-3">
-                  <VerifiedMediaHero
-                    title={fav.title}
-                    category={fav.category || 'recipes'}
-                    imageUrl={data.imageUrl}
-                    imageCredit={data.imageCredit}
-                    imageLicense={data.imageLicense}
-                    imageSource={data.imageSource}
-                    imageSourceUrl={data.imageSourceUrl}
-                    photos={data.photos}
-                    compact
-                  />
+                  {fav.category === 'travel' && data.imageUrl && (
+                    <VerifiedMediaHero
+                      title={fav.title}
+                      category="travel"
+                      imageUrl={data.imageUrl}
+                      imageCredit={data.imageCredit}
+                      imageLicense={data.imageLicense}
+                      imageSource={data.imageSource}
+                      imageSourceUrl={data.imageSourceUrl}
+                      compact
+                    />
+                  )}
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <div className="flex items-center gap-2">
                       {fav.category === 'recipes' && (
