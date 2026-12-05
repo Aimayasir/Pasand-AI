@@ -18,6 +18,8 @@ import {
   buildTasteProfileRepairPrompt,
   buildTravelRagSystemPrompt,
   buildTravelRagUserPrompt,
+  buildFashionRagSystemPrompt,
+  buildFashionRagUserPrompt,
 } from './prompt.js';
 import {
   schemaForCategory,
@@ -25,6 +27,11 @@ import {
   VALID_CATEGORIES,
 } from './schemas.js';
 import { isCuisineOutOfDataset, retrieveRecipes } from './rag/recipes.js';
+import { attachVerifiedRecipeImages } from './rag/recipeImages.js';
+import {
+  attachVerifiedFashionPhotos,
+  retrieveFashionCandidates,
+} from './rag/fashion.js';
 import {
   attachVerifiedTravelPhotos,
   loadTravelDestinations,
@@ -275,7 +282,7 @@ async function generateWithSchema({ system, user, schema, responseSchema, repair
 }
 
 function applyRecipeCosts(recommendations, { rag = false } = {}) {
-  return (recommendations || []).map((rec) => {
+  const withCosts = (recommendations || []).map((rec) => {
     if (!rag) return rec;
     const cost = computeRecipeCost(rec.ingredients, { servings: rec.servings || 4 });
     return {
@@ -289,6 +296,7 @@ function applyRecipeCosts(recommendations, { rag = false } = {}) {
       estimatedCost: cost.costLabel,
     };
   });
+  return attachVerifiedRecipeImages(withCosts);
 }
 
 export async function generateValidatedRecommendations(
@@ -394,6 +402,64 @@ export async function generateValidatedRecommendations(
       fallbackFromLocal: false,
       llmErrorWarning: 'No exact match in our verified Pakistan photo dataset; showing generic ideas (no verified photo).',
     };
+  }
+
+  if (category === 'fashion') {
+    const retrieveFashionFn = deps.retrieveFashionCandidates || retrieveFashionCandidates;
+    const candidates = retrieveFashionFn(preferences, freeText, 10);
+    const schema = schemaForCategory('fashion', { rag: true });
+    const responseSchema = buildGeminiResponseSchema('fashion', { rag: true });
+    const system = buildFashionRagSystemPrompt();
+    const user = buildFashionRagUserPrompt({
+      preferences,
+      freeText,
+      feedback,
+      contextItems: candidates,
+    });
+
+    try {
+      const data = await generateWithSchema(
+        {
+          system,
+          user,
+          schema,
+          responseSchema,
+          repairBuilder: ({ invalidText, zodError }) =>
+            buildRepairPrompt({ category: 'fashion', invalidText, zodError, rag: true }),
+        },
+        deps
+      );
+      const hydrated = attachVerifiedFashionPhotos(data.recommendations);
+      return {
+        recommendations: hydrated,
+        retrievalFallback: false,
+        retrievalCount: candidates.length,
+        retrievalFallbackReason: null,
+        fallbackFromLocal: false,
+        llmErrorWarning: null,
+      };
+    } catch (llmError) {
+      const fallbackRecs = candidates.slice(0, 3).map((item) => ({
+        catalogItemIds: [item.id],
+        title: item.name,
+        pieces: [
+          { item: item.name, notes: `${item.fabric} (${item.region})` },
+          { item: 'Footwear & Accessories', notes: `Pair with ${item.colors.slice(0, 2).join(' & ')} accents` },
+        ],
+        colorPalette: item.colors,
+        estimatedCostRs: item.estimatedCostRs || 5000,
+        whereToShop: item.whereToShop || ['Khaadi', 'Sapphire', 'Local Boutiques'],
+        whyRecommended: `Matched from our Pakistani fashion catalog for ${(item.occasion || ['casual']).slice(0, 2).join('/')} (${item.season.join('/')}) in ${item.fabric}.`,
+      }));
+      return {
+        recommendations: attachVerifiedFashionPhotos(fallbackRecs),
+        retrievalFallback: false,
+        retrievalCount: candidates.length,
+        retrievalFallbackReason: null,
+        fallbackFromLocal: true,
+        llmErrorWarning: `AI model unavailable (${llmError.message}); showing curated Pakistani fashion catalog matches.`,
+      };
+    }
   }
 
   if (category !== 'recipes') {

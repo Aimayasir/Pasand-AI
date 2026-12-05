@@ -80,8 +80,17 @@ export const recipesResponseSchema = z.object({
   recommendations: z.array(recipeItemSchema).length(3),
 });
 
+export const fashionRagItemSchema = fashionItemSchema.extend({
+  catalogItemIds: z.array(z.string().min(1)).min(1).max(3).optional(),
+  catalogItemId: z.string().min(1).optional(),
+});
+
 export const fashionResponseSchema = z.object({
   recommendations: z.array(fashionItemSchema).length(3),
+});
+
+export const fashionRagResponseSchema = z.object({
+  recommendations: z.array(fashionRagItemSchema).length(3),
 });
 
 export const travelRagItemSchema = travelItemSchema.extend({
@@ -105,7 +114,7 @@ export const tasteProfileSchema = z.object({
 
 export function schemaForCategory(category, { rag = false } = {}) {
   if (category === 'recipes') return rag ? recipesRagResponseSchema : recipesResponseSchema;
-  if (category === 'fashion') return fashionResponseSchema;
+  if (category === 'fashion') return rag ? fashionRagResponseSchema : fashionResponseSchema;
   if (category === 'travel') return rag ? travelRagResponseSchema : travelResponseSchema;
   return null;
 }

@@ -21,6 +21,7 @@ import {
 import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { VerifiedMediaHero } from '../components/VerifiedMediaHero';
 import { scaleQuantityString } from '../utils/quantityScaler';
 
 export default function RecipesPage() {
@@ -236,6 +237,16 @@ export default function RecipesPage() {
         key={idx}
         className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-md p-6 sm:p-7 space-y-5 animate-fade-in transition-all"
       >
+        <VerifiedMediaHero
+          title={title}
+          category="recipes"
+          imageUrl={recipe.imageUrl}
+          imageCredit={recipe.imageCredit}
+          imageLicense={recipe.imageLicense}
+          imageSource={recipe.imageSource}
+          imageSourceUrl={recipe.imageSourceUrl}
+        />
+
         {/* Header with Title and Badges */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1">

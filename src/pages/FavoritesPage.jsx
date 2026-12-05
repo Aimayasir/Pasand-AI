@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Bookmark, Search, Trash2, UtensilsCrossed, Shirt, Compass, Loader2 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useToast } from '../context/ToastContext';
+import { VerifiedMediaHero } from '../components/VerifiedMediaHero';
 
 export default function FavoritesPage() {
   const [favorites, setFavorites] = useState([]);
@@ -105,7 +106,18 @@ export default function FavoritesPage() {
                 key={fav.id}
                 className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-4 animate-fade-in"
               >
-                <div>
+                <div className="space-y-3">
+                  <VerifiedMediaHero
+                    title={fav.title}
+                    category={fav.category || 'recipes'}
+                    imageUrl={data.imageUrl}
+                    imageCredit={data.imageCredit}
+                    imageLicense={data.imageLicense}
+                    imageSource={data.imageSource}
+                    imageSourceUrl={data.imageSourceUrl}
+                    photos={data.photos}
+                    compact
+                  />
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <div className="flex items-center gap-2">
                       {fav.category === 'recipes' && (

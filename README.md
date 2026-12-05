@@ -181,3 +181,21 @@ Build for production:
 ```bash
 npm run build
 ```
+
+---
+
+## 🖼️ Images and licensing
+
+Pasand AI never asks the AI model to generate or invent external image URLs. All Travel, Recipe, and Fashion images are served locally from `public/images/` with attribution metadata stored in our datasets:
+
+- **Travel**: `data/travel_destinations.json` + `npm run fetch:travel-images` + `npm run validate:travel` (Wikimedia Commons & Wikipedia REST summary API).
+- **Recipes**: `data/recipe_images.json` (kept separate from `data/pakistani_recipes.json` so the embeddings index hash stays intact).
+  - Fetch candidates (Wikimedia Commons, optional `PEXELS_API_KEY`, optional `UNSPLASH_ACCESS_KEY` in `server/.env`): `npm run fetch:recipe-images`
+  - Review candidates side by side in `docs/image_review.html` and export `data/recipe_image_choices.json`.
+  - Download & approve selected images: `npm run apply:recipe-images`
+- **Fashion**: `data/fashion_catalog.json` (~40 Pakistani outfits & accessories).
+  - Fetch candidates: `npm run fetch:fashion-images`
+  - Review in `docs/image_review.html` and export `data/fashion_image_choices.json`.
+  - Download & approve selected images: `npm run apply:fashion-images`
+- **Local / User photos**: Drop `<id>.jpg` into `public/images/recipes/` or `public/images/fashion/` and run the corresponding `apply:*` script.
+- **Validation**: `npm run validate:images` verifies that all approved entries have existing image files on disk and no duplicate IDs.

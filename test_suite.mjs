@@ -1499,6 +1499,53 @@ async function runTests() {
 
   console.log('✓ Phase 16 Travel Dataset, RAG Grounding & Verified Photo Attachment passed.');
 
+  console.log('\n[Test 17] Verifying Recipe & Fashion Images, Grounding & Security...');
+  const { attachVerifiedRecipeImages, loadRecipeImages } = await import('./server/rag/recipeImages.js');
+  const { attachVerifiedFashionPhotos, loadFashionCatalog, retrieveFashionCandidates } = await import('./server/rag/fashion.js');
+
+  const recipeImagesMap = loadRecipeImages(true);
+  assert(Object.keys(recipeImagesMap).length >= 115, 'recipe_images.json must cover all recipes');
+  for (const [id, meta] of Object.entries(recipeImagesMap)) {
+    if (meta.imageStatus === 'approved') {
+      assert(meta.imageFile && fs.existsSync(path.join(process.cwd(), 'public', meta.imageFile.replace(/^\/+/, ''))), `Approved recipe ${id} missing file`);
+    }
+  }
+
+  const fashionCatalog = loadFashionCatalog(true);
+  assert(fashionCatalog.length >= 35, 'fashion_catalog.json must have ~40 items');
+  const fIds = new Set(fashionCatalog.map((i) => i.id));
+  assert(fIds.size === fashionCatalog.length, 'fashion_catalog.json must have no duplicate IDs');
+  for (const item of fashionCatalog) {
+    if (item.imageStatus === 'approved') {
+      assert(Array.isArray(item.images) && item.images.length > 0, `Approved fashion item ${item.id} must have images`);
+      for (const img of item.images) {
+        assert(fs.existsSync(path.join(process.cwd(), 'public', img.imageFile.replace(/^\/+/, ''))), `Approved fashion ${item.id} missing file`);
+      }
+    }
+  }
+
+  const recipeOut = attachVerifiedRecipeImages([
+    { title: 'Biryani', sourceRecipeId: 'chicken-biryani-001', imageUrl: 'https://evil.example.com/ai.jpg' },
+    { title: 'Unknown', sourceRecipeId: 'nonexistent-recipe-999', imageUrl: 'https://evil.example.com/x.jpg' },
+  ]);
+  assert(!String(recipeOut[0].imageUrl || '').includes('evil.example.com'), 'Model-invented recipe imageUrl must be stripped');
+  assert(!String(recipeOut[1].imageUrl || '').includes('evil.example.com'), 'Unknown recipe imageUrl must be stripped');
+
+  const fashionHits = retrieveFashionCandidates({ occasion: 'eid', season: 'summer', gender: 'women' }, 'lawn', 5);
+  assert(fashionHits.length > 0, 'retrieveFashionCandidates must return matches');
+
+  const fashionOut = attachVerifiedFashionPhotos([
+    {
+      title: 'Eid Lawn Look',
+      catalogItemIds: ['embroidered-lawn-3piece-01', 'fake-unknown-catalog-id'],
+      imageUrl: 'https://evil.example.com/fashion.jpg',
+    },
+  ]);
+  assert(fashionOut[0].catalogItemIds.length === 1 && fashionOut[0].catalogItemIds[0] === 'embroidered-lawn-3piece-01', 'Unknown catalogItemId must be dropped');
+  assert(!String(fashionOut[0].imageUrl || '').includes('evil.example.com'), 'Model-invented fashion imageUrl must be stripped');
+
+  console.log('✓ Phase 17 Recipe & Fashion Images, Grounding & Security passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

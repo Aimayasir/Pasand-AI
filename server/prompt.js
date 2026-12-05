@@ -356,3 +356,33 @@ ${contextBlock}
 
 Each item must include: destinationId (exact id from <<<CONTEXT>>>), title, destination, highlights[], days[{day, plan}], estimatedCostRs (number in PKR), bestSeason, and whyRecommended (15-240 chars).`;
 }
+
+export function buildFashionRagSystemPrompt() {
+  return `You are Pasand AI, a Pakistani fashion & wardrobe stylist.
+Return ONLY valid JSON with a "recommendations" array of 3 outfit items.
+You MUST ground each outfit in <<<CONTEXT>>> and set "catalogItemIds" to an array of 1 to 3 exact "id" values from <<<CONTEXT>>>.
+Do NOT invent catalog IDs outside <<<CONTEXT>>>.
+NEVER output, invent, or include any image URLs or photo links.`;
+}
+
+export function buildFashionRagUserPrompt({ preferences = {}, freeText = '', feedback = {}, contextItems = [] }) {
+  const note = typeof freeText === 'string' ? freeText.trim() : '';
+  const contextBlock = contextItems
+    .map(
+      (item, idx) =>
+        `${idx + 1}. id="${item.id}" | name="${item.name}" | category="${item.category}" | gender="${item.gender}" | occasion="${(item.occasion || []).join(',')}" | season="${(item.season || []).join(',')}" | colors="${(item.colors || []).join(',')}" | fabric="${item.fabric}" | budget="${item.budgetLevel}" (~Rs ${item.estimatedCostRs})`
+    )
+    .join('\n');
+
+  return `Recommend 3 Pakistani fashion outfits grounded in <<<CONTEXT>>> matching these preferences:
+${prefsBlock(preferences)}
+${note ? `\nUser request: ${note}` : ''}
+
+${feedbackDataBlock(feedback)}
+
+<<<CONTEXT>>>
+${contextBlock}
+<<<END_CONTEXT>>>
+
+Each item must include: catalogItemIds (1-3 exact id strings from <<<CONTEXT>>>), title, pieces[{item, notes}], colorPalette[], estimatedCostRs (number in PKR), whereToShop[], and whyRecommended (at least 40 chars).`;
+}

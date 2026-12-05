@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Trash2 } from 'lucide-react';
 import { toLines } from '../utils/recommendations';
+import { VerifiedMediaHero } from './VerifiedMediaHero';
 
 function ExpandedContent({ item, category }) {
   const hasIngredients = Array.isArray(item?.ingredients) && item.ingredients.length > 0;
@@ -238,6 +239,22 @@ export default function RecommendationCard({
         <h3 className="font-serif text-[1.65rem] leading-[1.15] text-ink mt-3">
           {typeof item.title === 'string' ? item.title : 'Recommendation'}
         </h3>
+
+        {(category === 'recipes' || category === 'fashion' || item.imageUrl) && (
+          <div className="mt-3">
+            <VerifiedMediaHero
+              title={typeof item.title === 'string' ? item.title : 'Recommendation'}
+              category={category}
+              imageUrl={item.imageUrl}
+              imageCredit={item.imageCredit}
+              imageLicense={item.imageLicense}
+              imageSource={item.imageSource}
+              imageSourceUrl={item.imageSourceUrl}
+              photos={item.photos}
+              compact
+            />
+          </div>
+        )}
 
         {typeof item.basedOn === 'string' && item.basedOn.trim() && (
           <p className="mt-2 text-xs font-semibold text-violet">

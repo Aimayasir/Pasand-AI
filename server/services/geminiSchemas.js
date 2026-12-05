@@ -45,6 +45,33 @@ export function buildGeminiResponseSchema(category, { rag = false } = {}) {
   }
 
   if (category === 'fashion') {
+    const fashionProps = {
+      title: { type: SchemaType.STRING },
+      pieces: {
+        type: SchemaType.ARRAY,
+        items: {
+          type: SchemaType.OBJECT,
+          properties: {
+            item: { type: SchemaType.STRING },
+            notes: { type: SchemaType.STRING },
+          },
+          required: ['item', 'notes'],
+        },
+      },
+      colorPalette: { type: SchemaType.ARRAY, items: { type: SchemaType.STRING } },
+      estimatedCostRs: { type: SchemaType.NUMBER },
+      whereToShop: { type: SchemaType.ARRAY, items: { type: SchemaType.STRING } },
+      whyRecommended: { type: SchemaType.STRING },
+    };
+    const fashionRequired = ['title', 'pieces', 'colorPalette', 'estimatedCostRs', 'whereToShop', 'whyRecommended'];
+    if (rag) {
+      fashionProps.catalogItemIds = {
+        type: SchemaType.ARRAY,
+        items: { type: SchemaType.STRING },
+      };
+      fashionRequired.push('catalogItemIds');
+    }
+
     return {
       type: SchemaType.OBJECT,
       properties: {
@@ -52,25 +79,8 @@ export function buildGeminiResponseSchema(category, { rag = false } = {}) {
           type: SchemaType.ARRAY,
           items: {
             type: SchemaType.OBJECT,
-            properties: {
-              title: { type: SchemaType.STRING },
-              pieces: {
-                type: SchemaType.ARRAY,
-                items: {
-                  type: SchemaType.OBJECT,
-                  properties: {
-                    item: { type: SchemaType.STRING },
-                    notes: { type: SchemaType.STRING },
-                  },
-                  required: ['item', 'notes'],
-                },
-              },
-              colorPalette: { type: SchemaType.ARRAY, items: { type: SchemaType.STRING } },
-              estimatedCostRs: { type: SchemaType.NUMBER },
-              whereToShop: { type: SchemaType.ARRAY, items: { type: SchemaType.STRING } },
-              whyRecommended: { type: SchemaType.STRING },
-            },
-            required: ['title', 'pieces', 'colorPalette', 'estimatedCostRs', 'whereToShop', 'whyRecommended'],
+            properties: fashionProps,
+            required: fashionRequired,
           },
         },
       },

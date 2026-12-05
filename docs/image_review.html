@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pasand AI — Image Candidate Review</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+    header { position: sticky; top: 0; z-index: 20; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .tabs { display: flex; gap: 8px; }
+    button { cursor: pointer; border-radius: 10px; border: 1px solid #cbd5e1; padding: 8px 14px; font-weight: 600; background: #fff; color: #0f172a; }
+    button.active { background: #059669; border-color: #059669; color: #fff; }
+    button.export { background: #0f172a; border-color: #0f172a; color: #fff; }
+    main { max-width: 1200px; margin: 24px auto; padding: 0 20px 60px; display: grid; gap: 20px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .candidates { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .cand { border: 2px solid #e2e8f0; border-radius: 12px; overflow: hidden; cursor: pointer; transition: border-color .15s, transform .15s; background: #f8fafc; }
+    .cand.selected { border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.18); }
+    .cand img { width: 100%; height: 165px; object-fit: cover; display: block; background: #e2e8f0; }
+    .cand-meta { padding: 8px 10px; font-size: 12px; line-height: 1.4; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #334155; }
+    .none-btn.selected { background: #ef4444; border-color: #ef4444; color: #fff; }
+    .hint { font-size: 13px; color: #475569; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>Pasand AI Image Review</strong>
+      <div class="hint" id="stats">Loading candidates...</div>
+    </div>
+    <div class="tabs">
+      <button id="tab-recipes" class="active" onclick="switchMode('recipes')">Recipes</button>
+      <button id="tab-fashion" onclick="switchMode('fashion')">Fashion</button>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+        Load JSON: <input type="file" accept=".json" onchange="loadManualFile(event)" />
+      </label>
+      <button class="export" onclick="exportChoices()">Export Choices JSON</button>
+    </div>
+  </header>
+  <main id="list"></main>
+
+  <script>
+    let mode = 'recipes';
+    const dataByMode = { recipes: {}, fashion: {} };
+    const choicesByMode = { recipes: {}, fashion: {} };
+
+    async function loadDefault(m) {
+      const path = m === 'recipes'
+        ? '../data/recipe_image_candidates.json'
+        : '../data/fashion_image_candidates.json';
+      try {
+        const res = await fetch(path);
+        if (res.ok) {
+          dataByMode[m] = await res.json();
+          render();
+        }
+      } catch {
+        render();
+      }
+    }
+
+    function loadManualFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        dataByMode[mode] = JSON.parse(String(reader.result || '{}'));
+        render();
+      };
+      reader.readAsText(file);
+    }
+
+    function switchMode(m) {
+      mode = m;
+      document.getElementById('tab-recipes').classList.toggle('active', m === 'recipes');
+      document.getElementById('tab-fashion').classList.toggle('active', m === 'fashion');
+      if (Object.keys(dataByMode[m]).length === 0) {
+        loadDefault(m);
+      } else {
+        render();
+      }
+    }
+
+    function selectChoice(id, val) {
+      choicesByMode[mode][id] = { choiceIndex: val };
+      render();
+    }
+
+    function exportChoices() {
+      const filename = mode === 'recipes'
+        ? 'recipe_image_choices.json'
+        : 'fashion_image_choices.json';
+      const blob = new Blob([JSON.stringify(choicesByMode[mode], null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function render() {
+      const entries = Object.values(dataByMode[mode] || {});
+      const list = document.getElementById('list');
+      const selectedCount = Object.values(choicesByMode[mode]).filter(c => c.choiceIndex !== 'none').length;
+      document.getElementById('stats').textContent =
+        entries.length
+          ? `${entries.length} items loaded · ${selectedCount} selected`
+          : 'Open via a local web server or use "Load JSON" to pick data/recipe_image_candidates.json or data/fashion_image_candidates.json.';
+
+      list.innerHTML = entries.map(item => {
+        const current = choicesByMode[mode][item.id]?.choiceIndex;
+        const candsHtml = (item.candidates || []).map((c, idx) => `
+          <div class="cand ${current === idx ? 'selected' : ''}" onclick="selectChoice('${item.id}', ${idx})">
+            <img src="${c.thumbUrl || c.url}" alt="${c.title || item.name}" loading="lazy" />
+            <div class="cand-meta">
+              <div><span class="badge">${c.source}</span> ${c.license || ''}</div>
+              <div style="margin-top:4px;font-weight:600;">${c.credit || 'Unknown'}</div>
+              <div style="color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c.title || ''}</div>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <strong>${item.name}</strong> <span class="badge">${item.id}</span>
+              </div>
+              <button class="none-btn ${current === 'none' ? 'selected' : ''}" onclick="selectChoice('${item.id}', 'none')">
+                None / Placeholder
+              </button>
+            </div>
+            <div class="candidates">
+              ${candsHtml || '<div class="hint">No candidates found yet. Drop a local photo in public/images/' + mode + '/' + item.id + '.jpg</div>'}
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    loadDefault('recipes');
+  </script>
+</body>
+</html>

@@ -2,6 +2,7 @@ import { recipeMatchesAllergies, recipeMatchesDietPreference } from '../rag/diet
 import { expandRomanUrduQuery } from '../rag/synonyms.js';
 import { maxMinutesFromPreference } from '../rag/recipes.js';
 import { computeRecipeCost } from '../rag/cost.js';
+import { getVerifiedRecipeImage } from '../rag/recipeImages.js';
 
 /**
  * Deterministic scoring function for grounded Pakistani recipe ranking.
@@ -204,6 +205,13 @@ export function buildLocalRecipeFallback(
       costLabel: cost.costLabel,
       estimatedCost: cost.costLabel,
       whyRecommended: reasons.join(' '),
+      ...(getVerifiedRecipeImage(r.id) || {
+        imageUrl: null,
+        imageCredit: null,
+        imageLicense: null,
+        imageSource: 'placeholder',
+        imageSourceUrl: null,
+      }),
     };
   });
 }
