@@ -355,19 +355,31 @@ export function seedRecipesIfNeeded(db, recipesPath = RECIPES_PATH) {
 }
 
 export function seedDemoUserIfNeeded(db) {
-  const row = db.prepare('SELECT id, role FROM users WHERE email = ?').get('demo@pakrecommend.pk');
-  if (row) {
-    if (row.role !== 'super_admin') {
-      db.prepare("UPDATE users SET role = 'super_admin' WHERE id = ?").run(row.id);
+  const newEmail = 'demo@pasand.ai';
+  const hash = bcrypt.hashSync('Pasand123!', 10);
+
+  const existingNew = db.prepare('SELECT id, role FROM users WHERE email = ?').get(newEmail);
+  if (existingNew) {
+    if (existingNew.role !== 'super_admin') {
+      db.prepare("UPDATE users SET role = 'super_admin' WHERE id = ?").run(existingNew.id);
     }
-    return row.id;
+    return existingNew.id;
   }
 
-  const hash = bcrypt.hashSync('DemoPass123!', 10);
+  const existingOld = db.prepare('SELECT id FROM users WHERE email = ?').get('demo@pakrecommend.pk');
+  if (existingOld) {
+    db.prepare("UPDATE users SET email = ?, password_hash = ?, role = 'super_admin' WHERE id = ?").run(
+      newEmail,
+      hash,
+      existingOld.id
+    );
+    return existingOld.id;
+  }
+
   const info = db.prepare(`
     INSERT INTO users (email, name, password_hash, onboarding_completed, role)
     VALUES (?, ?, ?, 1, 'super_admin')
-  `).run('demo@pakrecommend.pk', 'Demo User', hash);
+  `).run(newEmail, 'Demo User', hash);
 
   const userId = Number(info.lastInsertRowid);
   db.prepare(`INSERT OR IGNORE INTO preferences (user_id) VALUES (?)`).run(userId);
