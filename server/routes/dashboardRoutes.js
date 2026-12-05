@@ -5,6 +5,8 @@ import { listAllRecipesFromDb } from '../models/recipeModel.js';
 import { listFeedbackByCategory } from '../models/feedbackModel.js';
 import { selectTopScoredRecipes } from '../services/recipeScorer.js';
 import { computeRecipeCost } from '../rag/cost.js';
+import { getUserPlanAndUsage } from '../models/subscriptionModel.js';
+import { getLatestMealPlan } from '../models/mealPlanModel.js';
 
 export function createDashboardRouter({ getDb, requireAuth }) {
   const router = express.Router();
@@ -42,6 +44,9 @@ export function createDashboardRouter({ getDb, requireAuth }) {
       };
     });
 
+    const planUsage = getUserPlanAndUsage(db, req.user.id);
+    const latestPlan = getLatestMealPlan(db, req.user.id);
+
     return res.json({
       stats: {
         totalRecommendations: analytics.totalRecommendations,
@@ -55,6 +60,19 @@ export function createDashboardRouter({ getDb, requireAuth }) {
       },
       recent: analytics.recent,
       recommendedToday: topToday,
+      plan: planUsage.plan,
+      subscription: planUsage.subscription,
+      usage: planUsage.usage,
+      thisWeekPlan: latestPlan
+        ? {
+            id: latestPlan.id,
+            weekStart: latestPlan.weekStart,
+            occasionMode: latestPlan.occasionMode,
+            familySize: latestPlan.familySize,
+            totalMeals: latestPlan.items.length,
+            lockedCount: latestPlan.items.filter((i) => i.locked).length,
+          }
+        : null,
     });
   });
 

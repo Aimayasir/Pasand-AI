@@ -28,6 +28,23 @@ A full-stack, production-grade lifestyle web application tailored for Pakistan. 
 
 ---
 
+---
+
+## 🗓️ Meal Planner and Plans
+
+- **Weekly Meal Planner (`/planner`)**:
+  - Generates a 7-day schedule (`Breakfast`, `Lunch`, `Dinner` — or `Sehri` and `Iftar` in **Ramadan** mode) using the deterministic recipe scorer and `data/pakistani_recipes.json` without consuming Gemini API calls per slot.
+  - Supports **Occasion Modes** (`Normal`, `Ramadan`, `Eid`, `Guests Coming`), optional daily budget cap (PKR per serving), and family-size serving scaling.
+  - Per-slot **Lock/Unlock**, **Swap** (next best match), and **Remove**, plus **Regenerate** keeping locked slots.
+- **Smart Shopping List**:
+  - Merges duplicate ingredients across the week's meal plan using `parseQuantity`, sums compatible units, groups items by category (`vegetables`, `meat`, `dairy`, `spices`, `pantry`), shows PKR estimate when prices exist (`estimate unavailable` otherwise), and supports **Print View** and **Share on WhatsApp** (`wa.me`).
+- **Free vs Premium Plans (`/pricing`, `/billing`)**:
+  - **Free (Rs. 0/mo)**: 10 AI recommendations/day, 1 meal plan/week, 1 profile.
+  - **Premium (Rs. 999/mo)**: Unlimited AI recommendations, unlimited weekly meal plans, WhatsApp shopping list export, and up to 4 family profiles with separate allergy screening.
+  - Includes a payment-provider abstraction (`Sandbox Mock Checkout` + placeholder adapters for `JazzCash` and `Easypaisa`). No real card data is stored.
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 19, Vite, Tailwind CSS v4, React Router v7, Lucide Icons, Chart.js

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShoppingBag, Plus, Trash2, Check, Loader2 } from 'lucide-react';
+import { ShoppingBag, Plus, Trash2, Check, Loader2, Printer, Share2 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useToast } from '../context/ToastContext';
 
@@ -107,14 +107,40 @@ export default function ShoppingListPage() {
           </p>
         </div>
 
-        {completedCount > 0 && (
-          <button
-            onClick={handleClearCompleted}
-            className="py-1.5 px-3 rounded-xl border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors self-start sm:self-auto"
-          >
-            Clear {completedCount} completed
-          </button>
-        )}
+        <div className="flex flex-wrap gap-2 print:hidden">
+          {safeItems.length > 0 && (
+            <>
+              <button
+                onClick={() => window.print()}
+                className="py-1.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5 hover:bg-slate-50 dark:hover:bg-slate-800"
+              >
+                <Printer className="w-3.5 h-3.5" /> Print
+              </button>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(
+                  `*PakRecommend Shopping List*\n` +
+                    safeItems
+                      .filter((i) => !i.checked)
+                      .map((i) => `- ${i.quantity ? `${i.quantity} ` : ''}${i.itemName || i.item_name}`)
+                      .join('\n')
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5"
+              >
+                <Share2 className="w-3.5 h-3.5" /> Share on WhatsApp
+              </a>
+            </>
+          )}
+          {completedCount > 0 && (
+            <button
+              onClick={handleClearCompleted}
+              className="py-1.5 px-3 rounded-xl border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors self-start sm:self-auto"
+            >
+              Clear {completedCount} completed
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Add Custom Item */}
@@ -172,10 +198,19 @@ export default function ShoppingListPage() {
                   >
                     {item.quantity ? `${item.quantity} ` : ''}{item.itemName || item.item_name}
                   </p>
-                  {(item.recipeTitle || item.recipe_title) && (
-                    <span className="text-[11px] text-emerald-600 dark:text-emerald-400 truncate block">
-                      From: {item.recipeTitle || item.recipe_title}
-                    </span>
+                  {(item.recipeTitle || item.recipe_title || item.category) && (
+                    <div className="flex items-center gap-2 mt-0.5">
+                      {item.category && (
+                        <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                          {item.category}
+                        </span>
+                      )}
+                      {(item.recipeTitle || item.recipe_title) && (
+                        <span className="text-[11px] text-emerald-600 dark:text-emerald-400 truncate">
+                          From: {item.recipeTitle || item.recipe_title}
+                        </span>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>

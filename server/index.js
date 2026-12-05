@@ -38,6 +38,10 @@ import { createHistoryRouter } from './routes/historyRoutes.js';
 import { createShoppingListRouter } from './routes/shoppingListRoutes.js';
 import { createFeedbackRouter } from './routes/feedbackRoutes.js';
 import { createChatRouter } from './routes/chatRoutes.js';
+import { createPlannerRouter } from './routes/plannerRoutes.js';
+import { createBillingRouter } from './routes/billingRoutes.js';
+import { requireAiQuota } from './middleware/usageLimits.js';
+import { getDailyPeriodKey, incrementUsageCounter } from './models/subscriptionModel.js';
 import { getPreferencesByUserId } from './models/preferencesModel.js';
 import { listAllRecipesFromDb } from './models/recipeModel.js';
 import { addHistoryEntry } from './models/historyModel.js';
@@ -668,8 +672,10 @@ export function createApp(deps = {}) {
     chatRateLimiter,
     generateChatReply: deps.generateChatReply,
   }));
+  app.use('/api/planner', createPlannerRouter({ getDb, requireAuth }));
+  app.use('/api/billing', createBillingRouter({ getDb, requireAuth }));
 
-  app.post('/api/recommend', requireAuth, recommendRateLimiter, async (req, res) => {
+  app.post('/api/recommend', requireAuth, recommendRateLimiter, requireAiQuota(getDb), async (req, res) => {
     const startedAt = Date.now();
     const requestId = String(req.headers['x-request-id'] || '').trim() || crypto.randomUUID();
     res.setHeader('X-Request-Id', requestId);
@@ -772,6 +778,8 @@ export function createApp(deps = {}) {
         retrievalFallback: data.retrievalFallback,
         retrievalFallbackReason: data.retrievalFallbackReason,
       });
+
+      incrementUsageCounter(db, req.user.id, 'ai_recommendations', getDailyPeriodKey());
 
       console.log(
         JSON.stringify({

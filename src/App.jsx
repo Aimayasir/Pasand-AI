@@ -19,6 +19,9 @@ import FavoritesPage from './pages/FavoritesPage';
 import HistoryPage from './pages/HistoryPage';
 import ShoppingListPage from './pages/ShoppingListPage';
 import ProfilePage from './pages/ProfilePage';
+import PlannerPage from './pages/PlannerPage';
+import PricingPage from './pages/PricingPage';
+import BillingPage from './pages/BillingPage';
 
 export default function App() {
   return (
@@ -86,6 +89,9 @@ export default function App() {
                 <Route path="/favorites" element={<FavoritesPage />} />
                 <Route path="/history" element={<HistoryPage />} />
                 <Route path="/shopping-list" element={<ShoppingListPage />} />
+                <Route path="/planner" element={<PlannerPage />} />
+                <Route path="/pricing" element={<PricingPage />} />
+                <Route path="/billing" element={<BillingPage />} />
                 <Route path="/profile" element={<ProfilePage />} />
               </Route>
 

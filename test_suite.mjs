@@ -1165,6 +1165,135 @@ async function runTests() {
 
   console.log('✓ Phase 13 Multilingual Chatbot passed.');
 
+  // =========================================================
+  // TEST 14: Meal Planner, Smart Shopping Merge, Occasion Mode & Usage Limits
+  // =========================================================
+  console.log('\n[Test 14] Verifying Meal Planner, Shopping Merge, Occasion Mode & Usage Limits...');
+  const { generateWeeklyMealPlan, mergeMealPlanIngredients } = await import('./server/services/mealPlannerService.js');
+
+  // 1. Meal plan generation: no repeats, combined allergy safety
+  const planRes = generateWeeklyMealPlan({
+    recipes: seededRecipes,
+    preferences: { diet: 'Any Diet', spiceLevel: 'Medium', allergies: 'Nut-Free' },
+    familyProfiles: [{ name: 'Zain', diet: 'Any Diet', allergies: ['Dairy'] }],
+    occasionMode: 'normal',
+    familySize: 4,
+  });
+  const planIds = planRes.items.map((i) => i.recipeId);
+  assert(planIds.length === 21, `Expected 21 slots for normal week, got ${planIds.length}`);
+  assert(new Set(planIds).size === planIds.length, 'Meal plan must not repeat recipes within the week');
+  for (const item of planRes.items) {
+    const rec = seededRecipes.find((r) => String(r.id) === String(item.recipeId));
+    assert(rec, 'Plan item must exist in dataset');
+    assert(!rec.allergens.includes('nuts') && !rec.allergens.includes('dairy'), `Allergy safety violated for ${rec.recipe_name}`);
+  }
+
+  // Ramadan mode slots
+  const ramadanPlan = generateWeeklyMealPlan({
+    recipes: seededRecipes,
+    preferences: { diet: 'Any Diet' },
+    occasionMode: 'ramadan',
+    familySize: 4,
+  });
+  assert(ramadanPlan.items.length === 14, `Expected 14 slots (7x2) in Ramadan mode, got ${ramadanPlan.items.length}`);
+  assert(ramadanPlan.items.every((i) => i.slot === 'sehri' || i.slot === 'iftar'), 'Ramadan mode must use sehri/iftar slots');
+
+  // 2. Shopping list merging (adds up duplicate quantities & groups categories)
+  const mockRecipesById = new Map([
+    [
+      'r1',
+      {
+        id: 'r1',
+        servings: 4,
+        ingredients: [
+          { name: 'Chicken', quantity: '500 g' },
+          { name: 'Onion', quantity: '2 medium' },
+          { name: 'Turmeric', quantity: '1 tsp' },
+        ],
+      },
+    ],
+    [
+      'r2',
+      {
+        id: 'r2',
+        servings: 4,
+        ingredients: [
+          { name: 'Chicken', quantity: '500 g' },
+          { name: 'Yogurt', quantity: '1 cup' },
+          { name: 'Turmeric', quantity: '1 tsp' },
+        ],
+      },
+    ],
+  ]);
+  const merged = mergeMealPlanIngredients(
+    [
+      { recipeId: 'r1', servings: 4 },
+      { recipeId: 'r2', servings: 4 },
+    ],
+    mockRecipesById
+  );
+  const chickenItem = merged.items.find((i) => i.name.toLowerCase() === 'chicken');
+  assert(chickenItem && chickenItem.quantity === '1 kg' && chickenItem.category === 'meat', `Expected merged Chicken = 1 kg (meat), got ${JSON.stringify(chickenItem)}`);
+  const turmericItem = merged.items.find((i) => i.name.toLowerCase() === 'turmeric');
+  assert(turmericItem && turmericItem.quantity === '10 ml' && turmericItem.category === 'spices', `Expected merged Turmeric = 10 ml (spices), got ${JSON.stringify(turmericItem)}`);
+  assert(merged.costLabel === 'estimate unavailable', `Expected 'estimate unavailable' when prices are null, got ${merged.costLabel}`);
+
+  // 3. Usage limits + Billing (Free vs Premium) via HTTP routes
+  const billingApp = createApp({ getDb: () => upgradeDb });
+  const planGen1 = await invokeApp(billingApp, {
+    url: '/api/planner/generate',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { occasionMode: 'normal', familySize: 4 },
+  });
+  assert(planGen1.status === 201 && planGen1.body.plan?.items?.length === 21, '1st weekly plan should succeed');
+
+  // 2nd plan on Free tier must return 402
+  const planGen2 = await invokeApp(billingApp, {
+    url: '/api/planner/generate',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { occasionMode: 'eid', familySize: 4 },
+  });
+  assert(planGen2.status === 402 && planGen2.body.upgradeRequired === true, `Expected 402 on 2nd weekly plan for Free tier, got ${planGen2.status}`);
+
+  // Export on Free tier must return 403
+  const exportFree = await invokeApp(billingApp, {
+    url: `/api/planner/${planGen1.body.plan.id}/export`,
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+  });
+  assert(exportFree.status === 403 && exportFree.body.upgradeRequired === true, 'Export must require Premium');
+
+  // JazzCash placeholder returns 202 pending_adapter
+  const jcRes = await invokeApp(billingApp, {
+    url: '/api/billing/checkout',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { planId: 'premium', provider: 'jazzcash' },
+  });
+  assert(jcRes.status === 202 && jcRes.body.status === 'pending_adapter', 'JazzCash placeholder failed');
+
+  // Mock checkout activates Premium
+  const mockCheckout = await invokeApp(billingApp, {
+    url: '/api/billing/checkout',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { planId: 'premium', provider: 'mock' },
+  });
+  assert(mockCheckout.status === 200 && mockCheckout.body.plan?.id === 'premium', 'Mock checkout failed to activate Premium');
+
+  // Now 2nd weekly plan & WhatsApp export succeed on Premium!
+  const planGenPremium = await invokeApp(billingApp, {
+    url: '/api/planner/generate',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { occasionMode: 'eid', familySize: 4, keepLocked: false },
+  });
+  assert(planGenPremium.status === 201, 'Premium weekly plan should succeed');
+
+  const exportPremium = await invokeApp(billingApp, {
+    url: `/api/planner/${planGenPremium.body.plan.id}/export`,
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+  });
+  assert(exportPremium.status === 200 && exportPremium.body.whatsappUrl.startsWith('https://wa.me/'), 'Premium WhatsApp export failed');
+
+  console.log('✓ Phase 14 Meal Planner, Shopping Merge, Occasion Mode & Usage Limits passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

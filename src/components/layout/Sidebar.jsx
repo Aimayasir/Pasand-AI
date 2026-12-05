@@ -8,6 +8,9 @@ import {
   Bookmark,
   History,
   ShoppingBag,
+  CalendarDays,
+  Crown,
+  CreditCard,
   User,
   LogOut,
   X,
@@ -16,12 +19,15 @@ import { useAuth } from '../../context/AuthContext';
 
 const NAV_ITEMS = [
   { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+  { name: 'Meal Planner', path: '/planner', icon: CalendarDays },
   { name: 'Recipes', path: '/recipes', icon: UtensilsCrossed },
   { name: 'Fashion', path: '/fashion', icon: Sparkles },
   { name: 'Travel', path: '/travel', icon: Compass },
   { name: 'Favorites', path: '/favorites', icon: Bookmark },
   { name: 'History', path: '/history', icon: History },
   { name: 'Shopping List', path: '/shopping-list', icon: ShoppingBag },
+  { name: 'Pricing', path: '/pricing', icon: Crown },
+  { name: 'Billing & Family', path: '/billing', icon: CreditCard },
   { name: 'Profile & Settings', path: '/profile', icon: User },
 ];
 

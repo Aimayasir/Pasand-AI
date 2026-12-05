@@ -1,12 +1,13 @@
 export function listShoppingItems(db, userId) {
   return db
-    .prepare('SELECT id, recipe_title, item_name, quantity, checked, created_at FROM shopping_list WHERE user_id = ? ORDER BY checked ASC, id DESC')
+    .prepare('SELECT id, recipe_title, item_name, quantity, category, checked, created_at FROM shopping_list WHERE user_id = ? ORDER BY checked ASC, id DESC')
     .all(Number(userId))
     .map((r) => ({
       id: r.id,
       recipeTitle: r.recipe_title,
       itemName: r.item_name,
       quantity: r.quantity,
+      category: r.category || 'pantry',
       checked: Boolean(r.checked),
       createdAt: r.created_at,
     }));
@@ -14,7 +15,7 @@ export function listShoppingItems(db, userId) {
 
 export function addShoppingItems(db, userId, { recipeTitle = '', items = [] }) {
   const insert = db.prepare(
-    'INSERT INTO shopping_list (user_id, recipe_title, item_name, quantity) VALUES (?, ?, ?, ?)'
+    'INSERT INTO shopping_list (user_id, recipe_title, item_name, quantity, category) VALUES (?, ?, ?, ?, ?)'
   );
   db.exec('BEGIN');
   try {
@@ -22,7 +23,8 @@ export function addShoppingItems(db, userId, { recipeTitle = '', items = [] }) {
       const name = String(it?.item || it?.name || it?.itemName || '').trim();
       if (!name) continue;
       const qty = [it?.qty, it?.unit].filter(Boolean).join(' ').trim() || String(it?.quantity || '').trim();
-      insert.run(Number(userId), String(recipeTitle || '').trim(), name, qty);
+      const cat = String(it?.category || 'pantry').trim().toLowerCase();
+      insert.run(Number(userId), String(recipeTitle || '').trim(), name, qty, cat);
     }
     db.exec('COMMIT');
   } catch (err) {

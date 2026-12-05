@@ -117,6 +117,7 @@ function runMigrations(db) {
       recipe_title TEXT NOT NULL DEFAULT '',
       item_name TEXT NOT NULL,
       quantity TEXT NOT NULL DEFAULT '',
+      category TEXT NOT NULL DEFAULT 'pantry',
       checked INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
@@ -138,7 +139,83 @@ function runMigrations(db) {
       language TEXT NOT NULL DEFAULT 'en',
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    CREATE TABLE IF NOT EXISTS meal_plans (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      week_start TEXT NOT NULL,
+      occasion_mode TEXT NOT NULL DEFAULT 'normal',
+      family_size INTEGER NOT NULL DEFAULT 4,
+      daily_budget_rs REAL,
+      note TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS meal_plan_items (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      meal_plan_id INTEGER NOT NULL REFERENCES meal_plans(id) ON DELETE CASCADE,
+      day_index INTEGER NOT NULL,
+      slot TEXT NOT NULL,
+      recipe_id TEXT NOT NULL,
+      recipe_name TEXT NOT NULL,
+      servings INTEGER NOT NULL DEFAULT 4,
+      per_serving_cost_rs REAL,
+      locked INTEGER NOT NULL DEFAULT 0,
+      UNIQUE(meal_plan_id, day_index, slot)
+    );
+
+    CREATE TABLE IF NOT EXISTS plans (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      price_pkr INTEGER NOT NULL DEFAULT 0,
+      interval TEXT NOT NULL DEFAULT 'month',
+      daily_ai_limit INTEGER,
+      weekly_plan_limit INTEGER,
+      max_profiles INTEGER NOT NULL DEFAULT 1,
+      can_export_shopping_list INTEGER NOT NULL DEFAULT 0,
+      features_json TEXT NOT NULL DEFAULT '[]'
+    );
+
+    CREATE TABLE IF NOT EXISTS subscriptions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+      plan_id TEXT NOT NULL REFERENCES plans(id),
+      status TEXT NOT NULL DEFAULT 'active',
+      provider TEXT NOT NULL DEFAULT 'free',
+      provider_ref TEXT NOT NULL DEFAULT '',
+      current_period_start TEXT NOT NULL DEFAULT (datetime('now')),
+      current_period_end TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS usage_counters (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      metric TEXT NOT NULL,
+      period_key TEXT NOT NULL,
+      count INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE(user_id, metric, period_key)
+    );
+
+    CREATE TABLE IF NOT EXISTS family_profiles (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      diet TEXT NOT NULL DEFAULT 'Any Diet',
+      allergies_json TEXT NOT NULL DEFAULT '[]',
+      spice_level TEXT NOT NULL DEFAULT 'Medium',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
+
+  // Safe migration for existing DBs that created shopping_list without category
+  const cols = db.prepare('PRAGMA table_info(shopping_list)').all();
+  if (!cols.some((c) => c.name === 'category')) {
+    db.exec("ALTER TABLE shopping_list ADD COLUMN category TEXT NOT NULL DEFAULT 'pantry'");
+  }
 }
 
 export function seedRecipesIfNeeded(db, recipesPath = RECIPES_PATH) {
@@ -209,12 +286,56 @@ export function seedDemoUserIfNeeded(db) {
   return userId;
 }
 
+export function seedPlansIfNeeded(db) {
+  const insert = db.prepare(`
+    INSERT OR IGNORE INTO plans (
+      id, name, price_pkr, interval, daily_ai_limit, weekly_plan_limit,
+      max_profiles, can_export_shopping_list, features_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+
+  insert.run(
+    'free',
+    'Free',
+    0,
+    'month',
+    10,
+    1,
+    1,
+    0,
+    JSON.stringify([
+      '10 AI recommendations per day',
+      '1 weekly meal plan per week',
+      '1 user taste profile',
+      'Multilingual AI assistant',
+    ])
+  );
+
+  insert.run(
+    'premium',
+    'Premium',
+    999,
+    'month',
+    null,
+    null,
+    4,
+    1,
+    JSON.stringify([
+      'Unlimited AI recommendations',
+      'Unlimited weekly meal plans & occasion modes',
+      'Smart shopping list export, print & WhatsApp share',
+      'Up to 4 family profiles with separate allergies',
+    ])
+  );
+}
+
 export function initDb(dbPath = process.env.DB_PATH || DEFAULT_DB_PATH) {
   if (dbPath !== ':memory:') {
     fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   }
   const db = new DatabaseSync(dbPath);
   runMigrations(db);
+  seedPlansIfNeeded(db);
   seedRecipesIfNeeded(db);
   seedDemoUserIfNeeded(db);
   return db;

@@ -12,7 +12,8 @@ import {
   ArrowRight,
   Flame,
   Loader2,
-  CheckCircle2,
+  Crown,
+  CalendarDays,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
@@ -298,6 +299,97 @@ export default function DashboardPage() {
             {stats.lastActivity}
           </div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Recent action timestamp</p>
+        </div>
+      </div>
+
+      {/* Plan, Usage & Weekly Meal Plan Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider">Current Plan</span>
+              <Crown className={`w-4 h-4 ${dashboardData?.plan?.id === 'premium' ? 'text-amber-500' : 'text-slate-400'}`} />
+            </div>
+            <div className="text-xl font-bold text-slate-900 dark:text-white">
+              {dashboardData?.plan?.name || 'Free'}
+            </div>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              Rs. {Number(dashboardData?.plan?.pricePkr || 0).toLocaleString()} / month
+            </p>
+          </div>
+          <Link to="/billing" className="mt-3 text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+            Manage billing →
+          </Link>
+        </div>
+
+        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider">Usage Today</span>
+              <Sparkles className="w-4 h-4 text-emerald-500" />
+            </div>
+            <div className="text-xl font-bold text-slate-900 dark:text-white">
+              {dashboardData?.usage?.aiRecommendationsToday || 0} / {dashboardData?.usage?.dailyAiLimit ?? '∞'}
+            </div>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">AI recommendations used today</p>
+          </div>
+          {dashboardData?.usage?.dailyAiLimit && (
+            <div className="mt-3 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div
+                className="h-full bg-emerald-500 rounded-full"
+                style={{
+                  width: `${Math.min(100, ((dashboardData?.usage?.aiRecommendationsToday || 0) / dashboardData.usage.dailyAiLimit) * 100)}%`,
+                }}
+              />
+            </div>
+          )}
+        </div>
+
+        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
+              <span className="text-xs font-semibold uppercase tracking-wider">This Week&apos;s Plan</span>
+              <CalendarDays className="w-4 h-4 text-teal-500" />
+            </div>
+            {dashboardData?.thisWeekPlan ? (
+              <>
+                <div className="text-base font-bold text-slate-900 dark:text-white capitalize">
+                  {dashboardData.thisWeekPlan.occasionMode} ({dashboardData.thisWeekPlan.totalMeals} meals)
+                </div>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Family of {dashboardData.thisWeekPlan.familySize} • {dashboardData.thisWeekPlan.lockedCount} locked
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="text-base font-bold text-slate-900 dark:text-white">Not generated</div>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Create your 7-day meal schedule</p>
+              </>
+            )}
+          </div>
+          <Link to="/planner" className="mt-3 text-xs font-semibold text-teal-600 hover:text-teal-700">
+            Open Meal Planner →
+          </Link>
+        </div>
+
+        <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-emerald-50 dark:from-amber-950/30 dark:to-emerald-950/30 border border-amber-200/70 dark:border-amber-800/50 shadow-xs flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 font-bold text-xs uppercase tracking-wider mb-1.5">
+              <Crown className="w-4 h-4" />
+              {dashboardData?.plan?.id === 'premium' ? 'Premium Active' : 'Go Premium'}
+            </div>
+            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              {dashboardData?.plan?.id === 'premium'
+                ? 'Enjoy unlimited AI, meal plans, WhatsApp export & 4 family profiles.'
+                : 'Unlock unlimited AI, weekly plans, WhatsApp export & 4 family profiles.'}
+            </p>
+          </div>
+          <Link
+            to={dashboardData?.plan?.id === 'premium' ? '/billing' : '/pricing'}
+            className="mt-3 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold text-center"
+          >
+            {dashboardData?.plan?.id === 'premium' ? 'Manage Plan' : 'Upgrade — Rs. 999/mo'}
+          </Link>
         </div>
       </div>
 
