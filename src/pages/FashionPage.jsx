@@ -15,16 +15,29 @@ import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { VerifiedMediaHero } from '../components/VerifiedMediaHero';
+import { PREFERENCE_OPTIONS } from '../utils/constants';
+
+const GENDER_BADGE = {
+  female: { label: 'Women', ur: 'خواتین', cls: 'bg-pink-50 text-pink-800 dark:bg-pink-950/60 dark:text-pink-300' },
+  male: { label: 'Men', ur: 'مرد', cls: 'bg-sky-50 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300' },
+  unisex: { label: 'Unisex', ur: 'دونوں', cls: 'bg-violet-50 text-violet-800 dark:bg-violet-950/60 dark:text-violet-300' },
+};
 
 export default function FashionPage() {
   const { preferences } = useAuth();
   const { success, error, info } = useToast();
   const location = useLocation();
 
+  const [fashionGender, setFashionGender] = useState(
+    () => preferences?.fashion?.fashionGender || 'both'
+  );
   const [occasion, setOccasion] = useState('Festive & Wedding');
   const [weather, setWeather] = useState('Mild / Pleasant');
+  const [garmentFocus, setGarmentFocus] = useState('');
+  const [sizeOverride, setSizeOverride] = useState('');
   const [stylePreference, setStylePreference] = useState('');
   const [notes, setNotes] = useState('');
+  const [hasSearched, setHasSearched] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [recommendations, setRecommendations] = useState(
     () => location.state?.initialResults || []
@@ -35,8 +48,14 @@ export default function FashionPage() {
   const [feedbackMap, setFeedbackMap] = useState({});
 
   useEffect(() => {
+    if (preferences?.fashion?.fashionGender) {
+      setFashionGender(preferences.fashion.fashionGender);
+    }
     if (preferences?.fashion?.style) {
       setStylePreference(preferences.fashion.style);
+    }
+    if (preferences?.fashion?.size) {
+      setSizeOverride(preferences.fashion.size);
     }
     if (location.state?.reRunPrompt) {
       setNotes(location.state.reRunPrompt);
@@ -51,19 +70,24 @@ export default function FashionPage() {
 
   const handleGenerate = async (e) => {
     e?.preventDefault();
+    setHasSearched(true);
     setGenerating(true);
     try {
+      const combinedNotes = [garmentFocus ? `Focus on: ${garmentFocus}` : '', notes || '']
+        .filter(Boolean)
+        .join('. ');
       const res = await apiRequest('/api/recommend', {
         method: 'POST',
         body: JSON.stringify({
           category: 'fashion',
-          freeText: notes || '',
+          freeText: combinedNotes,
           preferences: {
+            fashionGender,
             occasion,
             season: weather,
             style: stylePreference || preferences?.fashion?.style,
             colors: preferences?.fashion?.colors,
-            size: preferences?.fashion?.size,
+            size: sizeOverride || preferences?.fashion?.size,
             budget: preferences?.fashion?.budget,
           },
         }),
@@ -156,7 +180,34 @@ export default function FashionPage() {
 
       {/* Generator Form */}
       <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+            Show me outfits for
+          </label>
+          <div className="grid grid-cols-3 gap-2.5">
+            {PREFERENCE_OPTIONS.fashion.fashionGenderOptions.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => {
+                  setFashionGender(opt.value);
+                  setGarmentFocus('');
+                  setSizeOverride('');
+                }}
+                className={`p-2.5 rounded-xl border text-xs font-medium text-center transition-all ${
+                  fashionGender === opt.value
+                    ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 font-semibold shadow-xs'
+                    : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                }`}
+              >
+                <span>{opt.label}</span>{' '}
+                <span className="opacity-80" dir="rtl">({opt.labelUr})</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               Occasion / Event
@@ -188,6 +239,37 @@ export default function FashionPage() {
               <option value="Winter">Chilly Winter (Velvet / Pashmina Shawls / Khaddar)</option>
             </select>
           </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              Outfit / Footwear Type
+            </label>
+            <select
+              value={garmentFocus}
+              onChange={(e) => setGarmentFocus(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            >
+              <option value="">Any matching style</option>
+              {(PREFERENCE_OPTIONS.fashion.garmentCategoriesByGender[fashionGender] || []).map((g) => (
+                <option key={g} value={g}>{g}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+              Size {fashionGender === 'male' ? '(Chest / Waist)' : ''}
+            </label>
+            <select
+              value={sizeOverride}
+              onChange={(e) => setSizeOverride(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            >
+              {(PREFERENCE_OPTIONS.fashion.sizeByGender[fashionGender] || ['XS', 'S', 'M', 'L', 'XL', 'XXL']).map((sz) => (
+                <option key={sz} value={sz}>{sz}</option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div>
@@ -198,7 +280,11 @@ export default function FashionPage() {
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="E.g., Emerald green and gold accents, matching khussa footwear"
+            placeholder={
+              fashionGender === 'male'
+                ? 'E.g., Charcoal waistcoat over white kurta with Peshawari chappal'
+                : 'E.g., Emerald green and gold accents, cotton kurta or festive wear'
+            }
             className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
           />
         </div>
@@ -258,6 +344,16 @@ export default function FashionPage() {
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-xl font-bold text-slate-900 dark:text-white">{title}</h3>
+                      {(() => {
+                        const gKey = outfit.gender || 'unisex';
+                        const badge = GENDER_BADGE[gKey] || GENDER_BADGE.unisex;
+                        return (
+                          <span className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badge.cls}`}>
+                            <span>{badge.label}</span>
+                            <span dir="rtl">· {badge.ur}</span>
+                          </span>
+                        );
+                      })()}
                       {outfit.estimatedCostRs && (
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
                           <Wallet className="w-3 h-3" />
@@ -380,9 +476,13 @@ export default function FashionPage() {
       ) : (
         <div className="p-12 text-center rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
           <Shirt className="w-10 h-10 text-slate-400 mx-auto mb-3" />
-          <h3 className="font-bold text-sm text-slate-900 dark:text-white">Ready to style</h3>
+          <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+            {hasSearched ? 'No matching outfits found' : 'Ready to style'}
+          </h3>
           <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-            Choose your occasion and weather above, then generate custom Pakistani fashion sets.
+            {hasSearched
+              ? 'Try switching to "Both" or adjusting your occasion, season, or outfit type filters.'
+              : 'Choose your audience, occasion, and weather above, then generate custom Pakistani fashion sets.'}
           </p>
         </div>
       )}

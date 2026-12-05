@@ -8,6 +8,7 @@ export default function HistoryPage() {
   const [historyItems, setHistoryItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [genderFilter, setGenderFilter] = useState('all');
   const navigate = useNavigate();
   const { info, error } = useToast();
 
@@ -37,9 +38,17 @@ export default function HistoryPage() {
     });
   };
 
-  const filtered = historyItems.filter(
-    (item) => selectedCategory === 'all' || item.category === selectedCategory
-  );
+  const filtered = historyItems.filter((item) => {
+    const matchCat = selectedCategory === 'all' || item.category === selectedCategory;
+    if (!matchCat) return false;
+    if (genderFilter === 'all') return true;
+    if (item.category !== 'fashion') return false;
+    const prefGender = item.preferences?.fashionGender || '';
+    const recGenders = Array.isArray(item.recommendations)
+      ? item.recommendations.map((r) => r?.gender).filter(Boolean)
+      : [];
+    return prefGender === genderFilter || recGenders.includes(genderFilter);
+  });
 
   return (
     <div className="space-y-6 pb-12">
@@ -55,20 +64,36 @@ export default function HistoryPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 w-full sm:w-auto self-start">
-        {['all', 'recipes', 'fashion', 'travel'].map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all ${
-              selectedCategory === cat
-                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-            }`}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 w-full sm:w-auto self-start">
+          {['all', 'recipes', 'fashion', 'travel'].map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all ${
+                selectedCategory === cat
+                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {(selectedCategory === 'all' || selectedCategory === 'fashion') && (
+          <select
+            value={genderFilter}
+            onChange={(e) => setGenderFilter(e.target.value)}
+            aria-label="Filter fashion history by gender"
+            className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium"
           >
-            {cat}
-          </button>
-        ))}
+            <option value="all">All Genders</option>
+            <option value="female">Women (خواتین)</option>
+            <option value="male">Men (مرد)</option>
+            <option value="both">Both (دونوں)</option>
+          </select>
+        )}
       </div>
 
       {/* History Items Feed */}
@@ -114,6 +139,14 @@ export default function HistoryPage() {
                     <span className="capitalize font-medium text-slate-600 dark:text-slate-300">
                       {item.category}
                     </span>
+                    {item.category === 'fashion' && (item.preferences?.fashionGender || item.recommendations?.[0]?.gender) && (
+                      <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 text-[10px] font-semibold">
+                        {(() => {
+                          const g = item.preferences?.fashionGender || item.recommendations?.[0]?.gender;
+                          return g === 'female' ? 'Women · خواتین' : g === 'male' ? 'Men · مرد' : 'Both · دونوں';
+                        })()}
+                      </span>
+                    )}
                     <span>•</span>
                     <span>{new Date(item.createdAt || item.created_at).toLocaleString()}</span>
                   </div>

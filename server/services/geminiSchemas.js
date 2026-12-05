@@ -47,6 +47,7 @@ export function buildGeminiResponseSchema(category, { rag = false } = {}) {
   if (category === 'fashion') {
     const fashionProps = {
       title: { type: SchemaType.STRING },
+      gender: { type: SchemaType.STRING, enum: ['female', 'male', 'unisex'] },
       pieces: {
         type: SchemaType.ARRAY,
         items: {
@@ -63,7 +64,7 @@ export function buildGeminiResponseSchema(category, { rag = false } = {}) {
       whereToShop: { type: SchemaType.ARRAY, items: { type: SchemaType.STRING } },
       whyRecommended: { type: SchemaType.STRING },
     };
-    const fashionRequired = ['title', 'pieces', 'colorPalette', 'estimatedCostRs', 'whereToShop', 'whyRecommended'];
+    const fashionRequired = ['title', 'gender', 'pieces', 'colorPalette', 'estimatedCostRs', 'whereToShop', 'whyRecommended'];
     if (rag) {
       fashionProps.catalogItemIds = {
         type: SchemaType.ARRAY,

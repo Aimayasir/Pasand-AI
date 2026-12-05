@@ -30,6 +30,8 @@ import { isCuisineOutOfDataset, retrieveRecipes } from './rag/recipes.js';
 import { attachVerifiedRecipeImages } from './rag/recipeImages.js';
 import {
   attachVerifiedFashionPhotos,
+  buildFashionCardFromCatalogItem,
+  normalizeFashionGender,
   retrieveFashionCandidates,
 } from './rag/fashion.js';
 import {
@@ -406,12 +408,16 @@ export async function generateValidatedRecommendations(
 
   if (category === 'fashion') {
     const retrieveFashionFn = deps.retrieveFashionCandidates || retrieveFashionCandidates;
-    const candidates = retrieveFashionFn(preferences, freeText, 10);
+    const fashionGender = normalizeFashionGender(
+      preferences?.fashionGender || preferences?.gender || preferences?.audience || 'both'
+    );
+    const normalizedPrefs = { ...(preferences || {}), fashionGender };
+    const candidates = retrieveFashionFn(normalizedPrefs, freeText, 10);
     const schema = schemaForCategory('fashion', { rag: true });
     const responseSchema = buildGeminiResponseSchema('fashion', { rag: true });
-    const system = buildFashionRagSystemPrompt();
+    const system = buildFashionRagSystemPrompt(fashionGender);
     const user = buildFashionRagUserPrompt({
-      preferences,
+      preferences: normalizedPrefs,
       freeText,
       feedback,
       contextItems: candidates,
@@ -429,7 +435,20 @@ export async function generateValidatedRecommendations(
         },
         deps
       );
-      const hydrated = attachVerifiedFashionPhotos(data.recommendations);
+      let hydrated = attachVerifiedFashionPhotos(data.recommendations, fashionGender);
+      // Repair/fill if any mismatched-gender outfit was dropped
+      if (hydrated.length < 3 && candidates.length > 0) {
+        const usedIds = new Set(hydrated.flatMap((r) => r.catalogItemIds || []));
+        for (const item of candidates) {
+          if (hydrated.length >= 3) break;
+          if (usedIds.has(item.id)) continue;
+          const repaired = attachVerifiedFashionPhotos([buildFashionCardFromCatalogItem(item)], fashionGender);
+          if (repaired.length > 0) {
+            hydrated.push(repaired[0]);
+            usedIds.add(item.id);
+          }
+        }
+      }
       return {
         recommendations: hydrated,
         retrievalFallback: false,
@@ -439,20 +458,9 @@ export async function generateValidatedRecommendations(
         llmErrorWarning: null,
       };
     } catch (llmError) {
-      const fallbackRecs = candidates.slice(0, 3).map((item) => ({
-        catalogItemIds: [item.id],
-        title: item.name,
-        pieces: [
-          { item: item.name, notes: `${item.fabric} (${item.region})` },
-          { item: 'Footwear & Accessories', notes: `Pair with ${item.colors.slice(0, 2).join(' & ')} accents` },
-        ],
-        colorPalette: item.colors,
-        estimatedCostRs: item.estimatedCostRs || 5000,
-        whereToShop: item.whereToShop || ['Khaadi', 'Sapphire', 'Local Boutiques'],
-        whyRecommended: `Matched from our Pakistani fashion catalog for ${(item.occasion || ['casual']).slice(0, 2).join('/')} (${item.season.join('/')}) in ${item.fabric}.`,
-      }));
+      const fallbackRecs = candidates.slice(0, 3).map(buildFashionCardFromCatalogItem);
       return {
-        recommendations: attachVerifiedFashionPhotos(fallbackRecs),
+        recommendations: attachVerifiedFashionPhotos(fallbackRecs, fashionGender),
         retrievalFallback: false,
         retrievalCount: candidates.length,
         retrievalFallbackReason: null,

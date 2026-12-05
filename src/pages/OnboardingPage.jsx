@@ -34,6 +34,7 @@ export default function OnboardingPage() {
   const [allergies, setAllergies] = useState([]);
 
   // Step 2: Fashion
+  const [fashionGender, setFashionGender] = useState('both');
   const [fashionStyle, setFashionStyle] = useState('Traditional / Fusion');
   const [fashionColors, setFashionColors] = useState(['Emerald Green', 'Navy Blue']);
   const [fashionSize, setFashionSize] = useState('M');
@@ -77,6 +78,7 @@ export default function OnboardingPage() {
           allergies,
         },
         fashion: {
+          fashionGender,
           style: fashionStyle,
           colors: fashionColors,
           size: fashionSize,
@@ -257,6 +259,35 @@ export default function OnboardingPage() {
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Curate Pakistani streetwear, formal desi wear, and smart daily looks.
                   </p>
+                </div>
+              </div>
+
+              {/* Gender / Audience choice */}
+              <div>
+                <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-2">
+                  Show me outfits for
+                </label>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {[
+                    { value: 'female', label: 'Women', ur: 'خواتین', icon: '👗' },
+                    { value: 'male', label: 'Men', ur: 'مرد', icon: '🧥' },
+                    { value: 'both', label: 'Both', ur: 'دونوں', icon: '✨' },
+                  ].map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setFashionGender(opt.value)}
+                      className={`p-3 rounded-xl border text-xs font-medium text-center transition-all flex flex-col items-center gap-1 ${
+                        fashionGender === opt.value
+                          ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 font-semibold shadow-xs'
+                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                      }`}
+                    >
+                      <span className="text-base">{opt.icon}</span>
+                      <span>{opt.label}</span>
+                      <span className="text-[11px] opacity-80" dir="rtl">{opt.ur}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
 

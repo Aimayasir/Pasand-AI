@@ -38,6 +38,7 @@ function runMigrations(db) {
       fashion_colors TEXT NOT NULL DEFAULT 'Neutral & Earth Tones',
       fashion_size TEXT NOT NULL DEFAULT 'M',
       fashion_budget TEXT NOT NULL DEFAULT 'Mid-range (Rs)',
+      fashion_gender TEXT NOT NULL DEFAULT 'both',
       travel_budget TEXT NOT NULL DEFAULT 'Mid-range (Rs)',
       travel_days TEXT NOT NULL DEFAULT '5 - 7 Days (1 Week)',
       travel_interests TEXT NOT NULL DEFAULT '["mountains","heritage","food"]',
@@ -298,6 +299,12 @@ function runMigrations(db) {
   const userCols = db.prepare('PRAGMA table_info(users)').all();
   if (!userCols.some((c) => c.name === 'role')) {
     db.exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'");
+  }
+
+  // Safe migration for preferences.fashion_gender (female | male | both)
+  const prefCols = db.prepare('PRAGMA table_info(preferences)').all();
+  if (!prefCols.some((c) => c.name === 'fashion_gender')) {
+    db.exec("ALTER TABLE preferences ADD COLUMN fashion_gender TEXT NOT NULL DEFAULT 'both'");
   }
 }
 

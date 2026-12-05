@@ -6,6 +6,13 @@ function safeJsonParse(raw, fallback) {
   }
 }
 
+export function normalizeFashionGender(val) {
+  const s = String(val || '').trim().toLowerCase();
+  if (['female', 'women', 'woman', 'ladies'].includes(s)) return 'female';
+  if (['male', 'men', 'man', 'gents'].includes(s)) return 'male';
+  return 'both';
+}
+
 export function formatPreferencesRow(row) {
   if (!row) return null;
   return {
@@ -20,6 +27,7 @@ export function formatPreferencesRow(row) {
       colors: row.fashion_colors,
       size: row.fashion_size,
       budget: row.fashion_budget,
+      fashionGender: normalizeFashionGender(row.fashion_gender || 'both'),
     },
     travel: {
       budget: row.travel_budget,
@@ -59,6 +67,7 @@ export function updatePreferencesByUserId(db, userId, payload = {}) {
       fashion_colors = ?,
       fashion_size = ?,
       fashion_budget = ?,
+      fashion_gender = ?,
       travel_budget = ?,
       travel_days = ?,
       travel_interests = ?,
@@ -73,6 +82,7 @@ export function updatePreferencesByUserId(db, userId, payload = {}) {
     String(fashion.colors || 'Neutral & Earth Tones'),
     String(fashion.size || 'M'),
     String(fashion.budget || 'Mid-range (Rs)'),
+    normalizeFashionGender(fashion.fashionGender || fashion.audience || current.fashion?.fashionGender || 'both'),
     String(travel.budget || 'Mid-range (Rs)'),
     String(travel.days || '5 - 7 Days (1 Week)'),
     JSON.stringify(interests),

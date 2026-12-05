@@ -43,8 +43,11 @@ export const recipesRagResponseSchema = z.object({
   recommendations: z.array(recipeRagItemSchema).length(3),
 });
 
+export const fashionGenderSchema = z.enum(['female', 'male', 'unisex']);
+
 export const fashionItemSchema = z.object({
   title: z.string().min(1),
+  gender: fashionGenderSchema.optional().default('unisex'),
   pieces: z
     .array(
       z.object({

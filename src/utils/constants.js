@@ -8,7 +8,8 @@ export const DEFAULT_PREFERENCES = {
     budget: 'Moderate (Rs)',
   },
   fashion: {
-    audience: 'Women',
+    fashionGender: 'both',
+    audience: 'Both',
     style: 'Modern Eastern & Smart Casual',
     occasion: 'Daily Wear',
     budget: 'Mid-range (Rs)',
@@ -50,7 +51,23 @@ export const PREFERENCE_OPTIONS = {
     budget: ['Budget-friendly (Rs)', 'Moderate (Rs)', 'Premium (Rs)'],
   },
   fashion: {
-    audience: ['Women', 'Men'],
+    fashionGender: ['female', 'male', 'both'],
+    fashionGenderOptions: [
+      { value: 'female', label: 'Women', labelUr: 'خواتین' },
+      { value: 'male', label: 'Men', labelUr: 'مرد' },
+      { value: 'both', label: 'Both', labelUr: 'دونوں' },
+    ],
+    audience: ['Both', 'Women', 'Men'],
+    garmentCategoriesByGender: {
+      female: ['Shalwar Kameez', 'Lehenga', 'Gharara', 'Saree', 'Abaya', 'Dupatta Styles', 'Khussa', 'Kolhapuri / Heels', 'Jewelry'],
+      male: ['Shalwar Kameez', 'Kurta Pajama', 'Sherwani', 'Waistcoat', 'Prince Coat', 'Peshawari Chappal', 'Khussa', 'Kulla / Turban', 'Shawl'],
+      both: ['Shalwar Kameez', 'Kurta & Eastern Contemporary', 'Festive & Wedding', 'Footwear (Khussa & Peshawari Chappal)', 'Shawls & Accessories'],
+    },
+    sizeByGender: {
+      female: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+      male: ['S (Chest 36-38 / Waist 30)', 'M (Chest 39-40 / Waist 32)', 'L (Chest 41-42 / Waist 34)', 'XL (Chest 43-44 / Waist 36)', 'XXL (Chest 45-46 / Waist 38+)'],
+      both: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    },
     style: [
       'Casual',
       'Formal',

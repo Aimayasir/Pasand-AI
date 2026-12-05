@@ -76,6 +76,7 @@ export function createChatRouter({ getDb, requireAuth, chatRateLimiter, generate
       preferences,
       matchedRecipes,
       isFoodQuery,
+      currentMessage: cleanMessage,
     });
     const userPrompt = buildChatUserPrompt({
       history: recentHistory,

@@ -21,6 +21,22 @@ const HINGLISH_MARKERS = new Set([
 const FOOD_KEYWORDS_REGEX =
   /(recipe|recipes|cook|cooking|food|dish|dishes|meal|dinner|lunch|breakfast|biryani|karahi|nihari|pulao|haleem|daal|dal|sabzi|chicken|mutton|beef|fish|paneer|chai|lassi|kheer|allergy|allergies|allergic|nut|dairy|gluten|egg|spice|spicy|khana|khane|paka|banao|nashta|tarkeeb|کھانا|ریسیپی|ترکیب|پکانا|بریانی|کڑاہی|الرجی|ڈش|ناشتہ|سبزی|گوشت|دال)/i;
 
+const FEMALE_FASHION_REGEX =
+  /(\bwomen\b|\bwoman\b|\bfemale\b|\bladies\b|\bgirl\b|\bsister\b|\bbehan\b|\bbehen\b|\bammi\b|\bmother\b|\bwife\b|\bbiwi\b|\bdulhan\b|\bbride\b|\blehenga\b|\bgharara\b|\bsharara\b|\bsaree\b|\babaya\b|\bdupatta\b|\bkurti\b|خواتین|لڑکی|بہن|بیوی|امی|دلہن|لہنگا|غرارہ|ساڑھی|دوپٹہ|کرتی)/i;
+
+const MALE_FASHION_REGEX =
+  /(\bmen\b|\bman\b|\bmale\b|\bgents\b|\bboy\b|\bbrother\b|\bbhai\b|\babbu\b|\bfather\b|\bhusband\b|\bshohar\b|\bdulha\b|\bgroom\b|\bsherwani\b|\bwaistcoat\b|\bprince coat\b|\bpeshawari chappal\b|\bkurta pajama\b|\bjinnah cap\b|\bpakol\b|\bpathani\b|مرد|لڑکا|بھائی|ابو|شوہر|دولہا|شیروانی|واسکٹ|پشاوری چپل|کرتا پاجامہ)/i;
+
+export function detectFashionGenderFromQuery(text, defaultGender = 'both') {
+  const s = String(text || '');
+  const hasFemale = FEMALE_FASHION_REGEX.test(s);
+  const hasMale = MALE_FASHION_REGEX.test(s);
+  if (hasFemale && !hasMale) return 'female';
+  if (hasMale && !hasFemale) return 'male';
+  if (hasFemale && hasMale) return 'both';
+  return ['female', 'male', 'both'].includes(defaultGender) ? defaultGender : 'both';
+}
+
 /**
  * Detect user message language: 'ur' (Urdu Arabic script), 'hinglish' (Roman Urdu/Hindi), or 'en' (English).
  */
@@ -96,7 +112,7 @@ export function retrieveMatchedRecipesForChat(db, queryText, savedPrefs = {}, li
   return ranked;
 }
 
-export function buildChatSystemPrompt({ language, preferences, matchedRecipes = [], isFoodQuery = false }) {
+export function buildChatSystemPrompt({ language, preferences, matchedRecipes = [], isFoodQuery = false, currentMessage = '' }) {
   const langInstruction =
     language === 'ur'
       ? 'LANGUAGE RULE: The user wrote in Urdu (Arabic script). You MUST reply ONLY in natural Urdu using Arabic/Nastaliq script (اردو). Do NOT reply in English or Roman Urdu.'
@@ -128,6 +144,13 @@ export function buildChatSystemPrompt({ language, preferences, matchedRecipes = 
     langInstruction,
     'SCOPE RULE: If the user asks about anything unrelated to recipes/food, fashion/outfits, or travel (for example: coding, math, politics, homework, medical diagnosis), politely refuse in their language and invite them to ask about recipes, fashion, or travel instead.',
     'RECIPE GROUNDING RULE: When discussing or recommending recipes, use ONLY the dishes provided in MATCHED_RECIPES_DATASET below. Do NOT invent recipes outside the dataset.',
+    (() => {
+      const targetGender = detectFashionGenderFromQuery(
+        currentMessage,
+        preferences?.fashion?.fashionGender || 'both'
+      );
+      return `FASHION GENDER RULE: Active fashion audience is "${targetGender}" (saved default: "${preferences?.fashion?.fashionGender || 'both'}"). If "male", recommend ONLY men's Pakistani outfits (kurta pajama, shalwar kameez, waistcoat, sherwani, prince coat, peshawari chappal). If "female", recommend ONLY women's outfits. If "both", offer a balanced mix labeled clearly for women and men.`;
+    })(),
     allergyNoteNeeded
       ? 'ALLERGY RULE: Include a brief, friendly reminder in the user’s language to always double-check ingredients for food allergies.'
       : '',

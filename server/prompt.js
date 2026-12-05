@@ -72,6 +72,7 @@ const FASHION_SHAPE = `{
   "recommendations": [
     {
       "title": "string",
+      "gender": "female | male | unisex",
       "pieces": [{ "item": "string", "notes": "string" }],
       "colorPalette": ["string"],
       "estimatedCostRs": number,
@@ -357,9 +358,17 @@ ${contextBlock}
 Each item must include: destinationId (exact id from <<<CONTEXT>>>), title, destination, highlights[], days[{day, plan}], estimatedCostRs (number in PKR), bestSeason, and whyRecommended (15-240 chars).`;
 }
 
-export function buildFashionRagSystemPrompt() {
-  return `You are Pasand AI, a Pakistani fashion & wardrobe stylist.
-Return ONLY valid JSON with a "recommendations" array of 3 outfit items.
+export function buildFashionRagSystemPrompt(fashionGender = 'both') {
+  const genderRule =
+    fashionGender === 'female'
+      ? 'STRICT GENDER RULE: The user selected WOMEN ONLY (female). Every outfit MUST be for women ("gender": "female" or "unisex"). Do NOT include any men\'s garments.'
+      : fashionGender === 'male'
+        ? 'STRICT GENDER RULE: The user selected MEN ONLY (male). Every outfit MUST be for men ("gender": "male" or "unisex"). Do NOT include any women\'s garments (no dupatta, lehenga, gharara, saree, kurti, abaya).'
+        : 'GENDER RULE: The user selected BOTH (women & men). Provide a balanced mix of women\'s and men\'s outfits, setting "gender" to "female" or "male" (or "unisex") on each.';
+
+  return `You are Pasand AI, a Pakistani fashion & wardrobe stylist for women and men.
+Return ONLY valid JSON with a "recommendations" array of 3 modest-friendly, culturally appropriate Pakistani outfit items.
+${genderRule}
 You MUST ground each outfit in <<<CONTEXT>>> and set "catalogItemIds" to an array of 1 to 3 exact "id" values from <<<CONTEXT>>>.
 Do NOT invent catalog IDs outside <<<CONTEXT>>>.
 NEVER output, invent, or include any image URLs or photo links.`;
@@ -367,6 +376,7 @@ NEVER output, invent, or include any image URLs or photo links.`;
 
 export function buildFashionRagUserPrompt({ preferences = {}, freeText = '', feedback = {}, contextItems = [] }) {
   const note = typeof freeText === 'string' ? freeText.trim() : '';
+  const fashionGender = preferences.fashionGender || preferences.gender || preferences.audience || 'both';
   const contextBlock = contextItems
     .map(
       (item, idx) =>
@@ -374,7 +384,7 @@ export function buildFashionRagUserPrompt({ preferences = {}, freeText = '', fee
     )
     .join('\n');
 
-  return `Recommend 3 Pakistani fashion outfits grounded in <<<CONTEXT>>> matching these preferences:
+  return `Recommend 3 Pakistani fashion outfits grounded in <<<CONTEXT>>> for fashionGender="${fashionGender}" matching these preferences:
 ${prefsBlock(preferences)}
 ${note ? `\nUser request: ${note}` : ''}
 
@@ -384,5 +394,5 @@ ${feedbackDataBlock(feedback)}
 ${contextBlock}
 <<<END_CONTEXT>>>
 
-Each item must include: catalogItemIds (1-3 exact id strings from <<<CONTEXT>>>), title, pieces[{item, notes}], colorPalette[], estimatedCostRs (number in PKR), whereToShop[], and whyRecommended (at least 40 chars).`;
+Each item must include: catalogItemIds (1-3 exact id strings from <<<CONTEXT>>>), title, gender ("female" | "male" | "unisex"), pieces[{item, notes}], colorPalette[], estimatedCostRs (number in PKR), whereToShop[], and whyRecommended (at least 40 chars).`;
 }

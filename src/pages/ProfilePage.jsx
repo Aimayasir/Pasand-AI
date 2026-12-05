@@ -19,6 +19,7 @@ export default function ProfilePage() {
   const [cookingTime, setCookingTime] = useState('30-60 min');
   const [allergies, setAllergies] = useState([]);
 
+  const [fashionGender, setFashionGender] = useState('both');
   const [fashionStyle, setFashionStyle] = useState('Traditional / Fusion');
   const [fashionSize, setFashionSize] = useState('M');
   const [fashionBudget, setFashionBudget] = useState('Mid-range');
@@ -46,6 +47,7 @@ export default function ProfilePage() {
         setAllergies(preferences.food.allergies || []);
       }
       if (preferences.fashion) {
+        setFashionGender(preferences.fashion.fashionGender || 'both');
         setFashionStyle(preferences.fashion.style || 'Traditional / Fusion');
         setFashionSize(preferences.fashion.size || 'M');
         setFashionBudget(preferences.fashion.budget || 'Mid-range');
@@ -75,6 +77,7 @@ export default function ProfilePage() {
           allergies,
         },
         fashion: {
+          fashionGender,
           style: fashionStyle,
           size: fashionSize,
           budget: fashionBudget,
@@ -290,6 +293,32 @@ export default function ProfilePage() {
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
               <Shirt className="w-4 h-4 text-indigo-600" />
               Fashion & Wardrobe
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1.5">
+                Show me outfits for
+              </label>
+              <div className="grid grid-cols-3 gap-2.5">
+                {[
+                  { value: 'female', label: 'Women', ur: 'خواتین' },
+                  { value: 'male', label: 'Men', ur: 'مرد' },
+                  { value: 'both', label: 'Both', ur: 'دونوں' },
+                ].map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setFashionGender(opt.value)}
+                    className={`p-2.5 rounded-xl border text-xs font-medium text-center transition-all ${
+                      fashionGender === opt.value
+                        ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 font-semibold'
+                        : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                    }`}
+                  >
+                    {opt.label} <span className="opacity-75" dir="rtl">({opt.ur})</span>
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

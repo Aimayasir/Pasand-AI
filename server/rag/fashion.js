@@ -19,6 +19,20 @@ export function loadFashionCatalog(force = false) {
   return cachedCatalog;
 }
 
+export function normalizeFashionGender(val) {
+  const s = String(val || '').trim().toLowerCase();
+  if (['female', 'women', 'woman', 'ladies'].includes(s)) return 'female';
+  if (['male', 'men', 'man', 'gents'].includes(s)) return 'male';
+  return 'both';
+}
+
+export function catalogGenderToOutput(catalogGender) {
+  const g = String(catalogGender || 'unisex').trim().toLowerCase();
+  if (g === 'women' || g === 'female') return 'female';
+  if (g === 'men' || g === 'male') return 'male';
+  return 'unisex';
+}
+
 function publicFileExists(webPath) {
   if (!webPath || typeof webPath !== 'string') return false;
   if (!webPath.startsWith('/images/')) return false;
@@ -34,28 +48,41 @@ function mapBudgetRange(budget = '') {
   return null;
 }
 
+export function isGenderCompatible(itemGender, requestedGender) {
+  const req = normalizeFashionGender(requestedGender);
+  const out = catalogGenderToOutput(itemGender);
+  if (req === 'both') return true;
+  if (req === 'female') return out === 'female' || out === 'unisex';
+  if (req === 'male') return out === 'male' || out === 'unisex';
+  return true;
+}
+
 /**
  * Deterministic scoring of Pakistani fashion catalog items against user preferences & freeText.
+ * Strictly filters by requested fashionGender ('female' | 'male' | 'both').
  */
 export function retrieveFashionCandidates(preferences = {}, freeText = '', limit = 10) {
   const catalog = loadFashionCatalog();
   const occasion = String(preferences.occasion || '').toLowerCase();
   const season = String(preferences.season || '').toLowerCase();
   const style = String(preferences.style || '').toLowerCase();
-  const gender = String(preferences.gender || '').toLowerCase();
+  const reqGender = normalizeFashionGender(
+    preferences.fashionGender || preferences.gender || preferences.audience || 'both'
+  );
   const colors = String(preferences.colors || '').toLowerCase();
   const budgetTarget = mapBudgetRange(preferences.budget || '');
   const free = String(freeText || '').toLowerCase();
-  const queryTokens = `${occasion} ${season} ${style} ${gender} ${colors} ${free}`
+  const queryTokens = `${occasion} ${season} ${style} ${colors} ${free}`
     .split(/[^a-z0-9-]+/)
     .filter((t) => t.length >= 3);
 
-  const scored = catalog.map((item) => {
+  const filtered = catalog.filter((item) => isGenderCompatible(item.gender, reqGender));
+
+  const scored = filtered.map((item) => {
     let score = 1;
-    const itemGender = String(item.gender || 'unisex').toLowerCase();
-    if (gender && gender !== 'any' && gender !== 'all') {
-      if (itemGender === gender || itemGender === 'unisex') score += 5;
-      else score -= 6;
+    const outG = catalogGenderToOutput(item.gender);
+    if (reqGender !== 'both' && outG === reqGender) {
+      score += 4;
     }
 
     const occasions = (item.occasion || []).map((o) => o.toLowerCase());
@@ -68,11 +95,18 @@ export function retrieveFashionCandidates(preferences = {}, freeText = '', limit
       score += 4;
     }
 
-    if (style && (item.category.toLowerCase().includes(style) || item.tags.some((t) => t.toLowerCase().includes(style)))) {
+    if (
+      style &&
+      (item.category.toLowerCase().includes(style) ||
+        item.tags.some((t) => t.toLowerCase().includes(style)))
+    ) {
       score += 4;
     }
 
-    if (colors && item.colors.some((c) => c.toLowerCase().includes(colors) || colors.includes(c.toLowerCase()))) {
+    if (
+      colors &&
+      item.colors.some((c) => c.toLowerCase().includes(colors) || colors.includes(c.toLowerCase()))
+    ) {
       score += 3;
     }
 
@@ -100,20 +134,64 @@ export function retrieveFashionCandidates(preferences = {}, freeText = '', limit
   });
 
   scored.sort((a, b) => b.score - a.score);
+
+  // For "both", ensure a balanced mix of women's and men's items in the candidate list
+  if (reqGender === 'both') {
+    const women = scored.filter((s) => catalogGenderToOutput(s.item.gender) === 'female');
+    const men = scored.filter((s) => catalogGenderToOutput(s.item.gender) === 'male');
+    const unisex = scored.filter((s) => catalogGenderToOutput(s.item.gender) === 'unisex');
+    const mixed = [];
+    const maxPer = Math.ceil(limit / 2);
+    for (let i = 0; i < maxPer; i++) {
+      if (women[i]) mixed.push(women[i].item);
+      if (men[i]) mixed.push(men[i].item);
+    }
+    for (const u of unisex) {
+      if (mixed.length < limit) mixed.push(u.item);
+    }
+    return mixed.slice(0, limit);
+  }
+
   return scored.slice(0, limit).map((s) => s.item);
 }
 
+export function buildFashionCardFromCatalogItem(item) {
+  const outGender = catalogGenderToOutput(item.gender);
+  return {
+    catalogItemIds: [item.id],
+    title: item.name,
+    gender: outGender,
+    pieces: [
+      { item: item.name, notes: `${item.fabric} (${item.region})` },
+      {
+        item: 'Footwear & Accessories',
+        notes: `Pair with ${item.colors.slice(0, 2).join(' & ')} accents`,
+      },
+    ],
+    colorPalette: item.colors,
+    estimatedCostRs: item.estimatedCostRs || 5000,
+    whereToShop: item.whereToShop || ['J.', 'Khaadi', 'Sapphire', 'Local Boutiques'],
+    whyRecommended: `Matched from our Pakistani fashion catalog (${outGender}) for ${(
+      item.occasion || ['casual']
+    )
+      .slice(0, 2)
+      .join('/')} (${(item.season || ['all-season']).join('/')}) in ${item.fabric}.`,
+  };
+}
+
 /**
- * Verifies catalogItemIds against fashion_catalog.json, drops unknown IDs,
- * strips any AI-invented image URLs, and attaches 1-3 verified local photos.
+ * Verifies catalogItemIds against fashion_catalog.json, enforces fashionGender,
+ * drops mismatched/unknown IDs, strips AI-invented image URLs, and attaches 1-3 verified photos.
  */
-export function attachVerifiedFashionPhotos(recommendations = []) {
+export function attachVerifiedFashionPhotos(recommendations = [], fashionGender = 'both') {
   if (!Array.isArray(recommendations)) return [];
   const catalog = loadFashionCatalog();
   const byId = new Map(catalog.map((item) => [item.id, item]));
+  const reqGender = normalizeFashionGender(fashionGender);
 
-  return recommendations.map((rec) => {
-    if (!rec || typeof rec !== 'object') return rec;
+  const output = [];
+  for (const rec of recommendations) {
+    if (!rec || typeof rec !== 'object') continue;
     const clean = { ...rec };
     delete clean.imageUrl;
     delete clean.image_url;
@@ -124,12 +202,30 @@ export function attachVerifiedFashionPhotos(recommendations = []) {
       ...(Array.isArray(clean.catalogItemIds) ? clean.catalogItemIds : []),
       ...(clean.catalogItemId ? [clean.catalogItemId] : []),
     ];
-    const verifiedIds = [...new Set(rawIds.filter((id) => byId.has(id)))];
+    const verifiedIds = [...new Set(rawIds.filter((id) => byId.has(id)))].filter((id) =>
+      isGenderCompatible(byId.get(id)?.gender, reqGender)
+    );
+
+    const inferredGender = clean.gender
+      ? catalogGenderToOutput(clean.gender)
+      : verifiedIds[0]
+        ? catalogGenderToOutput(byId.get(verifiedIds[0])?.gender)
+        : reqGender === 'both'
+          ? 'unisex'
+          : reqGender;
+
+    // Server-side gender enforcement: drop mismatched outfits
+    if (reqGender === 'male' && inferredGender === 'female') continue;
+    if (reqGender === 'female' && inferredGender === 'male') continue;
 
     const photos = [];
     for (const id of verifiedIds) {
       const item = byId.get(id);
       if (!item || item.imageStatus !== 'approved') continue;
+      // Never attach a female photo to a male outfit or vice versa
+      if (!isGenderCompatible(item.gender, inferredGender === 'unisex' ? reqGender : inferredGender)) {
+        continue;
+      }
       for (const img of item.images || []) {
         if (photos.length >= 3) break;
         if (!publicFileExists(img.imageFile)) continue;
@@ -146,8 +242,9 @@ export function attachVerifiedFashionPhotos(recommendations = []) {
       if (photos.length >= 3) break;
     }
 
-    return {
+    output.push({
       ...clean,
+      gender: inferredGender,
       catalogItemIds: verifiedIds,
       photos,
       imageUrl: photos[0]?.imageUrl || null,
@@ -155,6 +252,8 @@ export function attachVerifiedFashionPhotos(recommendations = []) {
       imageLicense: photos[0]?.imageLicense || null,
       imageSource: photos[0]?.imageSource || 'placeholder',
       imageSourceUrl: photos[0]?.imageSourceUrl || null,
-    };
-  });
+    });
+  }
+
+  return output;
 }

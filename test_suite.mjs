@@ -1546,6 +1546,89 @@ async function runTests() {
 
   console.log('✓ Phase 17 Recipe & Fashion Images, Grounding & Security passed.');
 
+  console.log('\n[Test 18] Verifying Fashion Gender Support (DB Migration, RAG Filter, Schema & Chat)...');
+  const { fashionItemSchema } = await import('./server/schemas.js');
+  const { formatPreferencesRow } = await import('./server/models/preferencesModel.js');
+  const { detectFashionGenderFromQuery } = await import('./server/services/chatService.js');
+
+  // 1. Schema validation
+  const validMaleItem = fashionItemSchema.safeParse({
+    title: 'Ivory Sherwani',
+    gender: 'male',
+    pieces: [{ item: 'Sherwani', notes: 'Raw silk' }],
+    colorPalette: ['Ivory', 'Gold'],
+    estimatedCostRs: 45000,
+    whereToShop: ['J.'],
+    whyRecommended: 'Classic Pakistani groom sherwani tailored for winter baraat ceremonies.',
+  });
+  assert(validMaleItem.success, 'fashionItemSchema should accept gender="male"');
+  const invalidGenderItem = fashionItemSchema.safeParse({
+    title: 'Invalid',
+    gender: 'alien',
+    pieces: [{ item: 'X', notes: 'Y' }],
+    colorPalette: ['Red'],
+    estimatedCostRs: 1000,
+    whereToShop: ['Shop'],
+    whyRecommended: 'Long enough reason string exceeding forty characters easily.',
+  });
+  assert(!invalidGenderItem.success, 'fashionItemSchema must reject invalid gender values');
+
+  // 2. Old preferences row without fashion_gender defaults cleanly to 'both'
+  const legacyFormatted = formatPreferencesRow({
+    food_diet: 'Halal',
+    food_spice: 'Medium',
+    food_allergies: 'None',
+    food_cooking_time: '30 min',
+    fashion_style: 'Casual',
+    fashion_colors: 'Neutral',
+    fashion_size: 'M',
+    fashion_budget: 'Mid-range',
+    travel_budget: 'Mid-range',
+    travel_days: '5 days',
+    travel_interests: '["mountains"]',
+  });
+  assert(legacyFormatted.fashion.fashionGender === 'both', 'Legacy preferences without fashion_gender must default to "both"');
+
+  // 3. Male requests return zero female outfits & vice versa; Both returns a mix
+  const maleCandidates = retrieveFashionCandidates({ fashionGender: 'male', occasion: 'eid' }, '', 10);
+  assert(maleCandidates.length > 0 && maleCandidates.every((c) => c.gender !== 'women'), 'Male candidates must never contain women items');
+
+  const femaleCandidates = retrieveFashionCandidates({ fashionGender: 'female', occasion: 'eid' }, '', 10);
+  assert(femaleCandidates.length > 0 && femaleCandidates.every((c) => c.gender !== 'men'), 'Female candidates must never contain men items');
+
+  const bothCandidates = retrieveFashionCandidates({ fashionGender: 'both', occasion: 'eid' }, '', 10);
+  assert(
+    bothCandidates.some((c) => c.gender === 'women') && bothCandidates.some((c) => c.gender === 'men'),
+    'Both candidates must include a mix of women and men items'
+  );
+
+  // Server-side gender enforcement drops mismatched outfits
+  const maleEnforced = attachVerifiedFashionPhotos(
+    [
+      { title: 'Lehenga', gender: 'female', catalogItemIds: ['bridal-zardozi-lehenga-04'] },
+      { title: 'Sherwani', gender: 'male', catalogItemIds: ['royal-groom-sherwani-09'] },
+    ],
+    'male'
+  );
+  assert(maleEnforced.length === 1 && maleEnforced[0].gender === 'male', 'Male request must drop female outfits');
+
+  const femaleEnforced = attachVerifiedFashionPhotos(
+    [
+      { title: 'Sherwani', gender: 'male', catalogItemIds: ['royal-groom-sherwani-09'] },
+      { title: 'Lawn Suit', gender: 'female', catalogItemIds: ['embroidered-lawn-3piece-01'] },
+    ],
+    'female'
+  );
+  assert(femaleEnforced.length === 1 && femaleEnforced[0].gender === 'female', 'Female request must drop male outfits');
+
+  // 4. Chatbot multilingual gender detection
+  assert(detectFashionGenderFromQuery('mere liye Eid ka kurta pajama aur waistcoat suggest karo', 'both') === 'male', 'Hinglish male query failed');
+  assert(detectFashionGenderFromQuery('meri behan ke liye lehenga suggest karo', 'both') === 'female', 'Hinglish female query failed');
+  assert(detectFashionGenderFromQuery('شادی کے لیے شیروانی دکھائیں', 'both') === 'male', 'Urdu male query failed');
+  assert(detectFashionGenderFromQuery('Eid outfit ideas please', 'female') === 'female', 'Neutral query should fall back to saved fashionGender');
+
+  console.log('✓ Phase 18 Fashion Gender Support passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

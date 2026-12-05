@@ -8,6 +8,7 @@ export default function FavoritesPage() {
   const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [genderFilter, setGenderFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const { success, error } = useToast();
 
@@ -38,11 +39,15 @@ export default function FavoritesPage() {
 
   const filtered = favorites.filter((fav) => {
     const matchCat = selectedCategory === 'all' || fav.category === selectedCategory;
+    const itemGender = fav.data?.gender || fav.gender || 'unisex';
+    const matchGender =
+      genderFilter === 'all' ||
+      (fav.category === 'fashion' && itemGender === genderFilter);
     const matchSearch =
       !searchQuery ||
       fav.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       JSON.stringify(fav).toLowerCase().includes(searchQuery.toLowerCase());
-    return matchCat && matchSearch;
+    return matchCat && matchGender && matchSearch;
   });
 
   return (
@@ -60,20 +65,36 @@ export default function FavoritesPage() {
 
       {/* Filter and Search Bar */}
       <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 w-full sm:w-auto">
-          {['all', 'recipes', 'fashion', 'travel'].map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all ${
-                selectedCategory === cat
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
-              }`}
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            {['all', 'recipes', 'fashion', 'travel'].map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all ${
+                  selectedCategory === cat
+                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {(selectedCategory === 'all' || selectedCategory === 'fashion') && (
+            <select
+              value={genderFilter}
+              onChange={(e) => setGenderFilter(e.target.value)}
+              aria-label="Filter fashion by gender"
+              className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium"
             >
-              {cat}
-            </button>
-          ))}
+              <option value="all">All Genders</option>
+              <option value="female">Women (خواتین)</option>
+              <option value="male">Men (مرد)</option>
+              <option value="unisex">Unisex (دونوں)</option>
+            </select>
+          )}
         </div>
 
         <div className="relative w-full sm:w-72">
@@ -175,6 +196,11 @@ export default function FavoritesPage() {
                   {data.occasion && (
                     <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
                       {data.occasion}
+                    </span>
+                  )}
+                  {fav.category === 'fashion' && data.gender && (
+                    <span className="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+                      {data.gender === 'female' ? 'Women · خواتین' : data.gender === 'male' ? 'Men · مرد' : 'Unisex · دونوں'}
                     </span>
                   )}
                   {data.estimated_budget && (

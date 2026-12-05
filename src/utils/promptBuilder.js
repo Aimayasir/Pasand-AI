@@ -44,7 +44,7 @@ DETAILS FIELD INSTRUCTIONS:
 CATEGORY: Fashion & Outfit Recommendations
 CONTEXT: The user is in Pakistan. Prioritize Pakistani brands, local fabrics and tailoring, modesty, Eid/wedding/office needs, seasonal weather, and realistic rupee prices. Use PKR rather than dollars.
 USER PREFERENCES:
-- Fashion audience: ${preferences.audience || 'Women'}
+- Fashion audience: ${preferences.fashionGender || preferences.audience || 'Both'}
 - Style: ${preferences.style || 'Casual'}
 - Occasion: ${preferences.occasion || 'Daily Wear'}
 - Budget: ${preferences.budget || 'Moderate'}
@@ -52,7 +52,7 @@ USER PREFERENCES:
 - Color Palette: ${preferences.colors || 'Neutral / Versatile'}
 
 DETAILS FIELD INSTRUCTIONS:
-- Recommend garments, fits, accessories, and styling only for ${preferences.audience || 'Women'} fashion. Do not mix in items intended exclusively for the opposite gender.
+- Recommend garments, fits, accessories, and styling matching ${preferences.fashionGender || preferences.audience || 'Both'} fashion. Do not mix in items intended exclusively for the opposite gender when a single gender is selected.
 - The "details" array must list specific locally relevant outfit items (e.g., "Cotton kurta", "Washed denim trousers", "Kolhapuri sandals").
 - "estimatedCost" should provide the expected PKR total or item range (e.g., "Rs 4,500 - Rs 7,000 total").
 - "tips" should contain 2-3 styling, accessory, or layering tips.
