@@ -1440,6 +1440,65 @@ async function runTests() {
 
   console.log('✓ Phase 15 B2B Multi-Tenant API, Key Hashing, Tenant Isolation, Quota & Widget Origin passed.');
 
+  // =========================================================
+  // TEST 16: Travel Destinations Dataset, RAG Grounding & Verified Photo Attachment
+  // =========================================================
+  console.log('\n[Test 16] Verifying Travel Dataset, RAG Grounding & Verified Photo Attachment...');
+  const { validateTravelDataset } = await import('./scripts/validate-travel.js');
+  const {
+    loadTravelDestinations,
+    retrieveTravelDestinations,
+    attachVerifiedTravelPhotos,
+  } = await import('./server/rag/travel.js');
+
+  const valTravel = validateTravelDataset({ checkFilesOnDisk: false });
+  assert(valTravel.count >= 50, `Expected >= 50 travel destinations, got ${valTravel.count}`);
+
+  const allDestinations = loadTravelDestinations();
+  const mtRet = retrieveTravelDestinations({ preferences: { destinationType: 'Northern Areas & Mountains' } }, allDestinations);
+  assert(!mtRet.retrievalFallback && mtRet.hits.length > 0 && mtRet.hits[0].category === 'mountains', 'Mountain retrieval failed');
+
+  const intlRet = retrieveTravelDestinations({ preferences: { tripScope: 'International' }, freeText: 'Paris' }, allDestinations);
+  assert(intlRet.retrievalFallback === true && intlRet.reason === 'destination_out_of_dataset', 'International trip should trigger out-of-dataset fallback');
+
+  // Verify model-invented image URLs are stripped and unknown destinationIds are dropped
+  const groundedOutput = attachVerifiedTravelPhotos(
+    [
+      {
+        destinationId: 'hunza-valley',
+        title: 'Hunza Escape',
+        destination: 'Hunza Valley',
+        imageUrl: 'https://evil-fake-ai-url.com/fake.jpg',
+        highlights: ['Baltit Fort'],
+        days: [{ day: '1', plan: 'Arrive' }],
+        estimatedCostRs: 45000,
+        bestSeason: 'May',
+        whyRecommended: 'Great mountain getaway.',
+      },
+      {
+        destinationId: 'unknown-fake-id-999',
+        title: 'Atlantis',
+        destination: 'Atlantis',
+        imageUrl: 'https://evil-fake-ai-url.com/atlantis.jpg',
+      },
+    ],
+    allDestinations,
+    { allowGenericFallback: false }
+  );
+  assert(groundedOutput.length === 1, 'Unknown destinationId must be dropped in grounded mode');
+  assert(groundedOutput[0].destinationId === 'hunza-valley', 'Expected hunza-valley');
+  assert(!String(groundedOutput[0].imageUrl || '').includes('evil-fake-ai-url.com'), 'Model-invented imageUrl must NEVER survive');
+
+  // Generic fallback must be labeled "no verified photo"
+  const genericOut = attachVerifiedTravelPhotos(
+    [{ title: 'Paris Getaway', destination: 'Paris', imageUrl: 'https://fake.com/paris.jpg' }],
+    allDestinations,
+    { allowGenericFallback: true }
+  );
+  assert(genericOut[0].verifiedPhoto === false && genericOut[0].photoLabel === 'no verified photo' && genericOut[0].imageUrl === null, 'Generic fallback must have null imageUrl and "no verified photo" label');
+
+  console.log('✓ Phase 16 Travel Dataset, RAG Grounding & Verified Photo Attachment passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

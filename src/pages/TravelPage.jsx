@@ -10,10 +10,68 @@ import {
   Wallet,
   SunMedium,
   CheckCircle2,
+  Mountain,
+  ExternalLink,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+
+function TravelHeroImage({ plan, title }) {
+  const [loaded, setLoaded] = useState(false);
+  const [errored, setErrored] = useState(false);
+  const hasPhoto = Boolean(plan?.imageUrl) && !errored;
+  const placeName = plan?.destination || title;
+
+  if (!hasPhoto) {
+    return (
+      <div className="rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-800 bg-gradient-to-br from-teal-500/15 via-emerald-500/10 to-indigo-500/15 p-6 flex flex-col items-center justify-center text-center min-h-[180px]">
+        <Mountain className="w-9 h-9 text-teal-600 dark:text-teal-400 mb-2" />
+        <div className="text-sm font-bold text-slate-800 dark:text-slate-100">{placeName}</div>
+        <span className="mt-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+          {plan?.photoLabel || 'no verified photo'}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-1.5">
+      <div className="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 aspect-[16/9] max-h-72 w-full">
+        {!loaded && (
+          <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-slate-800" />
+        )}
+        <img
+          src={plan.imageUrl}
+          alt={placeName}
+          loading="lazy"
+          onLoad={() => setLoaded(true)}
+          onError={() => setErrored(true)}
+          className={`w-full h-full object-cover transition-opacity duration-300 ${
+            loaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      </div>
+      {plan.imageCredit && (
+        <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1 px-1">
+          <span>
+            Photo: {plan.imageCredit} / {plan.imageLicense || 'Wikimedia Commons'}
+          </span>
+          {plan.imageSourceUrl && (
+            <a
+              href={plan.imageSourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 text-teal-600 dark:text-teal-400 hover:underline"
+            >
+              Source <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function TravelPage() {
   const { preferences } = useAuth();
@@ -257,6 +315,8 @@ export default function TravelPage() {
                 key={idx}
                 className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-md p-6 sm:p-7 space-y-5 animate-fade-in"
               >
+                <TravelHeroImage plan={plan} title={title} />
+
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">

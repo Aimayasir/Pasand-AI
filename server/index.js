@@ -16,6 +16,8 @@ import {
   buildTasteProfileSystemPrompt,
   buildTasteProfileUserPrompt,
   buildTasteProfileRepairPrompt,
+  buildTravelRagSystemPrompt,
+  buildTravelRagUserPrompt,
 } from './prompt.js';
 import {
   schemaForCategory,
@@ -23,6 +25,11 @@ import {
   VALID_CATEGORIES,
 } from './schemas.js';
 import { isCuisineOutOfDataset, retrieveRecipes } from './rag/recipes.js';
+import {
+  attachVerifiedTravelPhotos,
+  loadTravelDestinations,
+  retrieveTravelDestinations,
+} from './rag/travel.js';
 import { recipeViolatesDietaryRules } from './rag/diet.js';
 import { computeRecipeCost } from './rag/cost.js';
 import { createRequireAuth } from './middleware/auth.js';
@@ -288,6 +295,107 @@ export async function generateValidatedRecommendations(
   { category, preferences, freeText, feedback, requestId = null, dbRecipes = null },
   deps = {}
 ) {
+  if (category === 'travel') {
+    const destinations = deps.travelDestinations || loadTravelDestinations();
+    const retrieveTravelFn = deps.retrieveTravelDestinations || retrieveTravelDestinations;
+    const retrieval = retrieveTravelFn({ preferences, freeText, feedback, limit: 8 }, destinations);
+
+    if (!retrieval.retrievalFallback && retrieval.hits.length > 0) {
+      const schema = schemaForCategory('travel', { rag: true });
+      const responseSchema = buildGeminiResponseSchema('travel', { rag: true });
+      const system = buildTravelRagSystemPrompt();
+      const user = buildTravelRagUserPrompt({
+        preferences,
+        freeText,
+        feedback,
+        contextDestinations: retrieval.hits,
+      });
+
+      try {
+        const data = await generateWithSchema(
+          {
+            system,
+            user,
+            schema,
+            responseSchema,
+            repairBuilder: ({ invalidText, zodError }) =>
+              buildRepairPrompt({ category: 'travel', invalidText, zodError, rag: false }),
+          },
+          deps
+        );
+        const hydrated = attachVerifiedTravelPhotos(data.recommendations, destinations, {
+          allowGenericFallback: false,
+        });
+        if (hydrated.length > 0) {
+          return {
+            recommendations: hydrated,
+            retrievalFallback: false,
+            retrievalCount: retrieval.hits.length,
+            retrievalFallbackReason: null,
+            fallbackFromLocal: false,
+            llmErrorWarning: null,
+          };
+        }
+      } catch (llmError) {
+        if (deps.throwOnLlmError) throw llmError;
+        // Deterministic local destination fallback with verified photos
+        const localCards = attachVerifiedTravelPhotos(
+          retrieval.hits.slice(0, 3).map((d) => ({
+            destinationId: d.id,
+            title: `${d.name} Explorer`,
+            destination: `${d.name}, ${d.province}`,
+            highlights: [`Explore ${d.city}`, `Best visited in ${d.bestSeason}`, `Category: ${d.category}`],
+            days: [
+              { day: '1', plan: `Arrive in ${d.city} and explore key landmarks of ${d.name}.` },
+              { day: '2', plan: `Enjoy local culture, cuisine, and scenic viewpoints around ${d.name}.` },
+            ],
+            estimatedCostRs: d.budgetLevel === 'luxury' ? 65000 : d.budgetLevel === 'moderate' ? 35000 : 18000,
+            bestSeason: d.bestSeason,
+            whyRecommended: `Matched ${d.name} (${d.category}) from our verified Pakistani travel dataset.`,
+          })),
+          destinations,
+          { allowGenericFallback: false }
+        );
+        return {
+          recommendations: localCards,
+          retrievalFallback: true,
+          retrievalCount: localCards.length,
+          retrievalFallbackReason: 'llm_fallback',
+          fallbackFromLocal: true,
+          llmErrorWarning: scrubKey(llmError?.message || 'Showing verified Pakistani destinations.'),
+        };
+      }
+    }
+
+    // Out-of-dataset / no-match fallback: clearly labeled "no verified photo"
+    const schema = schemaForCategory('travel', { rag: false });
+    const responseSchema = buildGeminiResponseSchema('travel', { rag: false });
+    const system = buildSystemPrompt('travel');
+    const user = buildUserPrompt({ category: 'travel', preferences, freeText, feedback });
+    const data = await generateWithSchema(
+      {
+        system,
+        user,
+        schema,
+        responseSchema,
+        repairBuilder: ({ invalidText, zodError }) =>
+          buildRepairPrompt({ category: 'travel', invalidText, zodError, rag: false }),
+      },
+      deps
+    );
+    const hydrated = attachVerifiedTravelPhotos(data.recommendations, destinations, {
+      allowGenericFallback: true,
+    });
+    return {
+      recommendations: hydrated,
+      retrievalFallback: true,
+      retrievalCount: 0,
+      retrievalFallbackReason: retrieval.reason || 'no_hits',
+      fallbackFromLocal: false,
+      llmErrorWarning: 'No exact match in our verified Pakistan photo dataset; showing generic ideas (no verified photo).',
+    };
+  }
+
   if (category !== 'recipes') {
     const schema = schemaForCategory(category);
     const responseSchema = buildGeminiResponseSchema(category, { rag: false });
@@ -654,6 +762,13 @@ export function createApp(deps = {}) {
   });
 
   app.use(express.json({ limit: '1mb' }));
+  app.use(
+    '/images',
+    express.static(path.resolve(__dirname, '../public/images'), {
+      maxAge: '7d',
+      etag: true,
+    })
+  );
   app.use(sanitizeBodyMiddleware);
   app.use(requireCsrf);
 

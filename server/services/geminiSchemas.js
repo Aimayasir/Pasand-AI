@@ -78,6 +78,31 @@ export function buildGeminiResponseSchema(category, { rag = false } = {}) {
     };
   }
 
+  const travelProps = {
+    title: { type: SchemaType.STRING },
+    destination: { type: SchemaType.STRING },
+    highlights: { type: SchemaType.ARRAY, items: { type: SchemaType.STRING } },
+    days: {
+      type: SchemaType.ARRAY,
+      items: {
+        type: SchemaType.OBJECT,
+        properties: {
+          day: { type: SchemaType.STRING },
+          plan: { type: SchemaType.STRING },
+        },
+        required: ['day', 'plan'],
+      },
+    },
+    estimatedCostRs: { type: SchemaType.NUMBER },
+    bestSeason: { type: SchemaType.STRING },
+    whyRecommended: { type: SchemaType.STRING },
+  };
+  const travelRequired = ['title', 'destination', 'highlights', 'days', 'estimatedCostRs', 'bestSeason', 'whyRecommended'];
+  if (rag) {
+    travelProps.destinationId = { type: SchemaType.STRING };
+    travelRequired.push('destinationId');
+  }
+
   return {
     type: SchemaType.OBJECT,
     properties: {
@@ -85,26 +110,8 @@ export function buildGeminiResponseSchema(category, { rag = false } = {}) {
         type: SchemaType.ARRAY,
         items: {
           type: SchemaType.OBJECT,
-          properties: {
-            title: { type: SchemaType.STRING },
-            destination: { type: SchemaType.STRING },
-            highlights: { type: SchemaType.ARRAY, items: { type: SchemaType.STRING } },
-            days: {
-              type: SchemaType.ARRAY,
-              items: {
-                type: SchemaType.OBJECT,
-                properties: {
-                  day: { type: SchemaType.STRING },
-                  plan: { type: SchemaType.STRING },
-                },
-                required: ['day', 'plan'],
-              },
-            },
-            estimatedCostRs: { type: SchemaType.NUMBER },
-            bestSeason: { type: SchemaType.STRING },
-            whyRecommended: { type: SchemaType.STRING },
-          },
-          required: ['title', 'destination', 'highlights', 'days', 'estimatedCostRs', 'bestSeason', 'whyRecommended'],
+          properties: travelProps,
+          required: travelRequired,
         },
       },
     },

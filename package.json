@@ -11,6 +11,8 @@
     "build": "vite build",
     "build:index": "node server/scripts/build-index.js",
     "validate:data": "node server/scripts/validate-data.js",
+    "validate:travel": "node scripts/validate-travel.js",
+    "fetch:travel-images": "node scripts/fetch-travel-images.js",
     "enrich:data": "node server/scripts/enrich-recipes.js",
     "export:prices": "node scripts/export-price-template.js",
     "import:prices": "node scripts/import-prices.js",

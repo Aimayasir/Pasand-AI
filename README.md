@@ -61,6 +61,15 @@ Personalized Pakistani recipes, fashion and travel recommendations — powered b
 
 ---
 
+## 📸 Travel Images and Licensing
+
+- **Verified Dataset (`data/travel_destinations.json`)**: Contains 50 Pakistani destinations (mountains, heritage, beaches, lakes, cities) with coordinates, best season, budget tier, Wikipedia title, and `imageStatus: "needs_review"`.
+- **Automated Fetcher (`npm run fetch:travel-images`)**: Fetches verified images from the Wikipedia REST summary API and author/license metadata from the Wikimedia Commons API, resizing and saving them locally to `public/images/travel/<id>.jpg` (served with `Cache-Control` headers under `/images/travel/`).
+- **Grounded RAG & Zero AI-Invented URLs**: The Travel recommendation flow retrieves matching Pakistani destinations first, requires Gemini to reference a valid `destinationId`, strips any model-output image URLs, and attaches `imageUrl`, `imageCredit`, `imageLicense`, and `imageSourceUrl` strictly from the verified dataset. Destinations without a local verified photo display a clean gradient placeholder labeled `"no verified photo"`.
+- **Dataset Validation (`npm run validate:travel`)**: Verifies 50+ unique IDs, valid coordinates, `wikipediaTitle`, and presence of every `imageFile` on disk.
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 19, Vite, Tailwind CSS v4, React Router v7, Lucide Icons, Chart.js

@@ -325,3 +325,34 @@ ${invalidText}
 Fix it. Return ONLY valid JSON matching:
 ${TASTE_PROFILE_SHAPE}`;
 }
+
+
+export function buildTravelRagSystemPrompt() {
+  return `You are Pasand AI, a Pakistani travel itinerary planner.
+Return ONLY valid JSON with a "recommendations" array of 3 items.
+You MUST choose destinations ONLY from <<<CONTEXT>>> and set "destinationId" to the exact "id" from <<<CONTEXT>>>.
+Do NOT invent destinations outside <<<CONTEXT>>>.
+NEVER output, invent, or include any image URLs or photo links.`;
+}
+
+export function buildTravelRagUserPrompt({ preferences = {}, freeText = '', feedback = {}, contextDestinations = [] }) {
+  const note = typeof freeText === 'string' ? freeText.trim() : '';
+  const contextBlock = contextDestinations
+    .map(
+      (d, idx) =>
+        `${idx + 1}. id="${d.id}" | name="${d.name}" | province="${d.province}" | city="${d.city}" | category="${d.category}" | budget="${d.budgetLevel}" | bestSeason="${d.bestSeason}"`
+    )
+    .join('\n');
+
+  return `Plan 3 Pakistani travel itineraries from <<<CONTEXT>>> matching these preferences:
+${prefsBlock(preferences)}
+${note ? `\nUser request: ${note}` : ''}
+
+${feedbackDataBlock(feedback)}
+
+<<<CONTEXT>>>
+${contextBlock}
+<<<END_CONTEXT>>>
+
+Each item must include: destinationId (exact id from <<<CONTEXT>>>), title, destination, highlights[], days[{day, plan}], estimatedCostRs (number in PKR), bestSeason, and whyRecommended (15-240 chars).`;
+}
