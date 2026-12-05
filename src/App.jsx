@@ -22,6 +22,8 @@ import ProfilePage from './pages/ProfilePage';
 import PlannerPage from './pages/PlannerPage';
 import PricingPage from './pages/PricingPage';
 import BillingPage from './pages/BillingPage';
+import B2BPortalPage from './pages/B2BPortalPage';
+import AdminPage from './pages/AdminPage';
 
 export default function App() {
   return (
@@ -92,6 +94,8 @@ export default function App() {
                 <Route path="/planner" element={<PlannerPage />} />
                 <Route path="/pricing" element={<PricingPage />} />
                 <Route path="/billing" element={<BillingPage />} />
+                <Route path="/b2b" element={<B2BPortalPage />} />
+                <Route path="/admin" element={<AdminPage />} />
                 <Route path="/profile" element={<ProfilePage />} />
               </Route>
 

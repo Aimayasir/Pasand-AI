@@ -1294,6 +1294,152 @@ async function runTests() {
 
   console.log('✓ Phase 14 Meal Planner, Shopping Merge, Occasion Mode & Usage Limits passed.');
 
+  // =========================================================
+  // TEST 15: B2B Multi-Tenant API (/api/v1), BYO Catalog Isolation, Widget Origin, Quota & Admin
+  // =========================================================
+  console.log('\n[Test 15] Verifying B2B Multi-Tenant API, Key Hashing, Tenant Isolation, Quota & Widget Origin...');
+  const { hashApiKey } = await import('./server/models/orgModel.js');
+  const b2bApp = createApp({
+    getDb: () => upgradeDb,
+    embedText: async (txt) => (txt.toLowerCase().includes('burger') ? [1, 0, 0] : [0, 1, 0]),
+    generateText: async ({ user }) => {
+      if (user.includes('Org A Secret Burger')) {
+        return JSON.stringify({
+          recommendations: [{ title: 'Org A Secret Burger', description: 'Tenant A', pricePkr: 900, tags: ['burger'], whyRecommended: 'From Org A catalog' }],
+        });
+      }
+      return JSON.stringify({
+        recommendations: [{ title: 'Org B Silk Kurta', description: 'Tenant B', pricePkr: 4500, tags: ['kurta'], whyRecommended: 'From Org B catalog' }],
+      });
+    },
+  });
+
+  // Create Tenant A & Tenant B
+  const orgARes = await invokeApp(b2bApp, {
+    url: '/api/b2b/orgs',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { name: 'Tenant A Kitchen', industry: 'recipes', planId: 'starter' },
+  });
+  assert(orgARes.status === 201 && orgARes.body.org?.widgetKey, 'Org A creation failed');
+  const orgAId = orgARes.body.org.id;
+
+  // Create second user for Tenant B
+  const regB = await invokeApp(b2bApp, {
+    url: '/api/auth/register',
+    body: { name: 'Owner B', email: 'ownerb@example.com', password: 'Password123', confirmPassword: 'Password123' },
+  });
+  const tokenB = regB.body.token;
+  const orgBRes = await invokeApp(b2bApp, {
+    url: '/api/b2b/orgs',
+    headers: { authorization: `Bearer ${tokenB}` },
+    body: { name: 'Tenant B Boutique', industry: 'fashion', planId: 'business' },
+  });
+  const orgBId = orgBRes.body.org.id;
+
+  // Disable public fallback on Org A & set allowedDomains for Origin test
+  await invokeApp(b2bApp, {
+    url: `/api/b2b/orgs/${orgAId}/settings`,
+    method: 'PUT',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { fallbackToPublic: false, allowedDomains: ['shop.pk'] },
+  });
+
+  // Create API Key for Org A & verify hashing
+  const keyARes = await invokeApp(b2bApp, {
+    url: `/api/b2b/orgs/${orgAId}/keys`,
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { name: 'Prod Key A' },
+  });
+  assert(keyARes.status === 201 && keyARes.body.plainKey.startsWith('pk_live_'), 'API key creation failed');
+  const plainKeyA = keyARes.body.plainKey;
+  const storedKeyRow = upgradeDb.prepare('SELECT key_hash, key_prefix FROM api_keys WHERE id = ?').get(keyARes.body.keyRecord.id);
+  assert(storedKeyRow.key_hash === hashApiKey(plainKeyA), 'API key must be stored as SHA-256 hash');
+
+  // Upload BYO catalog to Org A and Org B
+  const impA = await invokeApp(b2bApp, {
+    url: `/api/b2b/orgs/${orgAId}/catalog/import`,
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+    body: { format: 'json', raw: [{ title: 'Org A Secret Burger', category: 'recipes', description: 'Spicy zinger', pricePkr: 900, tags: ['burger'] }] },
+  });
+  assert(impA.status === 201 && impA.body.importedCount === 1, 'Org A catalog import failed');
+
+  const impB = await invokeApp(b2bApp, {
+    url: `/api/b2b/orgs/${orgBId}/catalog/import`,
+    headers: { authorization: `Bearer ${tokenB}` },
+    body: { format: 'json', raw: [{ title: 'Org B Silk Kurta', category: 'fashion', description: 'Festive kurta', pricePkr: 4500, tags: ['kurta'] }] },
+  });
+  assert(impB.status === 201 && impB.body.importedCount === 1, 'Org B catalog import failed');
+
+  // Tenant isolation test: Org A key querying fashion returns [] (never Org B's kurta!)
+  const isoTest = await invokeApp(b2bApp, {
+    url: '/api/v1/recommend',
+    headers: { 'x-api-key': plainKeyA, origin: 'https://shop.pk' },
+    body: { category: 'fashion', freeText: 'kurta', language: 'en' },
+  });
+  assert(isoTest.status === 200 && isoTest.body.recommendations.length === 0, 'Tenant isolation breached: Org A saw non-Org A items');
+
+  // Org A key querying recipes returns Org A Secret Burger
+  const v1Ok = await invokeApp(b2bApp, {
+    url: '/api/v1/recommend',
+    headers: { 'x-api-key': plainKeyA, origin: 'https://shop.pk' },
+    body: { category: 'recipes', freeText: 'burger', language: 'en' },
+  });
+  assert(v1Ok.status === 200 && v1Ok.body.source === 'org_catalog' && v1Ok.body.recommendations[0]?.title === 'Org A Secret Burger', 'v1 catalog recommend failed');
+
+  // Widget Origin check: evil.com blocked with 403, shop.pk allowed with 200
+  const badOrigin = await invokeApp(b2bApp, {
+    url: `/api/widget/config?key=${orgARes.body.org.widgetKey}`,
+    method: 'GET',
+    headers: { origin: 'https://evil.com' },
+  });
+  assert(badOrigin.status === 403, `Expected 403 for disallowed origin, got ${badOrigin.status}`);
+
+  const goodOrigin = await invokeApp(b2bApp, {
+    url: `/api/widget/config?key=${orgARes.body.org.widgetKey}`,
+    method: 'GET',
+    headers: { origin: 'https://shop.pk' },
+  });
+  assert(goodOrigin.status === 200 && goodOrigin.body.config?.category === 'recipes', 'Allowed origin widget config failed');
+
+  // Monthly quota enforcement test: simulate 5000 usage rows for Org A (Starter quota = 5000)
+  upgradeDb.prepare(`UPDATE organizations SET plan_id = 'starter' WHERE id = ?`).run(orgAId);
+  const monthKey = new Date().toISOString().slice(0, 7);
+  const insUsage = upgradeDb.prepare("INSERT INTO api_usage (org_id, endpoint, status_code, period_month) VALUES (?, '/api/v1/recommend', 200, ?)");
+  upgradeDb.exec('BEGIN');
+  for (let i = 0; i < 5000; i += 1) insUsage.run(orgAId, monthKey);
+  upgradeDb.exec('COMMIT');
+
+  const quotaHit = await invokeApp(b2bApp, {
+    url: '/api/v1/recommend',
+    headers: { 'x-api-key': plainKeyA, origin: 'https://shop.pk' },
+    body: { category: 'recipes', freeText: 'burger' },
+  });
+  assert(quotaHit.status === 429 && quotaHit.headers['retry-after'] === '3600', `Expected 429 with Retry-After on quota exhaustion, got ${quotaHit.status}`);
+
+  // OpenAPI & Widget.js
+  const openapiRes = await invokeApp(b2bApp, { url: '/api/openapi.json', method: 'GET' });
+  assert(openapiRes.status === 200 && openapiRes.body.paths['/recommend'], 'OpenAPI spec missing');
+  const widgetJsRes = await invokeApp(b2bApp, { url: '/widget.js', method: 'GET' });
+  assert(widgetJsRes.status === 200, 'widget.js endpoint failed');
+
+  // Super-admin check: normal user B gets 403, super_admin gets 200
+  const nonAdmin = await invokeApp(b2bApp, {
+    url: '/api/admin/orgs',
+    method: 'GET',
+    headers: { authorization: `Bearer ${tokenB}` },
+  });
+  assert(nonAdmin.status === 403, 'Non-admin must get 403');
+
+  upgradeDb.prepare("UPDATE users SET role = 'super_admin' WHERE email = 'aima@example.com'").run();
+  const adminOrgs = await invokeApp(b2bApp, {
+    url: '/api/admin/orgs',
+    method: 'GET',
+    headers: { authorization: `Bearer ${loginRes.body.token}` },
+  });
+  assert(adminOrgs.status === 200 && adminOrgs.body.orgs.length >= 2, 'Super-admin orgs list failed');
+
+  console.log('✓ Phase 15 B2B Multi-Tenant API, Key Hashing, Tenant Isolation, Quota & Widget Origin passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

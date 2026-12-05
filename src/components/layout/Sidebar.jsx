@@ -11,6 +11,8 @@ import {
   CalendarDays,
   Crown,
   CreditCard,
+  Building2,
+  Shield,
   User,
   LogOut,
   X,
@@ -28,6 +30,7 @@ const NAV_ITEMS = [
   { name: 'Shopping List', path: '/shopping-list', icon: ShoppingBag },
   { name: 'Pricing', path: '/pricing', icon: Crown },
   { name: 'Billing & Family', path: '/billing', icon: CreditCard },
+  { name: 'B2B Portal', path: '/b2b', icon: Building2 },
   { name: 'Profile & Settings', path: '/profile', icon: User },
 ];
 
@@ -91,6 +94,23 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
             </NavLink>
           );
         })}
+
+        {user?.role === 'super_admin' && (
+          <NavLink
+            to="/admin"
+            onClick={() => mobileOpen && setMobileOpen(false)}
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-colors ${
+                isActive
+                  ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 font-semibold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60'
+              }`
+            }
+          >
+            <Shield className="w-5 h-5 shrink-0" />
+            <span>Super Admin</span>
+          </NavLink>
+        )}
       </nav>
 
       {/* User Info & Logout */}

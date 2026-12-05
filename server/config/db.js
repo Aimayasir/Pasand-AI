@@ -209,12 +209,95 @@ function runMigrations(db) {
       spice_level TEXT NOT NULL DEFAULT 'Medium',
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    CREATE TABLE IF NOT EXISTS organizations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      slug TEXT NOT NULL UNIQUE,
+      industry TEXT NOT NULL DEFAULT 'recipes',
+      plan_id TEXT NOT NULL DEFAULT 'starter',
+      status TEXT NOT NULL DEFAULT 'active',
+      allowed_domains_json TEXT NOT NULL DEFAULT '[]',
+      fallback_to_public INTEGER NOT NULL DEFAULT 1,
+      widget_key TEXT NOT NULL UNIQUE,
+      widget_config_json TEXT NOT NULL DEFAULT '{"primaryColor":"#10b981","logoUrl":"","language":"en","category":"recipes","title":"PakRecommend Assistant"}',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS org_members (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      org_id INTEGER NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      role TEXT NOT NULL DEFAULT 'owner' CHECK(role IN ('owner', 'admin', 'viewer')),
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE(org_id, user_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS api_keys (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      org_id INTEGER NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      key_prefix TEXT NOT NULL,
+      key_hash TEXT NOT NULL UNIQUE,
+      status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active', 'revoked')),
+      last_used_at TEXT,
+      revoked_at TEXT,
+      created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS api_usage (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      org_id INTEGER NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+      api_key_id INTEGER REFERENCES api_keys(id) ON DELETE SET NULL,
+      endpoint TEXT NOT NULL,
+      method TEXT NOT NULL DEFAULT 'POST',
+      status_code INTEGER NOT NULL,
+      latency_ms INTEGER NOT NULL DEFAULT 0,
+      tokens_used INTEGER NOT NULL DEFAULT 0,
+      cost_usd REAL NOT NULL DEFAULT 0,
+      request_id TEXT NOT NULL DEFAULT '',
+      period_month TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS org_catalog_items (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      org_id INTEGER NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
+      external_id TEXT NOT NULL DEFAULT '',
+      category TEXT NOT NULL DEFAULT 'recipes',
+      title TEXT NOT NULL,
+      description TEXT NOT NULL DEFAULT '',
+      price_pkr REAL,
+      tags_json TEXT NOT NULL DEFAULT '[]',
+      metadata_json TEXT NOT NULL DEFAULT '{}',
+      embedding_json TEXT NOT NULL DEFAULT '[]',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS audit_logs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      org_id INTEGER REFERENCES organizations(id) ON DELETE CASCADE,
+      user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      action TEXT NOT NULL,
+      target_type TEXT NOT NULL DEFAULT '',
+      target_id TEXT NOT NULL DEFAULT '',
+      details_json TEXT NOT NULL DEFAULT '{}',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
 
   // Safe migration for existing DBs that created shopping_list without category
   const cols = db.prepare('PRAGMA table_info(shopping_list)').all();
   if (!cols.some((c) => c.name === 'category')) {
     db.exec("ALTER TABLE shopping_list ADD COLUMN category TEXT NOT NULL DEFAULT 'pantry'");
+  }
+
+  // Safe migration for users.role (user | super_admin)
+  const userCols = db.prepare('PRAGMA table_info(users)').all();
+  if (!userCols.some((c) => c.name === 'role')) {
+    db.exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'");
   }
 }
 
@@ -272,13 +355,18 @@ export function seedRecipesIfNeeded(db, recipesPath = RECIPES_PATH) {
 }
 
 export function seedDemoUserIfNeeded(db) {
-  const row = db.prepare('SELECT id FROM users WHERE email = ?').get('demo@pakrecommend.pk');
-  if (row) return row.id;
+  const row = db.prepare('SELECT id, role FROM users WHERE email = ?').get('demo@pakrecommend.pk');
+  if (row) {
+    if (row.role !== 'super_admin') {
+      db.prepare("UPDATE users SET role = 'super_admin' WHERE id = ?").run(row.id);
+    }
+    return row.id;
+  }
 
   const hash = bcrypt.hashSync('DemoPass123!', 10);
   const info = db.prepare(`
-    INSERT INTO users (email, name, password_hash, onboarding_completed)
-    VALUES (?, ?, ?, 1)
+    INSERT INTO users (email, name, password_hash, onboarding_completed, role)
+    VALUES (?, ?, ?, 1, 'super_admin')
   `).run('demo@pakrecommend.pk', 'Demo User', hash);
 
   const userId = Number(info.lastInsertRowid);

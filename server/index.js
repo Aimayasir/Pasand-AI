@@ -40,6 +40,12 @@ import { createFeedbackRouter } from './routes/feedbackRoutes.js';
 import { createChatRouter } from './routes/chatRoutes.js';
 import { createPlannerRouter } from './routes/plannerRoutes.js';
 import { createBillingRouter } from './routes/billingRoutes.js';
+import { createB2bRouter } from './routes/b2bRoutes.js';
+import { createV1Router } from './routes/v1Routes.js';
+import { createWidgetRouter } from './routes/widgetRoutes.js';
+import { createAdminRouter } from './routes/adminRoutes.js';
+import { createDocsRouter } from './routes/docsRoutes.js';
+import { createApiKeyAuthMiddleware } from './middleware/apiKeyAuth.js';
 import { requireAiQuota } from './middleware/usageLimits.js';
 import { getDailyPeriodKey, incrementUsageCounter } from './models/subscriptionModel.js';
 import { getPreferencesByUserId } from './models/preferencesModel.js';
@@ -674,6 +680,21 @@ export function createApp(deps = {}) {
   }));
   app.use('/api/planner', createPlannerRouter({ getDb, requireAuth }));
   app.use('/api/billing', createBillingRouter({ getDb, requireAuth }));
+  app.use('/api/b2b', createB2bRouter({ getDb, requireAuth, deps }));
+  app.use('/api/admin', createAdminRouter({ getDb, requireAuth }));
+
+  const apiKeyAuth = createApiKeyAuthMiddleware(getDb);
+  app.use(
+    '/api/v1',
+    createV1Router({
+      getDb,
+      apiKeyAuth,
+      generateValidatedRecommendations,
+      deps,
+    })
+  );
+  app.use(createWidgetRouter({ getDb, generateValidatedRecommendations, deps }));
+  app.use(createDocsRouter());
 
   app.post('/api/recommend', requireAuth, recommendRateLimiter, requireAiQuota(getDb), async (req, res) => {
     const startedAt = Date.now();

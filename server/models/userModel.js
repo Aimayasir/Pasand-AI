@@ -1,12 +1,12 @@
 export function findUserByEmail(db, email) {
   return db
-    .prepare('SELECT id, name, email, password_hash, onboarding_completed, theme, created_at FROM users WHERE lower(email) = lower(?)')
+    .prepare('SELECT id, name, email, password_hash, onboarding_completed, theme, role, created_at FROM users WHERE lower(email) = lower(?)')
     .get(String(email || '').trim());
 }
 
 export function findUserById(db, id) {
   return db
-    .prepare('SELECT id, name, email, onboarding_completed, theme, created_at FROM users WHERE id = ?')
+    .prepare('SELECT id, name, email, onboarding_completed, theme, role, created_at FROM users WHERE id = ?')
     .get(Number(id));
 }
 

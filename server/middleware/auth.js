@@ -148,6 +148,7 @@ export function createRequireAuth(getDb) {
       id: user.id,
       name: user.name,
       email: user.email,
+      role: user.role || 'user',
       onboardingCompleted: Boolean(user.onboarding_completed),
       theme: user.theme || 'light',
       createdAt: user.created_at,

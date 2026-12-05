@@ -45,6 +45,20 @@ A full-stack, production-grade lifestyle web application tailored for Pakistan. 
 
 ---
 
+## 🏢 B2B API & Multi-Tenant SaaS
+
+- **Organizations & Team Roles (`/b2b`)**:
+  - Multi-tenant `organizations`, `org_members` (`owner`, `admin`, `viewer`), `api_keys` (stored as SHA-256 hashes with visible prefix `pk_live_...`), `api_usage`, `org_catalog_items`, and `audit_logs`.
+- **Public REST API (`/api/v1/recommend`)**:
+  - Authenticated via `x-api-key` header with per-key rate limiting, monthly plan quotas (`Starter`, `Business`, `Enterprise` returning `429` + `Retry-After`), and CORS restricted to the organization's allowed domains.
+  - Supports **Bring-Your-Own Catalog** (CSV/JSON upload with preview and Gemini vector embeddings) for strictly tenant-scoped retrieval, with optional fallback to the public Pakistani dataset.
+- **Embeddable Widget (`/widget.js`)**:
+  - Drop-in `<script src="/widget.js" data-key="PUBLIC_WIDGET_KEY"></script>` using a separate public widget key and `Origin` allow-list checks. Customizable color, logo, category, and language (English / Urdu RTL / Hinglish).
+- **Developer Docs & Super-Admin (`/docs`, `/admin`)**:
+  - Interactive Swagger UI at `/docs` (`/api/openapi.json`) and a Super-Admin panel at `/admin` to monitor org usage, suspend/enable orgs or keys, and export CSV usage reports (`/api/admin/usage/export`).
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Frontend**: React 19, Vite, Tailwind CSS v4, React Router v7, Lucide Icons, Chart.js

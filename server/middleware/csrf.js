@@ -30,6 +30,11 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 export function requireCsrf(req, res, next) {
   if (SAFE_METHODS.has(req.method)) return next();
 
+  // Public B2B API (/api/v1) and embeddable widget (/api/widget) use API/widget keys + Origin checks instead of cookie CSRF
+  if (req.path.startsWith('/api/v1') || req.path.startsWith('/api/widget')) {
+    return next();
+  }
+
   const cookies = parseCookies(req.headers?.cookie || '');
   const hasAuthCookie = Boolean(cookies[AUTH_COOKIE_NAME]);
   const hasBearer = String(req.headers?.authorization || '').toLowerCase().startsWith('bearer ');
