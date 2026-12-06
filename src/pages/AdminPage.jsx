@@ -5,13 +5,18 @@ import { useToast } from '../context/ToastContext';
 
 export default function AdminPage() {
   const [orgs, setOrgs] = useState([]);
+  const [stores, setStores] = useState([]);
   const [loading, setLoading] = useState(true);
   const { success, error } = useToast();
 
   const loadOrgs = async () => {
     try {
-      const res = await apiRequest('/api/admin/orgs');
-      setOrgs(res?.orgs || []);
+      const [orgsRes, storesRes] = await Promise.all([
+        apiRequest('/api/admin/orgs'),
+        apiRequest('/api/admin/stores').catch(() => ({ stores: [] })),
+      ]);
+      setOrgs(orgsRes?.orgs || []);
+      setStores(storesRes?.stores || []);
     } catch (err) {
       error(err.message || 'Could not load super-admin data.');
     } finally {
@@ -163,6 +168,72 @@ export default function AdminPage() {
               )}
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Grocery Stores Config */}
+      {stores.length > 0 && (
+        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <h3 className="font-bold text-base text-slate-900 dark:text-white">
+            Grocery Stores Config
+          </h3>
+          <div className="space-y-3">
+            {stores.map((st) => (
+              <div
+                key={st.id}
+                className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <span className="font-bold text-sm">{st.name}</span>{' '}
+                    <span className="text-xs text-slate-500">({st.type})</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        const res = await apiRequest(`/api/admin/stores/${st.id}`, {
+                          method: 'PUT',
+                          body: JSON.stringify({ enabled: !st.enabled }),
+                        });
+                        setStores(res?.stores || stores);
+                        success(`${st.name} ${!st.enabled ? 'enabled' : 'disabled'}.`);
+                      } catch (err) {
+                        error(err.message || 'Update failed.');
+                      }
+                    }}
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold ${
+                      st.enabled
+                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                    }`}
+                  >
+                    {st.enabled ? 'Enabled' : 'Disabled'}
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  defaultValue={st.searchUrlTemplate}
+                  onBlur={async (e) => {
+                    const nextTpl = e.target.value.trim();
+                    if (!nextTpl || nextTpl === st.searchUrlTemplate) return;
+                    try {
+                      const res = await apiRequest(`/api/admin/stores/${st.id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify({ searchUrlTemplate: nextTpl }),
+                      });
+                      setStores(res?.stores || stores);
+                      success(`Updated search URL for ${st.name}.`);
+                    } catch (err) {
+                      error(err.message || 'Invalid URL template.');
+                    }
+                  }}
+                  aria-label={`${st.name} search URL template`}
+                  className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>

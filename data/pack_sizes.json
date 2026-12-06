@@ -1,0 +1,12 @@
+[
+  { "keywords": ["chicken", "murghi", "beef", "mutton", "keema", "mince", "fish"], "packSize": 500, "unit": "g", "largePackSize": 1000, "largeUnit": "kg", "threshold": 500 },
+  { "keywords": ["egg", "eggs", "anda", "anday"], "packSize": 12, "unit": "dozen", "mode": "dozen" },
+  { "keywords": ["milk", "doodh"], "packSize": 1000, "unit": "liter", "mode": "liter" },
+  { "keywords": ["cooking oil", "oil", "ghee", "mustard oil", "olive oil"], "packSize": 1000, "unit": "liter", "mode": "liter" },
+  { "keywords": ["ginger garlic paste", "garlic paste", "ginger paste"], "packSize": 200, "unit": "jar (200g)", "mode": "jar" },
+  { "keywords": ["yogurt", "dahi"], "packSize": 500, "unit": "g", "largePackSize": 1000, "largeUnit": "kg", "threshold": 500 },
+  { "keywords": ["rice", "basmati", "chawal", "flour", "atta", "sugar", "cheeni", "dal", "daal", "lentil", "chana", "chickpea"], "packSize": 1000, "unit": "kg", "mode": "kg" },
+  { "keywords": ["onion", "pyaz", "tomato", "tamatar", "potato", "aloo", "spinach", "palak", "peas", "matar", "carrot", "gajar"], "packSize": 500, "unit": "g", "largePackSize": 1000, "largeUnit": "kg", "threshold": 500 },
+  { "keywords": ["salt", "namak"], "packSize": 800, "unit": "pack (800g)", "mode": "jar" },
+  { "keywords": ["turmeric", "haldi", "chili", "mirch", "cumin", "zeera", "coriander powder", "dhania", "garam masala", "biryani masala"], "packSize": 100, "unit": "pack (100g)", "mode": "jar" }
+]

@@ -327,6 +327,25 @@ function runMigrations(db) {
       qualified_at TEXT,
       rewarded_at TEXT
     );
+
+    CREATE TABLE IF NOT EXISTS user_grocery_settings (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      city TEXT NOT NULL DEFAULT 'Lahore',
+      preferred_stores_json TEXT NOT NULL DEFAULT '[]',
+      kiryana_name TEXT NOT NULL DEFAULT '',
+      kiryana_whatsapp TEXT NOT NULL DEFAULT '',
+      analytics_opt_out INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS outbound_clicks (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      store_id TEXT NOT NULL,
+      item_name_hash TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_outbound_clicks_user ON outbound_clicks(user_id, created_at DESC);
   `);
 
   // Safe migration for existing DBs that created shopping_list without category

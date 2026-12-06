@@ -214,3 +214,15 @@ Pasand AI never asks the AI model to generate or invent external image URLs. All
    - Client-side Canvas API generator (`1080×1080` square and `1080×1920` story PNGs) with Urdu RTL (`Noto Nastaliq Urdu`) support, WhatsApp sharing, Web Share API, and revocable public share links (`POST /api/share`, `DELETE /api/share/:token`, `GET /s/:token` with Open Graph/Twitter meta tags).
 4. **Referral Program (`/referrals` & `/register?ref=CODE`)**:
    - Unique referral codes (`referral_codes`), abuse checks (self-referral and same-IP blocking), max 10 rewards cap, and idempotent 7-day Premium rewards (`grantPremiumDays`) when a referred friend completes onboarding and generates their first recommendation.
+
+---
+
+## 🛒 Grocery links
+
+Pasand AI's Shopping List connects ingredients to Pakistani grocery stores and local kiryana shops without scraping or automated ordering:
+
+- **Store Config**: `data/grocery_stores.json` (Metro Online, Naheed, Krave Mart, Carrefour Pakistan, Al-Fatah, GrocerApp, dMart Daraz, pandamart) with city filtering and `npm run validate:stores`.
+- **Practical Buying Units**: `data/pack_sizes.json` rounds recipe amounts (`cups`, `tbsp`, `pieces`, `g`) into realistic purchase packs (`1 kg`, `1 dozen`, `1 liter`).
+- **Kiryana WhatsApp Order**: Save your local shop's name and WhatsApp number in Profile & Settings, then preview/edit a formatted order in English, Roman Urdu, or Urdu before opening `wa.me`.
+- **Privacy & Affiliates**: Affiliate templates are empty/disabled by default (disclosed when active), and users can opt out of hashed outbound click analytics (`outbound_clicks`) in Settings.
+- **Super-Admin Config**: Super-admins can enable/disable stores and update URL templates in `/admin`.

@@ -1746,14 +1746,14 @@ async function runTests() {
     const csrfMatch = authCookie.match(/recs_csrf=([^;]+)/);
     const csrfTok = csrfMatch ? decodeURIComponent(csrfMatch[1]) : '';
 
-    const t1 = await fetch(`http://127.0.0.1:${growthPort}/api/recipes/chicken-biryani-001/translate`, {
+    const t1 = await fetch(`http://127.0.0.1:${growthPort}/api/recipes/chicken-biryani-test-${ts}/translate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Cookie: authCookie, 'X-CSRF-Token': csrfTok },
       body: JSON.stringify({ language: 'ur', steps: ['Step 1', 'Step 2'] }),
     }).then((r) => r.json());
     assert(t1.aiTranslated === true && t1.cached === false && translateCalls === 1, 'First translate should call LLM');
 
-    const t2 = await fetch(`http://127.0.0.1:${growthPort}/api/recipes/chicken-biryani-001/translate`, {
+    const t2 = await fetch(`http://127.0.0.1:${growthPort}/api/recipes/chicken-biryani-test-${ts}/translate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Cookie: authCookie, 'X-CSRF-Token': csrfTok },
       body: JSON.stringify({ language: 'ur', steps: ['Step 1', 'Step 2'] }),
@@ -1764,6 +1764,66 @@ async function runTests() {
   }
 
   console.log('✓ Phase 19 Growth Features passed.');
+
+  console.log('\n[Test 20] Verifying Grocery Store Links, Pack-Size Rounding, Kiryana WhatsApp & Opt-Out...');
+  const { validateStoresConfig } = await import('./scripts/validate-stores.js');
+  const {
+    buildStoreSearchUrl,
+    convertToBuyingUnit,
+    isValidWhatsappPhone,
+    recordOutboundClick,
+    updateUserGrocerySettings,
+  } = await import('./server/services/groceryService.js');
+  const { formatKiryanaMessage } = await import('./src/utils/groceryHelpers.js');
+
+  // 1. Store validation
+  const storeCheck = validateStoresConfig();
+  assert(storeCheck.ok && storeCheck.count >= 8, `Expected >= 8 valid stores, got: ${JSON.stringify(storeCheck)}`);
+
+  // 2. URL building & encoding (spaces and Urdu) + affiliate flag
+  const sampleStore = {
+    id: 'test-store',
+    enabled: true,
+    searchUrlTemplate: 'https://example.pk/search?q={query}',
+    affiliateUrlTemplate: '',
+  };
+  const spaceUrl = buildStoreSearchUrl(sampleStore, 'Basmati Rice');
+  assert(spaceUrl.url === 'https://example.pk/search?q=Basmati%20Rice' && !spaceUrl.isAffiliate, 'Space URL encoding failed');
+  const urduUrl = buildStoreSearchUrl(sampleStore, 'باسمتی چاول');
+  assert(urduUrl.url.includes(encodeURIComponent('باسمتی چاول')), 'Urdu URL encoding failed');
+
+  const affStore = { ...sampleStore, affiliateUrlTemplate: 'https://aff.example.pk/?q={query}' };
+  const affUrl = buildStoreSearchUrl(affStore, 'Milk');
+  assert(affUrl.isAffiliate && affUrl.url === 'https://aff.example.pk/?q=Milk', 'Affiliate template should be used when set');
+
+  // 3. Pack-size rounding
+  assert(convertToBuyingUnit('Eggs', '6 pieces') === '1 dozen', '6 eggs should round up to 1 dozen');
+  assert(convertToBuyingUnit('Chicken', '600 g') === '1 kg', '600g chicken should round up to 1 kg');
+  assert(convertToBuyingUnit('Cooking Oil', '2 cups') === '1 liter', '2 cups oil should round up to 1 liter');
+  assert(convertToBuyingUnit('Exotic Saffron', '2 pinches') === '2 pinches', 'Unknown item must keep original quantity');
+
+  // 4. WhatsApp number validation & 3-language Kiryana messages
+  assert(isValidWhatsappPhone('03001234567') && isValidWhatsappPhone('+923001234567') && isValidWhatsappPhone('+14155552671'), 'Valid WhatsApp numbers rejected');
+  assert(!isValidWhatsappPhone('12345'), 'Invalid short phone must be rejected');
+
+  const sampleItems = [{ itemName: 'Basmati Rice', buyingUnit: '2 kg', checked: false }];
+  const msgEn = formatKiryanaMessage(sampleItems, { shopName: 'Bismillah', language: 'en', city: 'Lahore' });
+  const msgHinglish = formatKiryanaMessage(sampleItems, { shopName: 'Bismillah', language: 'hinglish', city: 'Lahore' });
+  const msgUr = formatKiryanaMessage(sampleItems, { shopName: 'Bismillah', language: 'ur', city: 'Lahore' });
+  assert(msgEn.includes('Assalam-o-Alaikum Bismillah') && msgEn.includes('2 kg'), 'English kiryana message failed');
+  assert(msgHinglish.includes('Salam Bismillah bhai') && msgHinglish.includes('bhej dein'), 'Hinglish kiryana message failed');
+  assert(msgUr.includes('السلام علیکم') && msgUr.includes('بھجوا دیں'), 'Urdu kiryana message failed');
+
+  // 5. Outbound click opt-out respected
+  const gDb = getDb();
+  const optUser = createUser(gDb, { name: 'OptOutUser', email: `opt-${Date.now()}@example.com`, passwordHash: 'hash' });
+  updateUserGrocerySettings(gDb, optUser.id, { analyticsOptOut: true });
+  const clickRes = recordOutboundClick(gDb, optUser.id, { storeId: 'metro-online', itemName: 'Rice' });
+  assert(!clickRes.recorded && clickRes.reason === 'opted_out', 'Opt-out must prevent recording outbound click');
+  const clickCount = gDb.prepare('SELECT COUNT(*) AS cnt FROM outbound_clicks WHERE user_id = ?').get(optUser.id).cnt;
+  assert(clickCount === 0, 'No outbound_clicks row should exist when opted out');
+
+  console.log('✓ Phase 20 Grocery Store Links, Pack-Size Rounding, Kiryana WhatsApp & Opt-Out passed.');
 
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }

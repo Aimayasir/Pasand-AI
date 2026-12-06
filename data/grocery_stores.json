@@ -1,0 +1,125 @@
+{
+  "_todo": "TODO: Manually verify every websiteUrl, searchUrlTemplate, and appStoreLinks entry before enabling in production.",
+  "stores": [
+    {
+      "id": "metro-online",
+      "name": "Metro Online",
+      "type": "hypermarket",
+      "cities": ["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Faisalabad", "Multan"],
+      "websiteUrl": "https://www.metro-online.pk/",
+      "searchUrlTemplate": "https://www.metro-online.pk/search?q={query}",
+      "appStoreLinks": {
+        "android": "https://play.google.com/store/apps/details?id=pk.metro.online",
+        "ios": "https://apps.apple.com/pk/app/metro-online/id1490000000"
+      },
+      "affiliateUrlTemplate": "",
+      "enabled": true,
+      "notes": "TODO: Verify search query parameter (?q= vs /search/) manually on metro-online.pk."
+    },
+    {
+      "id": "naheed",
+      "name": "Naheed",
+      "type": "hypermarket",
+      "cities": ["Karachi", "Nationwide"],
+      "websiteUrl": "https://www.naheed.pk/",
+      "searchUrlTemplate": "https://www.naheed.pk/catalogsearch/result/?q={query}",
+      "appStoreLinks": {
+        "android": "https://play.google.com/store/apps/details?id=pk.naheed.app",
+        "ios": ""
+      },
+      "affiliateUrlTemplate": "",
+      "enabled": true,
+      "notes": "TODO: Verify catalogsearch URL manually on naheed.pk."
+    },
+    {
+      "id": "krave-mart",
+      "name": "Krave Mart",
+      "type": "quick-commerce",
+      "cities": ["Karachi", "Lahore", "Islamabad", "Rawalpindi"],
+      "websiteUrl": "https://www.kravemart.pk/",
+      "searchUrlTemplate": "https://www.kravemart.pk/search?q={query}",
+      "appStoreLinks": {
+        "android": "https://play.google.com/store/apps/details?id=com.kravemart.app",
+        "ios": ""
+      },
+      "affiliateUrlTemplate": "",
+      "enabled": true,
+      "notes": "TODO: Verify web search URL manually on kravemart.pk."
+    },
+    {
+      "id": "carrefour-pk",
+      "name": "Carrefour Pakistan",
+      "type": "hypermarket",
+      "cities": ["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Gujranwala", "Sialkot"],
+      "websiteUrl": "https://www.carrefour.pk/",
+      "searchUrlTemplate": "https://www.carrefour.pk/mafpak/en/search?text={query}",
+      "appStoreLinks": {
+        "android": "https://play.google.com/store/apps/details?id=com.aswaq.carrefour",
+        "ios": ""
+      },
+      "affiliateUrlTemplate": "",
+      "enabled": true,
+      "notes": "TODO: Verify /mafpak/en/search?text= path manually on carrefour.pk."
+    },
+    {
+      "id": "al-fatah",
+      "name": "Al-Fatah",
+      "type": "hypermarket",
+      "cities": ["Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Gujranwala", "Sialkot", "Multan"],
+      "websiteUrl": "https://alfatah.pk/",
+      "searchUrlTemplate": "https://alfatah.pk/search?q={query}",
+      "appStoreLinks": {
+        "android": "",
+        "ios": ""
+      },
+      "affiliateUrlTemplate": "",
+      "enabled": true,
+      "notes": "TODO: Verify Shopify/web search URL manually on alfatah.pk."
+    },
+    {
+      "id": "grocerapp",
+      "name": "GrocerApp",
+      "type": "online-only",
+      "cities": ["Lahore", "Islamabad", "Rawalpindi", "Faisalabad"],
+      "websiteUrl": "https://grocerapp.pk/",
+      "searchUrlTemplate": "https://grocerapp.pk/search?q={query}",
+      "appStoreLinks": {
+        "android": "https://play.google.com/store/apps/details?id=pk.grocerapp.app",
+        "ios": ""
+      },
+      "affiliateUrlTemplate": "",
+      "enabled": true,
+      "notes": "TODO: Verify search URL manually on grocerapp.pk."
+    },
+    {
+      "id": "dmart-daraz",
+      "name": "dMart (Daraz)",
+      "type": "online-only",
+      "cities": ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta", "Nationwide"],
+      "websiteUrl": "https://www.daraz.pk/",
+      "searchUrlTemplate": "https://www.daraz.pk/catalog/?q={query}",
+      "appStoreLinks": {
+        "android": "https://play.google.com/store/apps/details?id=com.daraz.android",
+        "ios": ""
+      },
+      "affiliateUrlTemplate": "",
+      "enabled": true,
+      "notes": "TODO: Verify Daraz dMart category/search URL manually on daraz.pk."
+    },
+    {
+      "id": "pandamart",
+      "name": "pandamart",
+      "type": "quick-commerce",
+      "cities": ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar"],
+      "websiteUrl": "https://www.foodpanda.pk/",
+      "searchUrlTemplate": "https://www.foodpanda.pk/groceries?query={query}",
+      "appStoreLinks": {
+        "android": "https://play.google.com/store/apps/details?id=com.global.foodpanda.android",
+        "ios": ""
+      },
+      "affiliateUrlTemplate": "",
+      "enabled": true,
+      "notes": "TODO: Verify pandamart web search URL manually on foodpanda.pk."
+    }
+  ]
+}

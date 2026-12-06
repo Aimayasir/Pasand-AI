@@ -27,6 +27,14 @@ export default function ProfilePage() {
   const [travelBudget, setTravelBudget] = useState('Moderate');
   const [travelTripLength, setTravelTripLength] = useState('4-7 days');
 
+  // Grocery & Kiryana settings
+  const [groceryCity, setGroceryCity] = useState('Lahore');
+  const [preferredStores, setPreferredStores] = useState([]);
+  const [availableStores, setAvailableStores] = useState([]);
+  const [kiryanaName, setKiryanaName] = useState('');
+  const [kiryanaWhatsapp, setKiryanaWhatsapp] = useState('');
+  const [analyticsOptOut, setAnalyticsOptOut] = useState(false);
+
   // Change password fields
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -57,6 +65,18 @@ export default function ProfilePage() {
         setTravelTripLength(preferences.travel.tripLength || '4-7 days');
       }
     }
+    apiRequest('/api/shopping-list/stores?city=all')
+      .then((res) => {
+        if (res?.stores) setAvailableStores(res.stores);
+        if (res?.settings) {
+          setGroceryCity(res.settings.city || 'Lahore');
+          setPreferredStores(res.settings.preferredStores || []);
+          setKiryanaName(res.settings.kiryanaName || '');
+          setKiryanaWhatsapp(res.settings.kiryanaWhatsapp || '');
+          setAnalyticsOptOut(Boolean(res.settings.analyticsOptOut));
+        }
+      })
+      .catch(() => {});
   }, [preferences]);
 
   const toggleAllergy = (item) => {
@@ -86,6 +106,16 @@ export default function ProfilePage() {
           budget: travelBudget,
           tripLength: travelTripLength,
         },
+      });
+      await apiRequest('/api/shopping-list/settings', {
+        method: 'PUT',
+        body: JSON.stringify({
+          city: groceryCity,
+          preferredStores,
+          kiryanaName,
+          kiryanaWhatsapp,
+          analyticsOptOut,
+        }),
       });
       await reloadUser();
       success('Lifestyle preferences updated successfully!');
@@ -409,6 +439,98 @@ export default function ProfilePage() {
                 </select>
               </div>
             </div>
+          </div>
+
+          {/* Grocery & Kiryana Settings */}
+          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
+              Grocery Stores &amp; Local Kiryana
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1.5">
+                  Your City
+                </label>
+                <select
+                  value={groceryCity}
+                  onChange={(e) => setGroceryCity(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+                >
+                  {['Lahore', 'Karachi', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta'].map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1.5">
+                  Kiryana Shop Name
+                </label>
+                <input
+                  type="text"
+                  value={kiryanaName}
+                  onChange={(e) => setKiryanaName(e.target.value)}
+                  placeholder="E.g., Bismillah General Store"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1.5">
+                  Kiryana WhatsApp Number
+                </label>
+                <input
+                  type="text"
+                  value={kiryanaWhatsapp}
+                  onChange={(e) => setKiryanaWhatsapp(e.target.value)}
+                  placeholder="03001234567 or +923001234567"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+                />
+              </div>
+            </div>
+
+            {availableStores.length > 0 && (
+              <div>
+                <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-1.5">
+                  Preferred Grocery Stores
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {availableStores.map((st) => {
+                    const checked = preferredStores.includes(st.id);
+                    return (
+                      <button
+                        key={st.id}
+                        type="button"
+                        onClick={() =>
+                          setPreferredStores((prev) =>
+                            prev.includes(st.id) ? prev.filter((x) => x !== st.id) : [...prev, st.id]
+                          )
+                        }
+                        className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${
+                          checked
+                            ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
+                            : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                        }`}
+                      >
+                        {checked ? '✓ ' : '+ '}
+                        {st.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <label className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400 pt-1">
+              <input
+                type="checkbox"
+                checked={analyticsOptOut}
+                onChange={(e) => setAnalyticsOptOut(e.target.checked)}
+                className="mt-0.5 rounded border-slate-300"
+              />
+              <span>
+                Opt out of outbound store click analytics (Privacy: we only hash item names and never send personal data to stores).
+              </span>
+            </label>
           </div>
 
           <button

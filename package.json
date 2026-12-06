@@ -11,6 +11,7 @@
     "build": "vite build",
     "build:index": "node server/scripts/build-index.js",
     "validate:data": "node server/scripts/validate-data.js",
+    "validate:stores": "node scripts/validate-stores.js",
     "validate:travel": "node scripts/validate-travel.js",
     "fetch:travel-images": "node scripts/fetch-travel-images.js",
     "fetch:recipe-images": "node scripts/fetch-recipe-images.js",
