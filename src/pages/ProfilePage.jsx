@@ -4,6 +4,7 @@ import { User, Lock, AlertTriangle, Save, Loader2, UtensilsCrossed, Shirt, Compa
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { authService } from '../services/authService';
+import { apiRequest } from '../services/apiClient';
 
 export default function ProfilePage() {
   const { user, preferences, reloadUser, logout } = useAuth();
