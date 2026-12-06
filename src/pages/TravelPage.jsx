@@ -71,14 +71,6 @@ function TravelHeroImage({ plan, title }) {
           )}
         </div>
       )}
-      <ShareCardModal
-        open={Boolean(shareTarget)}
-        onClose={() => setShareTarget(null)}
-        category="travel"
-        title={shareTarget?.title || ''}
-        item={shareTarget?.item}
-        facts={shareTarget?.facts || []}
-      />
     </div>
   );
 }
