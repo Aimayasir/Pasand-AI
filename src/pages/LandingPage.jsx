@@ -11,6 +11,7 @@ import {
   Moon,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { BrandLogo } from '../components/BrandLogo';
 
 export default function LandingPage() {
   const { isDark, toggleTheme } = useTheme();
@@ -20,18 +21,8 @@ export default function LandingPage() {
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-travel flex items-center justify-center text-white font-bold shadow-md shadow-emerald-500/20 text-base">
-              AI
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-slate-900 dark:text-white tracking-tight leading-tight text-base">
-                Pasand <span className="text-primary dark:text-primary">AI</span>
-              </span>
-              <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
-                Aap ki pasand, AI ki samajh.
-              </span>
-            </div>
+          <Link to="/">
+            <BrandLogo size="md" showTagline />
           </Link>
 
           <div className="flex items-center gap-3">

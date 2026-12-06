@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, Lock, Mail, User, Loader2, Sparkles, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { BrandLogo } from '../components/BrandLogo';
 
 export default function RegisterPage() {
   const [name, setName] = useState('');
@@ -85,13 +86,8 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-2.5 mb-2">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-travel flex items-center justify-center text-white font-bold shadow-lg shadow-emerald-500/20 text-lg">
-            AI
-          </div>
-          <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Pasand <span className="text-primary dark:text-primary">AI</span>
-          </span>
+        <Link to="/" className="flex items-center justify-center mb-2">
+          <BrandLogo size="lg" />
         </Link>
         <p className="text-center text-xs font-medium text-primary dark:text-primary mb-2">
           Aap ki pasand, AI ki samajh.

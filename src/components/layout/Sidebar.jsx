@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { BrandLogo } from '../BrandLogo';
 
 const NAV_ITEMS = [
   { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -49,21 +50,8 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
     <div className="flex flex-col h-full bg-card border-r border-line">
       {/* Brand Header */}
       <div className="flex items-center justify-between h-16 px-6 border-b border-line">
-        <NavLink to="/dashboard" className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-accent font-extrabold shadow-sm">
-            AI
-          </div>
-          <div className="flex flex-col">
-            <span className="font-bold text-ink tracking-tight leading-tight text-base">
-              Pasand{' '}
-              <span className="px-1.5 py-0.5 rounded-md bg-accent-soft text-ink text-xs font-extrabold">
-                AI
-              </span>
-            </span>
-            <span className="text-[10px] font-medium text-mute truncate max-w-[145px]">
-              Aap ki pasand, AI ki samajh.
-            </span>
-          </div>
+        <NavLink to="/dashboard">
+          <BrandLogo size="sm" showTagline />
         </NavLink>
 
         {mobileOpen && (
