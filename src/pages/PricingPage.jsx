@@ -25,7 +25,7 @@ export default function PricingPage() {
   if (loading) {
     return (
       <div className="py-16 flex flex-col items-center justify-center">
-        <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
         <p className="text-sm text-slate-500">Loading plans...</p>
       </div>
     );
@@ -34,7 +34,7 @@ export default function PricingPage() {
   return (
     <div className="space-y-8 pb-12 max-w-5xl mx-auto">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft dark:bg-primary-soft/60 text-primary-dark dark:text-primary text-xs font-semibold">
           <Sparkles className="w-3.5 h-3.5" /> Simple B2C Plans in PKR
         </div>
         <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -55,18 +55,18 @@ export default function PricingPage() {
               key={p.id}
               className={`rounded-3xl p-7 border flex flex-col justify-between space-y-6 transition-all ${
                 isPremium
-                  ? 'bg-gradient-to-b from-emerald-50/70 to-white dark:from-emerald-950/30 dark:to-slate-900 border-emerald-500 shadow-lg'
+                  ? 'bg-gradient-to-b from-primary-soft/70 to-white dark:from-primary-soft/30 dark:to-slate-900 border-primary shadow-lg'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-xs'
               }`}
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    {isPremium && <Crown className="w-5 h-5 text-amber-500" />}
+                    {isPremium && <Crown className="w-5 h-5 text-warning" />}
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white">{p.name}</h3>
                   </div>
                   {isCurrent && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary-soft text-primary-dark dark:bg-primary-dark dark:text-primary">
                       Current Plan
                     </span>
                   )}
@@ -82,7 +82,7 @@ export default function PricingPage() {
                 <ul className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                   {(p.features || []).map((feat, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -103,7 +103,7 @@ export default function PricingPage() {
                     state={{ selectedPlan: p.id }}
                     className={`w-full py-2.5 px-4 rounded-xl text-center block text-xs sm:text-sm font-semibold transition-all ${
                       isPremium
-                        ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20'
+                        ? 'bg-primary hover:bg-primary-dark text-white shadow-md shadow-emerald-600/20'
                         : 'bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white'
                     }`}
                   >

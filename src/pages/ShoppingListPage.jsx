@@ -179,13 +179,13 @@ export default function ShoppingListPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <ShoppingBag className="w-6 h-6 text-emerald-600" />
+            <ShoppingBag className="w-6 h-6 text-primary" />
             Recipe Shopping List
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             Showing stores in <strong>{settings.city}</strong>.
             {estimate?.estimatedCostRs != null && (
-              <span className="ml-2 font-semibold text-emerald-700 dark:text-emerald-400">
+              <span className="ml-2 font-semibold text-primary-dark dark:text-primary">
                 Estimated total: Rs. {Math.round(estimate.estimatedCostRs).toLocaleString()}
               </span>
             )}
@@ -217,7 +217,7 @@ export default function ShoppingListPage() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5"
+                className="py-1.5 px-3 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold flex items-center gap-1.5"
               >
                 <Share2 className="w-3.5 h-3.5" /> WhatsApp
               </a>
@@ -226,7 +226,7 @@ export default function ShoppingListPage() {
           {completedCount > 0 && (
             <button
               onClick={handleClearCompleted}
-              className="py-1.5 px-3 rounded-xl border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+              className="py-1.5 px-3 rounded-xl border border-danger dark:border-danger text-danger dark:text-danger text-xs font-semibold hover:bg-danger/10 dark:hover:bg-danger/10 transition-colors"
             >
               Clear {completedCount} completed
             </button>
@@ -238,7 +238,7 @@ export default function ShoppingListPage() {
       {safeItems.length > 0 && sortedStores.length > 0 && (
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 print:hidden">
           <div className="flex flex-wrap items-center gap-2">
-            <Store className="w-4 h-4 text-emerald-600" />
+            <Store className="w-4 h-4 text-primary" />
             <select
               value={selectedStoreId}
               onChange={(e) => setSelectedStoreId(e.target.value)}
@@ -261,14 +261,14 @@ export default function ShoppingListPage() {
             <button
               type="button"
               onClick={() => handleCopyAndOpenStore(true)}
-              className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <ExternalLink className="w-3.5 h-3.5" /> Open store
             </button>
           </div>
           <div className="text-[11px] text-slate-500 dark:text-slate-400">
             Paste your list in the store app.
-            {hasAnyAffiliate && <span className="ml-2 font-semibold text-amber-600">Affiliate link</span>}
+            {hasAnyAffiliate && <span className="ml-2 font-semibold text-warning">Affiliate link</span>}
           </div>
         </div>
       )}
@@ -280,11 +280,11 @@ export default function ShoppingListPage() {
           value={newItemName}
           onChange={(e) => setNewItemName(e.target.value)}
           placeholder="Add pantry item (e.g., 1 kg basmati rice, cardamom)..."
-          className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
         />
         <button
           type="submit"
-          className="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs sm:text-sm flex items-center gap-1.5 shrink-0 transition-colors"
+          className="py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white font-medium text-xs sm:text-sm flex items-center gap-1.5 shrink-0 transition-colors"
         >
           <Plus className="w-4 h-4" /> Add
         </button>
@@ -293,7 +293,7 @@ export default function ShoppingListPage() {
       {/* Items List */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center">
-          <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
+          <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
           <p className="text-sm font-medium text-slate-500">Loading shopping list...</p>
         </div>
       ) : safeItems.length > 0 ? (
@@ -312,8 +312,8 @@ export default function ShoppingListPage() {
                 <div
                   className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${
                     item.checked
-                      ? 'bg-emerald-600 border-emerald-600 text-white'
-                      : 'border-slate-300 dark:border-slate-600 hover:border-emerald-500'
+                      ? 'bg-primary border-primary text-white'
+                      : 'border-slate-300 dark:border-slate-600 hover:border-primary'
                   }`}
                 >
                   {item.checked ? <Check className="w-3.5 h-3.5" /> : null}
@@ -331,7 +331,7 @@ export default function ShoppingListPage() {
                   </p>
                   <div className="flex flex-wrap items-center gap-2 mt-0.5">
                     {item.buyingUnit && (
-                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary">
                         Buy: {item.buyingUnit}
                       </span>
                     )}
@@ -341,7 +341,7 @@ export default function ShoppingListPage() {
                       </span>
                     )}
                     {(item.recipeTitle || item.recipe_title) && (
-                      <span className="text-[11px] text-emerald-600 dark:text-emerald-400 truncate">
+                      <span className="text-[11px] text-primary dark:text-primary truncate">
                         From: {item.recipeTitle || item.recipe_title}
                       </span>
                     )}
@@ -373,7 +373,7 @@ export default function ShoppingListPage() {
                 )}
                 <button
                   onClick={() => handleDelete(item.id)}
-                  className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                  className="p-1.5 text-slate-400 hover:text-danger rounded-lg hover:bg-danger/10 dark:hover:bg-danger/10 transition-colors"
                   title="Delete item"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -420,7 +420,7 @@ export default function ShoppingListPage() {
                   onClick={() => openKiryanaModal(l.id)}
                   className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-semibold border ${
                     kiryanaLang === l.id
-                      ? 'bg-emerald-600 border-emerald-600 text-white'
+                      ? 'bg-primary border-primary text-white'
                       : 'border-slate-200 dark:border-slate-700'
                   }`}
                 >

@@ -339,7 +339,7 @@ export default function B2BPortalPage() {
   if (loading) {
     return (
       <div className="py-16 flex flex-col items-center justify-center">
-        <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
         <p className="text-sm text-slate-500">Loading B2B Developer Portal...</p>
       </div>
     );
@@ -355,7 +355,7 @@ export default function B2BPortalPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <Building2 className="w-6 h-6 text-emerald-600" />
+            <Building2 className="w-6 h-6 text-primary" />
             B2B Business Portal
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -431,7 +431,7 @@ export default function B2BPortalPage() {
           <button
             type="submit"
             disabled={creatingOrg}
-            className="py-2.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-2"
+            className="py-2.5 px-5 rounded-xl bg-primary hover:bg-primary-dark text-white font-semibold text-sm flex items-center gap-2"
           >
             {creatingOrg ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
             Create Organization
@@ -499,7 +499,7 @@ export default function B2BPortalPage() {
               <h3 className="font-bold text-base">Getting Started with {org.name}</h3>
               <div className="space-y-2 text-xs">
                 <p className="font-semibold text-slate-700 dark:text-slate-300">1. Call the REST API (`/api/v1/recommend`):</p>
-                <pre className="p-4 rounded-xl bg-slate-950 text-emerald-300 overflow-x-auto text-[11px]">
+                <pre className="p-4 rounded-xl bg-slate-950 text-primary overflow-x-auto text-[11px]">
 {`curl -X POST ${originBase}/api/v1/recommend \\
   -H "Content-Type: application/json" \\
   -H "x-api-key: YOUR_API_KEY" \\
@@ -508,7 +508,7 @@ export default function B2BPortalPage() {
               </div>
               <div className="space-y-2 text-xs">
                 <p className="font-semibold text-slate-700 dark:text-slate-300">2. Paste the Embeddable Widget into your website:</p>
-                <pre className="p-4 rounded-xl bg-slate-950 text-indigo-300 overflow-x-auto text-[11px]">
+                <pre className="p-4 rounded-xl bg-slate-950 text-primary overflow-x-auto text-[11px]">
 {`<script src="${originBase}/widget.js" data-key="${org.widgetKey}"></script>`}
                 </pre>
               </div>
@@ -516,7 +516,7 @@ export default function B2BPortalPage() {
                 href="/docs"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold"
               >
                 Open Interactive Swagger UI (/docs) <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -527,7 +527,7 @@ export default function B2BPortalPage() {
           {activeTab === 'keys' && (
             <div className="space-y-4">
               {revealedKey && (
-                <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 space-y-2">
+                <div className="p-4 rounded-2xl bg-accent-soft dark:bg-accent-soft border border-amber-300 dark:border-amber-800 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-200">
                     <AlertTriangle className="w-4 h-4" />
                     Save this secret API key now — it will never be shown again!
@@ -542,7 +542,7 @@ export default function B2BPortalPage() {
                         setCopiedKey(true);
                         setTimeout(() => setCopiedKey(false), 2000);
                       }}
-                      className="p-2.5 rounded-xl bg-emerald-600 text-white"
+                      className="p-2.5 rounded-xl bg-primary text-white"
                     >
                       {copiedKey ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     </button>
@@ -561,7 +561,7 @@ export default function B2BPortalPage() {
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" /> Create Key
                 </button>
@@ -574,7 +574,7 @@ export default function B2BPortalPage() {
                       <div className="font-bold text-slate-900 dark:text-white">{k.name}</div>
                       <div className="font-mono text-slate-500 mt-0.5">
                         {k.keyPrefix} •{' '}
-                        <span className={k.status === 'active' ? 'text-emerald-600 font-semibold' : 'text-rose-500 font-semibold'}>
+                        <span className={k.status === 'active' ? 'text-primary font-semibold' : 'text-danger font-semibold'}>
                           {k.status}
                         </span>
                       </div>
@@ -589,7 +589,7 @@ export default function B2BPortalPage() {
                         </button>
                         <button
                           onClick={() => handleRevokeKey(k.id)}
-                          className="px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                          className="px-3 py-1.5 rounded-lg border border-danger dark:border-danger text-danger hover:bg-danger/10 dark:hover:bg-danger/10"
                         >
                           Revoke
                         </button>
@@ -646,7 +646,7 @@ export default function B2BPortalPage() {
                         <td className="p-3 font-mono">{log.endpoint}</td>
                         <td className="p-3 font-mono">{log.keyPrefix}</td>
                         <td className="p-3 font-bold">
-                          <span className={log.statusCode >= 400 ? 'text-rose-500' : 'text-emerald-600'}>
+                          <span className={log.statusCode >= 400 ? 'text-danger' : 'text-primary'}>
                             {log.statusCode}
                           </span>
                         </td>
@@ -691,14 +691,14 @@ export default function B2BPortalPage() {
                   </button>
                   <button
                     onClick={handleImportCatalog}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+                    className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold"
                   >
                     Import &amp; Generate Embeddings
                   </button>
                 </div>
 
                 {catalogPreview && (
-                  <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 text-xs space-y-1">
+                  <div className="p-3 rounded-xl bg-primary-soft/70 dark:bg-primary-soft/30 text-xs space-y-1">
                     <div className="font-bold">Preview ({catalogPreview.totalValid} valid items):</div>
                     {catalogPreview.preview.map((p, i) => (
                       <div key={i}>
@@ -720,7 +720,7 @@ export default function B2BPortalPage() {
                     </div>
                     <button
                       onClick={() => handleDeleteCatalogItem(item.id)}
-                      className="p-1.5 text-slate-400 hover:text-rose-600"
+                      className="p-1.5 text-slate-400 hover:text-danger"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -812,14 +812,14 @@ export default function B2BPortalPage() {
 
               <button
                 onClick={() => handleSaveSettings()}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+                className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold"
               >
                 Save Widget &amp; Domain Settings
               </button>
 
               <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
                 <div className="font-semibold mb-1">Public Widget Embed Code (Key: {org.widgetKey}):</div>
-                <pre className="p-3 rounded-xl bg-slate-950 text-emerald-300 overflow-x-auto text-[11px]">
+                <pre className="p-3 rounded-xl bg-slate-950 text-primary overflow-x-auto text-[11px]">
 {`<script src="${originBase}/widget.js" data-key="${org.widgetKey}"></script>`}
                 </pre>
               </div>
@@ -836,7 +836,7 @@ export default function B2BPortalPage() {
                     key={p.id}
                     className={`p-5 rounded-3xl border flex flex-col justify-between space-y-4 ${
                       isCurrent
-                        ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20'
+                        ? 'border-primary bg-primary-soft/40 dark:bg-primary-soft/20'
                         : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
                     }`}
                   >
@@ -852,7 +852,7 @@ export default function B2BPortalPage() {
                     <button
                       disabled={isCurrent}
                       onClick={() => handleSaveSettings({ planId: p.id })}
-                      className="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold disabled:opacity-50"
+                      className="w-full py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold disabled:opacity-50"
                     >
                       {isCurrent ? 'Current Plan' : `Switch to ${p.name}`}
                     </button>
@@ -884,7 +884,7 @@ export default function B2BPortalPage() {
                 </select>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+                  className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold"
                 >
                   Add Member
                 </button>
@@ -902,7 +902,7 @@ export default function B2BPortalPage() {
                     {m.role !== 'owner' && (
                       <button
                         onClick={() => handleRemoveMember(m.id)}
-                        className="p-1.5 text-slate-400 hover:text-rose-600"
+                        className="p-1.5 text-slate-400 hover:text-danger"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

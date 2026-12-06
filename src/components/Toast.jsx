@@ -19,15 +19,15 @@ export default function Toast({ message, type = 'success', onClose, duration = 3
   if (!message) return null;
 
   const icons = {
-    success: <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />,
-    error: <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />,
-    info: <Info className="w-4 h-4 text-indigo-500 shrink-0" />,
+    success: <CheckCircle2 className="w-4 h-4 text-success shrink-0" />,
+    error: <AlertCircle className="w-4 h-4 text-danger shrink-0" />,
+    info: <Info className="w-4 h-4 text-info shrink-0" />,
   };
 
   const bgStyles = {
-    success: 'bg-emerald-950/90 border-emerald-800 text-emerald-100',
-    error: 'bg-rose-950/90 border-rose-800 text-rose-100',
-    info: 'bg-slate-900/90 border-slate-700 text-white',
+    success: 'bg-card border-success/40 text-ink',
+    error: 'bg-card border-danger/40 text-ink',
+    info: 'bg-card border-info/40 text-ink',
   };
 
   return (

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { listAllRecipesFromDb } from '../models/recipeModel.js';
 import { recipeMatchesAllergies, recipeMatchesDietPreference } from '../rag/diet.js';
 import { computeRecipeCost } from '../rag/cost.js';
+import { getApprovedRecipeVideo } from '../rag/recipeVideos.js';
 import { generateText } from '../llm.js';
 
 const translateSchema = z.object({
@@ -47,10 +48,14 @@ export function createRecipesRouter({ getDb, requireAuth }) {
 
     const enriched = rows.map((r) => {
       const cost = computeRecipeCost(r.ingredients, { servings: r.servings || 4 });
+      const vid = getApprovedRecipeVideo(r.id);
       return {
         ...r,
         costLabel: cost.costLabel,
         perServingRs: cost.perServingRs,
+        videoId: vid?.videoId || null,
+        videoTitle: vid?.videoTitle || null,
+        channelName: vid?.channelName || null,
       };
     });
 
@@ -66,11 +71,15 @@ export function createRecipesRouter({ getDb, requireAuth }) {
       return res.status(404).json({ error: 'Recipe not found.' });
     }
     const cost = computeRecipeCost(match.ingredients, { servings: match.servings || 4 });
+    const vid = getApprovedRecipeVideo(match.id);
     return res.json({
       recipe: {
         ...match,
         costLabel: cost.costLabel,
         perServingRs: cost.perServingRs,
+        videoId: vid?.videoId || null,
+        videoTitle: vid?.videoTitle || null,
+        channelName: vid?.channelName || null,
       },
     });
   });

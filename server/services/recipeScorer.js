@@ -3,6 +3,7 @@ import { expandRomanUrduQuery } from '../rag/synonyms.js';
 import { maxMinutesFromPreference } from '../rag/recipes.js';
 import { computeRecipeCost } from '../rag/cost.js';
 import { getVerifiedRecipeImage } from '../rag/recipeImages.js';
+import { getApprovedRecipeVideo } from '../rag/recipeVideos.js';
 
 /**
  * Deterministic scoring function for grounded Pakistani recipe ranking.
@@ -211,6 +212,11 @@ export function buildLocalRecipeFallback(
         imageLicense: null,
         imageSource: 'placeholder',
         imageSourceUrl: null,
+      }),
+      ...(getApprovedRecipeVideo(r.id) || {
+        videoId: null,
+        videoTitle: null,
+        channelName: null,
       }),
     };
   });

@@ -59,7 +59,7 @@ export default function AdminPage() {
   if (loading) {
     return (
       <div className="py-16 flex flex-col items-center justify-center">
-        <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
         <p className="text-sm text-slate-500">Loading platform admin...</p>
       </div>
     );
@@ -70,7 +70,7 @@ export default function AdminPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <Shield className="w-6 h-6 text-rose-600" />
+            <Shield className="w-6 h-6 text-danger" />
             Platform Super-Admin
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -80,7 +80,7 @@ export default function AdminPage() {
 
         <a
           href="/api/admin/usage/export"
-          className="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-2 self-start sm:self-auto"
+          className="py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold flex items-center gap-2 self-start sm:self-auto"
         >
           <Download className="w-4 h-4" /> Export Usage CSV
         </a>
@@ -104,8 +104,8 @@ export default function AdminPage() {
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                         org.status === 'active'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                          : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                          ? 'bg-primary-soft text-primary-dark dark:bg-primary-soft dark:text-primary'
+                          : 'bg-danger/10 text-danger dark:bg-danger/10 dark:text-danger'
                       }`}
                     >
                       {org.status}
@@ -122,8 +122,8 @@ export default function AdminPage() {
                   onClick={() => toggleOrgStatus(org)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 self-start sm:self-auto ${
                     org.status === 'active'
-                      ? 'bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300'
-                      : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300'
+                      ? 'bg-danger/10 text-danger hover:bg-danger/10 dark:bg-danger/10 dark:text-danger'
+                      : 'bg-primary-soft text-primary-dark hover:bg-primary-soft dark:bg-primary-soft/40 dark:text-primary'
                   }`}
                 >
                   {org.status === 'active' ? (
@@ -156,7 +156,7 @@ export default function AdminPage() {
                         <button
                           onClick={() => toggleKeyStatus(k)}
                           className={`px-2 py-1 rounded text-[11px] font-semibold ${
-                            k.status === 'active' ? 'text-rose-600 hover:bg-rose-50' : 'text-emerald-600 hover:bg-emerald-50'
+                            k.status === 'active' ? 'text-danger hover:bg-danger/10' : 'text-primary hover:bg-primary-soft'
                           }`}
                         >
                           {k.status === 'active' ? 'Revoke' : 'Re-enable'}
@@ -204,7 +204,7 @@ export default function AdminPage() {
                     }}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold ${
                       st.enabled
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                        ? 'bg-primary-soft text-primary-dark dark:bg-primary-soft dark:text-primary'
                         : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
                     }`}
                   >

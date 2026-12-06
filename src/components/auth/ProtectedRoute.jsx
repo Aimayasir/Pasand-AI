@@ -10,7 +10,7 @@ export function ProtectedRoute({ children }) {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950">
-        <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
         <p className="text-sm font-medium text-slate-500 dark:text-slate-400">Loading your profile...</p>
       </div>
     );
@@ -35,7 +35,7 @@ export function PublicOnlyRoute({ children }) {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950">
-        <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
       </div>
     );
   }

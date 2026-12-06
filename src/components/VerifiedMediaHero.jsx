@@ -30,10 +30,10 @@ export function VerifiedMediaHero({
 
   const gradientClass =
     category === 'fashion'
-      ? 'from-indigo-500/15 via-violet-500/10 to-slate-200/40 dark:from-indigo-950/60 dark:via-violet-950/40 dark:to-slate-900'
+      ? 'from-primary/15 via-fashion/10 to-slate-200/40 dark:from-primary-soft/60 dark:via-fashion-soft/40 dark:to-slate-900'
       : category === 'travel'
-        ? 'from-teal-500/15 via-emerald-500/10 to-slate-200/40 dark:from-teal-950/60 dark:via-emerald-950/40 dark:to-slate-900'
-        : 'from-emerald-500/15 via-amber-500/10 to-slate-200/40 dark:from-emerald-950/60 dark:via-amber-950/40 dark:to-slate-900';
+        ? 'from-travel/15 via-primary/10 to-slate-200/40 dark:from-travel-soft/60 dark:via-primary-soft/40 dark:to-slate-900'
+        : 'from-primary/15 via-amber-500/10 to-slate-200/40 dark:from-primary-soft/60 dark:via-amber-950/40 dark:to-slate-900';
 
   const heightClass = compact ? 'h-36' : 'h-48 sm:h-56';
 
@@ -117,7 +117,7 @@ export function VerifiedMediaHero({
               }}
               className={`relative w-14 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
                 idx === activeIdx
-                  ? 'border-indigo-500 ring-2 ring-indigo-500/20'
+                  ? 'border-primary ring-2 ring-primary/20'
                   : 'border-slate-200 dark:border-slate-700 opacity-75 hover:opacity-100'
               }`}
               title={p.itemName || `Photo ${idx + 1}`}

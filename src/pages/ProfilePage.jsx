@@ -180,7 +180,7 @@ export default function ProfilePage() {
       {/* Header */}
       <div>
         <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-          <User className="w-6 h-6 text-emerald-600" />
+          <User className="w-6 h-6 text-primary" />
           Profile & Preferences
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -214,8 +214,8 @@ export default function ProfilePage() {
           onClick={() => setActiveTab('danger')}
           className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
             activeTab === 'danger'
-              ? 'bg-rose-500 text-white shadow-xs'
-              : 'text-rose-600 hover:text-rose-700'
+              ? 'bg-danger text-white shadow-xs'
+              : 'text-danger hover:text-danger'
           }`}
         >
           Danger Zone
@@ -227,7 +227,7 @@ export default function ProfilePage() {
         <form onSubmit={handleSavePreferences} className="space-y-6">
           {/* User Basic Info Card */}
           <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-xl shadow-md">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-primary to-travel text-white flex items-center justify-center font-bold text-xl shadow-md">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
             <div>
@@ -239,7 +239,7 @@ export default function ProfilePage() {
           {/* Food preferences */}
           <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
-              <UtensilsCrossed className="w-4 h-4 text-emerald-600" />
+              <UtensilsCrossed className="w-4 h-4 text-primary" />
               Food & Diet Rules
             </div>
 
@@ -305,7 +305,7 @@ export default function ProfilePage() {
                       onClick={() => toggleAllergy(item)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${
                         sel
-                          ? 'border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950 dark:text-rose-200'
+                          ? 'border-danger bg-danger/10 text-danger dark:bg-danger/10 dark:text-danger'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                       }`}
                     >
@@ -321,7 +321,7 @@ export default function ProfilePage() {
           {/* Fashion preferences */}
           <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
-              <Shirt className="w-4 h-4 text-indigo-600" />
+              <Shirt className="w-4 h-4 text-primary" />
               Fashion & Wardrobe
             </div>
 
@@ -341,7 +341,7 @@ export default function ProfilePage() {
                     onClick={() => setFashionGender(opt.value)}
                     className={`p-2.5 rounded-xl border text-xs font-medium text-center transition-all ${
                       fashionGender === opt.value
-                        ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 font-semibold'
+                        ? 'border-primary bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary font-semibold'
                         : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                     }`}
                   >
@@ -404,7 +404,7 @@ export default function ProfilePage() {
           {/* Travel preferences */}
           <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
-              <Compass className="w-4 h-4 text-teal-600" />
+              <Compass className="w-4 h-4 text-travel" />
               Travel Preferences
             </div>
 
@@ -507,7 +507,7 @@ export default function ProfilePage() {
                         }
                         className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${
                           checked
-                            ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
+                            ? 'border-primary bg-primary-soft text-primary-dark dark:bg-primary-soft dark:text-primary'
                             : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                         }`}
                       >
@@ -536,7 +536,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={savingPrefs}
-            className="py-2.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center gap-2"
+            className="py-2.5 px-6 rounded-xl bg-primary hover:bg-primary-dark text-white font-medium text-sm shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center gap-2"
           >
             {savingPrefs ? (
               <>
@@ -567,7 +567,7 @@ export default function ProfilePage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
 
@@ -581,7 +581,7 @@ export default function ProfilePage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
 
@@ -595,14 +595,14 @@ export default function ProfilePage() {
                 value={confirmNewPassword}
                 onChange={(e) => setConfirmNewPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
 
             <button
               type="submit"
               disabled={updatingPassword}
-              className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs sm:text-sm shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white font-medium text-xs sm:text-sm shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
             >
               {updatingPassword ? (
                 <>
@@ -623,13 +623,13 @@ export default function ProfilePage() {
       {/* TAB 3: DANGER ZONE */}
       {activeTab === 'danger' && (
         <form onSubmit={handleDeleteAccount} className="space-y-4 max-w-lg">
-          <div className="p-6 rounded-3xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 shadow-xs space-y-4">
-            <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-bold text-sm">
+          <div className="p-6 rounded-3xl bg-danger/10 dark:bg-danger/10 border border-danger dark:border-danger/50 shadow-xs space-y-4">
+            <div className="flex items-center gap-2 text-danger dark:text-danger font-bold text-sm">
               <AlertTriangle className="w-5 h-5 shrink-0" />
               Permanently Delete Account
             </div>
 
-            <p className="text-xs text-rose-800 dark:text-rose-300 leading-relaxed">
+            <p className="text-xs text-danger dark:text-danger leading-relaxed">
               This action is permanent and irreversible. Your account credentials, taste profile, saved favorites, feedback, and history logs will be removed immediately.
             </p>
 
@@ -643,7 +643,7 @@ export default function ProfilePage() {
                 value={deletePassword}
                 onChange={(e) => setDeletePassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-danger/20"
               />
             </div>
 
@@ -657,14 +657,14 @@ export default function ProfilePage() {
                 value={deleteConfirmText}
                 onChange={(e) => setDeleteConfirmText(e.target.value)}
                 placeholder="DELETE"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-rose-500/20"
+                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-danger/20"
               />
             </div>
 
             <button
               type="submit"
               disabled={deletingAccount || deleteConfirmText !== 'DELETE'}
-              className="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-rose-600/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-xl bg-danger hover:bg-danger text-white font-semibold text-xs sm:text-sm shadow-md shadow-danger/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
             >
               {deletingAccount ? (
                 <>

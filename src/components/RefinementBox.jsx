@@ -60,7 +60,7 @@ export default function RefinementBox({
             type="button"
             disabled={isRefining}
             onClick={() => handlePillClick(pill)}
-            className="text-sm font-semibold px-3 py-1.5 rounded-full bg-violet/10 text-ink hover:bg-lime disabled:opacity-40"
+            className="text-sm font-semibold px-3 py-1.5 rounded-full bg-violet/10 text-ink hover:bg-primary-soft disabled:opacity-40"
           >
             {pill}
           </button>

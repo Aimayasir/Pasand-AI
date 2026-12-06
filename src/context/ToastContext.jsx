@@ -41,20 +41,20 @@ export function ToastProvider({ children }) {
             role="alert"
             className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-lg border transition-all duration-200 animate-slide-up text-sm font-medium ${
               toast.type === 'success'
-                ? 'bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-100 dark:border-emerald-800'
+                ? 'bg-primary-soft text-primary-dark border-primary dark:bg-primary-soft dark:text-primary-soft dark:border-primary-dark'
                 : toast.type === 'error'
-                ? 'bg-rose-50 text-rose-900 border-rose-200 dark:bg-rose-950 dark:text-rose-100 dark:border-rose-800'
+                ? 'bg-danger/10 text-danger border-danger dark:bg-danger/10 dark:text-danger dark:border-danger'
                 : 'bg-white text-slate-900 border-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700'
             }`}
           >
             {toast.type === 'success' && (
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-primary dark:text-primary shrink-0 mt-0.5" />
             )}
             {toast.type === 'error' && (
-              <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-danger dark:text-danger shrink-0 mt-0.5" />
             )}
             {toast.type === 'info' && (
-              <Info className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+              <Info className="w-5 h-5 text-primary dark:text-primary shrink-0 mt-0.5" />
             )}
             <div className="flex-1 leading-snug">{toast.message}</div>
             <button

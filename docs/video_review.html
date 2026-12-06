@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pasand AI — Recipe Video Candidate Review</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #FFFBF5; color: #1F2937; }
+    header { position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #EADFD0; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    button { cursor: pointer; border-radius: 10px; border: 1px solid #EADFD0; padding: 8px 14px; font-weight: 600; background: #fff; color: #1F2937; }
+    button.export { background: #0B6E4F; border-color: #0B6E4F; color: #fff; }
+    main { max-width: 1200px; margin: 24px auto; padding: 0 20px 60px; display: grid; gap: 20px; }
+    .card { background: #fff; border: 1px solid #EADFD0; border-radius: 16px; padding: 18px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .candidates { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .cand { border: 2px solid #EADFD0; border-radius: 12px; overflow: hidden; cursor: pointer; background: #FFFBF5; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .cand.selected { border-color: #0B6E4F; box-shadow: 0 0 0 3px rgba(11,110,79,0.18); }
+    .cand img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; background: #e2e8f0; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #FEF3C7; color: #1F2937; }
+    .none-btn.selected { background: #BE123C; border-color: #BE123C; color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>Pasand AI — Recipe Video Review</strong>
+      <div id="stats" style="font-size:12px;color:#6B7280;">Loading data/recipe_video_candidates.json...</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <label style="font-size:12px;">Load JSON: <input type="file" accept=".json" onchange="loadManual(event)" /></label>
+      <button class="export" onclick="exportChoices()">Export recipe_video_choices.json</button>
+    </div>
+  </header>
+  <main id="list"></main>
+
+  <script>
+    let candidatesData = {};
+    const choices = {};
+
+    async function loadDefault() {
+      try {
+        const res = await fetch('../data/recipe_video_candidates.json');
+        if (res.ok) candidatesData = await res.json();
+      } catch {}
+      render();
+    }
+
+    function loadManual(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { candidatesData = JSON.parse(String(r.result || '{}')); render(); };
+      r.readAsText(f);
+    }
+
+    function pick(id, val) {
+      choices[id] = { choiceIndex: val };
+      render();
+    }
+
+    function previewEmbed(btn, videoId) {
+      const box = btn.parentElement;
+      box.innerHTML = `<iframe width="100%" height="160" src="https://www.youtube-nocookie.com/embed/${videoId}" title="Preview" frameborder="0" allowfullscreen style="border-radius:8px;"></iframe>`;
+    }
+
+    function fmtDur(sec) {
+      if (!sec) return 'N/A';
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function exportChoices() {
+      const blob = new Blob([JSON.stringify(choices, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'recipe_video_choices.json';
+      a.click();
+    }
+
+    function render() {
+      const entries = Object.values(candidatesData || {});
+      document.getElementById('stats').textContent = entries.length
+        ? `${entries.length} recipes · ${Object.keys(choices).length} reviewed`
+        : 'Run `npm run fetch:recipe-videos` or load data/recipe_video_candidates.json.';
+
+      document.getElementById('list').innerHTML = entries.map(item => {
+        const cur = choices[item.id]?.choiceIndex;
+        const candsHtml = (item.candidates || []).map((c, idx) => `
+          <div class="cand ${cur === idx ? 'selected' : ''}" onclick="pick('${item.id}', ${idx})">
+            <div>
+              <img src="${c.thumbnailUrl}" alt="${c.videoTitle}" loading="lazy" />
+              <button type="button" onclick="event.stopPropagation(); previewEmbed(this, '${c.videoId}')" style="margin-top:6px;width:100%;font-size:11px;">Preview Embed</button>
+            </div>
+            <div style="font-size:13px;font-weight:700;">${c.videoTitle}</div>
+            <div style="font-size:12px;color:#6B7280;">${c.channelName} · ${fmtDur(c.durationSeconds)} ${c.preferred ? '<span class="badge">Preferred</span>' : ''}</div>
+          </div>
+        `).join('');
+
+        return `
+          <section class="card">
+            <div class="card-head">
+              <div><strong>${item.name}</strong> <span class="badge">${item.id}</span></div>
+              <button class="none-btn ${cur === 'none' ? 'selected' : ''}" onclick="pick('${item.id}', 'none')">None</button>
+            </div>
+            <div class="candidates">${candsHtml || '<div style="font-size:12px;color:#6B7280;">No candidates fetched yet.</div>'}</div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    loadDefault();
+  </script>
+</body>
+</html>

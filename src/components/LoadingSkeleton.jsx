@@ -49,24 +49,24 @@ export default function LoadingSkeleton({ _category = 'recommendations', retryMe
 
               {/* Title skeleton */}
               <div className="h-6 w-3/4 bg-line rounded-lg mb-3" />
-              <div className="h-4 w-full bg-[#ebe4d8] rounded-lg mb-2" />
-              <div className="h-4 w-5/6 bg-[#ebe4d8] rounded-lg mb-4" />
+              <div className="h-4 w-full bg-line/70 rounded-lg mb-2" />
+              <div className="h-4 w-5/6 bg-line/70 rounded-lg mb-4" />
 
               {/* Details pills */}
               <div className="space-y-2 mb-4">
                 <div className="h-3 w-28 bg-line rounded-md mb-2" />
                 <div className="flex flex-wrap gap-2">
-                  <div className="h-6 w-24 bg-[#ebe4d8] rounded-lg" />
-                  <div className="h-6 w-20 bg-[#ebe4d8] rounded-lg" />
+                  <div className="h-6 w-24 bg-line/70 rounded-lg" />
+                  <div className="h-6 w-20 bg-line/70 rounded-lg" />
                   <div className="h-6 w-28 bg-[#ebe4d8] rounded-lg" />
                 </div>
               </div>
 
               {/* Tips skeleton */}
-              <div className="p-3 bg-amber-50/40 rounded-xl space-y-2">
+              <div className="p-3 bg-accent-soft rounded-xl space-y-2">
                 <div className="h-3 w-24 bg-amber-200/60 rounded" />
-                <div className="h-3 w-full bg-amber-100/60 rounded" />
-                <div className="h-3 w-4/5 bg-amber-100/60 rounded" />
+                <div className="h-3 w-full bg-accent-soft rounded" />
+                <div className="h-3 w-4/5 bg-accent-soft rounded" />
               </div>
             </div>
 

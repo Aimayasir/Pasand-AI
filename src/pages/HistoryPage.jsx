@@ -99,7 +99,7 @@ export default function HistoryPage() {
       {/* History Items Feed */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center">
-          <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
+          <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
           <p className="text-sm font-medium text-slate-500">Loading your history log...</p>
         </div>
       ) : filtered.length > 0 ? (
@@ -111,17 +111,17 @@ export default function HistoryPage() {
             >
               <div className="flex items-start gap-3 min-w-0">
                 {item.category === 'recipes' && (
-                  <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400 shrink-0">
+                  <div className="p-2.5 rounded-xl bg-primary-soft text-primary dark:bg-primary-soft dark:text-primary shrink-0">
                     <UtensilsCrossed className="w-4 h-4" />
                   </div>
                 )}
                 {item.category === 'fashion' && (
-                  <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400 shrink-0">
+                  <div className="p-2.5 rounded-xl bg-primary-soft text-primary dark:bg-primary-soft dark:text-primary shrink-0">
                     <Shirt className="w-4 h-4" />
                   </div>
                 )}
                 {item.category === 'travel' && (
-                  <div className="p-2.5 rounded-xl bg-teal-50 text-teal-600 dark:bg-teal-950 dark:text-teal-400 shrink-0">
+                  <div className="p-2.5 rounded-xl bg-travel-soft text-travel dark:bg-travel-soft dark:text-travel shrink-0">
                     <Compass className="w-4 h-4" />
                   </div>
                 )}
@@ -140,7 +140,7 @@ export default function HistoryPage() {
                       {item.category}
                     </span>
                     {item.category === 'fashion' && (item.preferences?.fashionGender || item.recommendations?.[0]?.gender) && (
-                      <span className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 text-[10px] font-semibold">
+                      <span className="px-1.5 py-0.5 rounded bg-primary-soft text-primary-dark dark:bg-primary-soft dark:text-primary text-[10px] font-semibold">
                         {(() => {
                           const g = item.preferences?.fashionGender || item.recommendations?.[0]?.gender;
                           return g === 'female' ? 'Women · خواتین' : g === 'male' ? 'Men · مرد' : 'Both · دونوں';
@@ -162,7 +162,7 @@ export default function HistoryPage() {
                       const rid = rec.sourceRecipeId || rec.id || rec.title;
                       navigate(`/cook/${encodeURIComponent(rid)}`, { state: { recipe: rec } });
                     }}
-                    className="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                    className="py-2 px-3 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
                   >
                     <Play className="w-3.5 h-3.5" />
                     Start Cooking

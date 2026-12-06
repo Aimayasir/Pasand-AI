@@ -226,3 +226,19 @@ Pasand AI's Shopping List connects ingredients to Pakistani grocery stores and l
 - **Kiryana WhatsApp Order**: Save your local shop's name and WhatsApp number in Profile & Settings, then preview/edit a formatted order in English, Roman Urdu, or Urdu before opening `wa.me`.
 - **Privacy & Affiliates**: Affiliate templates are empty/disabled by default (disclosed when active), and users can opt out of hashed outbound click analytics (`outbound_clicks`) in Settings.
 - **Super-Admin Config**: Super-admins can enable/disable stores and update URL templates in `/admin`.
+
+---
+
+## 🎬 Recipe videos
+
+Pasand AI never lets Gemini invent YouTube URLs or video IDs. All verified video embeds use `youtube-nocookie.com/embed/<videoId>` from `data/recipe_videos.json`:
+
+1. **Setup**: Add `YOUTUBE_API_KEY` to `server/.env` (optional; if omitted, fetch/check scripts skip gracefully and cards fall back to `"Search on YouTube"`).
+2. **Preferred Channels**: Customize `data/preferred_channels.json` to rank Pakistani cooking channels first.
+3. **Fetch Candidates in Batches**:
+   ```bash
+   npm run fetch:recipe-videos -- --limit 20 --offset 0
+   ```
+4. **Review & Apply**: Open `docs/video_review.html`, choose candidates, export `data/recipe_video_choices.json`, and run `npm run apply:recipe-videos`.
+5. **Health Check**: Run `npm run check:recipe-videos` to re-verify approved videos (`videos.list`, 1 quota unit per 50 IDs) and flag removed/non-embeddable videos as `needs_review`.
+6. **Quota Note**: YouTube Data API v3 projects start with a default daily quota (check Google's current YouTube Data API quota documentation; `search.list` costs 100 units per call while `videos.list` costs 1 unit per call). Always use `--limit` and `--offset` to stay within your daily allowance.

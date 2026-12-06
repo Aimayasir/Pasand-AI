@@ -28,6 +28,7 @@ import {
 } from './schemas.js';
 import { isCuisineOutOfDataset, retrieveRecipes } from './rag/recipes.js';
 import { attachVerifiedRecipeImages } from './rag/recipeImages.js';
+import { attachVerifiedRecipeVideos } from './rag/recipeVideos.js';
 import {
   attachVerifiedFashionPhotos,
   buildFashionCardFromCatalogItem,
@@ -305,7 +306,7 @@ function applyRecipeCosts(recommendations, { rag = false } = {}) {
       estimatedCost: cost.costLabel,
     };
   });
-  return attachVerifiedRecipeImages(withCosts);
+  return attachVerifiedRecipeVideos(attachVerifiedRecipeImages(withCosts));
 }
 
 export async function generateValidatedRecommendations(

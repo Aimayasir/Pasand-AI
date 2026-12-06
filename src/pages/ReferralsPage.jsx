@@ -35,7 +35,7 @@ export default function ReferralsPage() {
     <div className="space-y-6 pb-12 max-w-4xl">
       <div>
         <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-          <Gift className="w-6 h-6 text-emerald-600" />
+          <Gift className="w-6 h-6 text-primary" />
           Invite Friends & Earn Premium
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -45,14 +45,14 @@ export default function ReferralsPage() {
 
       {loading ? (
         <div className="py-16 flex justify-center">
-          <Loader2 className="w-7 h-7 text-emerald-600 animate-spin" />
+          <Loader2 className="w-7 h-7 text-primary animate-spin" />
         </div>
       ) : (
         <>
           {/* Referral Link Card */}
-          <div className="p-6 rounded-3xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-lg space-y-4">
+          <div className="p-6 rounded-3xl bg-gradient-to-br from-primary to-travel text-white shadow-lg space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-100">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary-soft">
                 Your Referral Code
               </span>
               <span className="px-3 py-1 rounded-full bg-white/20 font-mono font-bold text-sm">
@@ -71,7 +71,7 @@ export default function ReferralsPage() {
               <button
                 type="button"
                 onClick={copyLink}
-                className="px-4 py-2.5 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl bg-white text-primary-dark hover:bg-primary-soft font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5"
               >
                 <Copy className="w-4 h-4" />
                 Copy Link
@@ -92,7 +92,7 @@ export default function ReferralsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <Users className="w-4 h-4 text-indigo-500" />
+                <Users className="w-4 h-4 text-primary" />
                 Friends Invited
               </div>
               <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
@@ -101,7 +101,7 @@ export default function ReferralsPage() {
             </div>
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                <CheckCircle2 className="w-4 h-4 text-primary" />
                 Qualified
               </div>
               <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
@@ -110,7 +110,7 @@ export default function ReferralsPage() {
             </div>
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <Award className="w-4 h-4 text-amber-500" />
+                <Award className="w-4 h-4 text-warning" />
                 Premium Days Earned
               </div>
               <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
@@ -125,11 +125,11 @@ export default function ReferralsPage() {
               <span className="text-slate-700 dark:text-slate-200">
                 Reward Progress ({rewarded} / {maxRewards} referrals rewarded)
               </span>
-              <span className="text-emerald-600">{pct}%</span>
+              <span className="text-primary">{pct}%</span>
             </div>
             <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <div
-                className="h-full bg-emerald-500 rounded-full transition-all"
+                className="h-full bg-primary rounded-full transition-all"
                 style={{ width: `${pct}%` }}
               />
             </div>

@@ -82,14 +82,14 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <Link to="/" className="flex items-center justify-center gap-2.5 mb-2">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white font-bold shadow-lg shadow-emerald-500/20 text-lg">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-travel flex items-center justify-center text-white font-bold shadow-lg shadow-emerald-500/20 text-lg">
             AI
           </div>
           <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Pasand <span className="text-emerald-600 dark:text-emerald-400">AI</span>
+            Pasand <span className="text-primary dark:text-primary">AI</span>
           </span>
         </Link>
-        <p className="text-center text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-2">
+        <p className="text-center text-xs font-medium text-primary dark:text-primary mb-2">
           Aap ki pasand, AI ki samajh.
         </p>
         <h2 className="text-center text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -99,7 +99,7 @@ export default function ForgotPasswordPage() {
           Remember your password?{' '}
           <Link
             to="/login"
-            className="font-semibold text-emerald-600 hover:text-emerald-500 dark:text-emerald-400"
+            className="font-semibold text-primary hover:text-primary dark:text-primary"
           >
             Sign in
           </Link>
@@ -109,8 +109,8 @@ export default function ForgotPasswordPage() {
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
         <div className="bg-white dark:bg-slate-900 py-8 px-6 sm:px-10 shadow-xl shadow-slate-200/50 dark:shadow-none rounded-2xl border border-slate-200/80 dark:border-slate-800">
           {errorMessage && (
-            <div className="mb-6 p-4 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 flex items-start gap-3 text-sm text-rose-800 dark:text-rose-300">
-              <AlertCircle className="w-5 h-5 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
+            <div className="mb-6 p-4 rounded-xl bg-danger/10 dark:bg-danger/10 border border-danger dark:border-danger flex items-start gap-3 text-sm text-danger dark:text-danger">
+              <AlertCircle className="w-5 h-5 shrink-0 text-danger dark:text-danger mt-0.5" />
               <div>{errorMessage}</div>
             </div>
           )}
@@ -139,7 +139,7 @@ export default function ForgotPasswordPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm"
+                    className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
                   />
                 </div>
               </div>
@@ -148,7 +148,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 px-4 rounded-xl text-white font-medium bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-md shadow-emerald-600/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 text-sm"
+                  className="w-full py-2.5 px-4 rounded-xl text-white font-medium bg-primary hover:bg-primary-dark active:bg-primary-dark shadow-md shadow-emerald-600/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 text-sm"
                 >
                   {loading ? (
                     <>
@@ -164,7 +164,7 @@ export default function ForgotPasswordPage() {
           ) : (
             <form className="space-y-4" onSubmit={handleResetPassword} noValidate>
               {mockTokenNotice && (
-                <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300">
+                <div className="p-3.5 rounded-xl bg-accent-soft dark:bg-accent-soft border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300">
                   <span className="font-bold">Development Mode:</span> Token generated and auto-filled below!
                 </div>
               )}
@@ -187,7 +187,7 @@ export default function ForgotPasswordPage() {
                     value={token}
                     onChange={(e) => setToken(e.target.value)}
                     placeholder="Paste your reset token"
-                    className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-xs font-mono"
+                    className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-xs font-mono"
                   />
                 </div>
               </div>
@@ -210,7 +210,7 @@ export default function ForgotPasswordPage() {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm"
+                    className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
                   />
                   <button
                     type="button"
@@ -240,7 +240,7 @@ export default function ForgotPasswordPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm"
+                    className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
                   />
                 </div>
               </div>
@@ -256,7 +256,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 py-2.5 px-4 rounded-xl text-white font-medium bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-md shadow-emerald-600/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 text-sm"
+                  className="flex-1 py-2.5 px-4 rounded-xl text-white font-medium bg-primary hover:bg-primary-dark active:bg-primary-dark shadow-md shadow-emerald-600/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 text-sm"
                 >
                   {loading ? (
                     <>

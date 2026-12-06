@@ -1825,6 +1825,50 @@ async function runTests() {
 
   console.log('✓ Phase 20 Grocery Store Links, Pack-Size Rounding, Kiryana WhatsApp & Opt-Out passed.');
 
+  console.log('\n[Test 21] Verifying Recipe YouTube Videos, Grounding & Search URL Encoding...');
+  const { attachVerifiedRecipeVideos, loadRecipeVideos } = await import('./server/rag/recipeVideos.js');
+  const { buildYoutubeSearchUrl } = await import('./src/utils/youtubeHelpers.js');
+  const { parseIso8601Duration } = await import('./scripts/fetch-recipe-videos.js');
+
+  const videosMap = loadRecipeVideos(true);
+  assert(Object.keys(videosMap).length >= 115, 'recipe_videos.json must cover all recipes');
+  const validStatuses = new Set(['needs_review', 'approved', 'rejected']);
+  for (const [id, v] of Object.entries(videosMap)) {
+    assert(validStatuses.has(v.status), `Invalid status for ${id}: ${v.status}`);
+    if (v.status === 'approved') {
+      assert(typeof v.videoId === 'string' && v.videoId.length > 0, `Approved recipe ${id} must have videoId`);
+    }
+  }
+
+  const videoOut = attachVerifiedRecipeVideos([
+    {
+      title: 'Biryani',
+      sourceRecipeId: 'chicken-biryani-001',
+      videoId: 'FAKE_AI_ID',
+      videoUrl: 'https://evil.example.com/v.mp4',
+      youtubeUrl: 'https://youtube.com/watch?v=FAKE',
+    },
+    {
+      title: 'Unknown Dish',
+      sourceRecipeId: 'unknown-recipe-id-xyz',
+      videoId: 'FAKE2',
+    },
+  ]);
+  assert(videoOut[0].videoId !== 'FAKE_AI_ID' && !videoOut[0].videoUrl && !videoOut[0].youtubeUrl, 'Model-invented video fields must be stripped');
+  assert(videoOut[1].videoId === null, 'Unknown recipeId must yield videoId=null');
+
+  const urduSearch = buildYoutubeSearchUrl('چکن بریانی & کڑاہی');
+  assert(
+    urduSearch.startsWith('https://www.youtube.com/results?search_query=') &&
+      urduSearch.includes(encodeURIComponent('چکن بریانی & کڑاہی recipe')),
+    'YouTube search URL must properly encode Urdu and special characters'
+  );
+
+  assert(parseIso8601Duration('PT12M34S') === 754, 'Duration PT12M34S should be 754s');
+  assert(parseIso8601Duration('PT1H5M') === 3900, 'Duration PT1H5M should be 3900s');
+
+  console.log('✓ Phase 21 Recipe YouTube Videos, Grounding & Search URL Encoding passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

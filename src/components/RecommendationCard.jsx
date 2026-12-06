@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ChevronDown, Trash2 } from 'lucide-react';
+import { ChevronDown, Trash2, Video } from 'lucide-react';
 import { toLines } from '../utils/recommendations';
 import { VerifiedMediaHero } from './VerifiedMediaHero';
+import { RecipeVideoModal } from './RecipeVideoModal';
+import { buildYoutubeSearchUrl } from '../utils/youtubeHelpers';
 
 function ExpandedContent({ item, category }) {
   const hasIngredients = Array.isArray(item?.ingredients) && item.ingredients.length > 0;
@@ -166,8 +168,9 @@ export default function RecommendationCard({
   isSavedView = false,
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
   const tone = category === 'recipes'
-    ? 'bg-lime'
+    ? 'bg-primary-soft'
     : category === 'fashion'
       ? 'bg-accent'
       : 'bg-cyan';
@@ -206,7 +209,7 @@ export default function RecommendationCard({
               {label}
             </span>
             {isAiDrafted && (
-              <span className="rounded-full bg-amber-100 text-amber-900 px-2.5 py-0.5 text-[11px] font-semibold">
+              <span className="rounded-full bg-accent-soft text-amber-900 px-2.5 py-0.5 text-[11px] font-semibold">
                 AI-drafted, unverified
               </span>
             )}
@@ -292,10 +295,42 @@ export default function RecommendationCard({
         </button>
 
         {isExpanded && (
-          <div className="mt-4 border-t border-line pt-4">
+          <div className="mt-4 border-t border-line pt-4 space-y-3">
+            {category === 'recipes' && (
+              <div>
+                {item.videoId ? (
+                  <button
+                    type="button"
+                    onClick={() => setVideoOpen(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-line hover:bg-primary-soft text-xs font-semibold text-ink"
+                  >
+                    <Video className="w-3.5 h-3.5 text-danger" />
+                    Watch video
+                  </button>
+                ) : (
+                  <a
+                    href={buildYoutubeSearchUrl(item.title || '')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-line hover:bg-primary-soft text-xs font-semibold text-ink"
+                  >
+                    <Video className="w-3.5 h-3.5 text-danger" />
+                    Search on YouTube <span className="text-[10px] text-mute">(Video search)</span>
+                  </a>
+                )}
+              </div>
+            )}
             <ExpandedContent item={item} category={category} />
           </div>
         )}
+        <RecipeVideoModal
+          open={videoOpen}
+          onClose={() => setVideoOpen(false)}
+          recipeTitle={item.title || 'Recipe'}
+          videoId={item.videoId}
+          videoTitle={item.videoTitle}
+          channelName={item.channelName}
+        />
       </div>
 
       <div className="pt-5 mt-auto border-t border-line flex items-center justify-between gap-3 text-sm">
@@ -319,7 +354,7 @@ export default function RecommendationCard({
               <button
                 type="button"
                 onClick={() => onToggleLike && onToggleLike(item)}
-                className={`rounded-full px-3 py-1 text-xs font-bold ${isLiked ? 'bg-lime text-ink' : 'bg-violet/10 text-ink hover:bg-lime'}`}
+                className={`rounded-full px-3 py-1 text-xs font-bold ${isLiked ? 'bg-primary-soft text-ink' : 'bg-violet/10 text-ink hover:bg-primary-soft'}`}
               >
                 {isLiked ? 'Liked' : 'Like'}
               </button>

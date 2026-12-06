@@ -138,7 +138,7 @@ export function ShareCardModal({ open, onClose, category, title, item, facts = [
               onClick={() => setSize(s.id)}
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold border transition-colors ${
                 size === s.id
-                  ? 'bg-emerald-600 border-emerald-600 text-white'
+                  ? 'bg-primary border-primary text-white'
                   : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
               }`}
             >
@@ -149,7 +149,7 @@ export function ShareCardModal({ open, onClose, category, title, item, facts = [
 
         <div className="rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center min-h-[240px]">
           {loading || !previewUrl ? (
-            <Loader2 className="w-6 h-6 text-emerald-600 animate-spin" />
+            <Loader2 className="w-6 h-6 text-primary animate-spin" />
           ) : (
             <img
               src={previewUrl}
@@ -164,7 +164,7 @@ export function ShareCardModal({ open, onClose, category, title, item, facts = [
             <button
               type="button"
               onClick={handleNativeShare}
-              className="col-span-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2"
+              className="col-span-2 py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold flex items-center justify-center gap-2"
             >
               <Share2 className="w-4 h-4" />
               Share Image
@@ -198,7 +198,7 @@ export function ShareCardModal({ open, onClose, category, title, item, facts = [
           <button
             type="button"
             onClick={handleRevoke}
-            className="py-2 px-3 rounded-xl border border-rose-200 dark:border-rose-900 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold flex items-center justify-center gap-1.5"
+            className="py-2 px-3 rounded-xl border border-danger dark:border-danger text-danger hover:bg-danger/10 dark:hover:bg-danger/10 text-xs font-semibold flex items-center justify-center gap-1.5"
           >
             <Trash2 className="w-3.5 h-3.5" />
             Revoke link

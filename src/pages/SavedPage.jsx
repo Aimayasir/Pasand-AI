@@ -187,7 +187,7 @@ export default function SavedPage({ onSavedUpdated }) {
                   className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold transition ${
                     isActive
                       ? 'bg-ink text-white'
-                      : 'bg-white text-ink hover:bg-lime'
+                      : 'bg-white text-ink hover:bg-primary-soft'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />

@@ -2,6 +2,7 @@ import { scoreRecipeForUser } from './recipeScorer.js';
 import { computeRecipeCost, normalizeIngredientName, parseQuantity } from '../rag/cost.js';
 import { recipeMatchesAllergies, recipeMatchesDietPreference } from '../rag/diet.js';
 import { getVerifiedRecipeImage } from '../rag/recipeImages.js';
+import { getApprovedRecipeVideo } from '../rag/recipeVideos.js';
 
 export const DAYS_OF_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -236,11 +237,15 @@ export function pickSwapRecipe({
     .sort((a, b) => b.score - a.score);
 
   if (!ranked.length) return null;
+  const vid = getApprovedRecipeVideo(String(ranked[0].recipe.id));
   return {
     recipeId: String(ranked[0].recipe.id),
     recipeName: ranked[0].recipe.recipe_name,
     perServingCostRs: ranked[0].perServing,
     imageUrl: getVerifiedRecipeImage(String(ranked[0].recipe.id))?.imageUrl || null,
+    videoId: vid?.videoId || null,
+    videoTitle: vid?.videoTitle || null,
+    channelName: vid?.channelName || null,
   };
 }
 

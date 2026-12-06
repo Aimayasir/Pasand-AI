@@ -57,7 +57,7 @@ export default function FavoritesPage() {
       {/* Header */}
       <div>
         <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-          <Bookmark className="w-6 h-6 text-amber-500 fill-amber-500" />
+          <Bookmark className="w-6 h-6 text-warning fill-amber-500" />
           Saved Favorites
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -114,7 +114,7 @@ export default function FavoritesPage() {
       {/* Favorites List */}
       {loading ? (
         <div className="py-16 flex flex-col items-center justify-center">
-          <Loader2 className="w-8 h-8 text-amber-500 animate-spin mb-3" />
+          <Loader2 className="w-8 h-8 text-warning animate-spin mb-3" />
           <p className="text-sm font-medium text-slate-500">Loading your saved collection...</p>
         </div>
       ) : filtered.length > 0 ? (
@@ -145,17 +145,17 @@ export default function FavoritesPage() {
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <div className="flex items-center gap-2">
                       {fav.category === 'recipes' && (
-                        <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400">
+                        <div className="p-2 rounded-xl bg-primary-soft text-primary dark:bg-primary-soft dark:text-primary">
                           <UtensilsCrossed className="w-4 h-4" />
                         </div>
                       )}
                       {fav.category === 'fashion' && (
-                        <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
+                        <div className="p-2 rounded-xl bg-primary-soft text-primary dark:bg-primary-soft dark:text-primary">
                           <Shirt className="w-4 h-4" />
                         </div>
                       )}
                       {fav.category === 'travel' && (
-                        <div className="p-2 rounded-xl bg-teal-50 text-teal-600 dark:bg-teal-950 dark:text-teal-400">
+                        <div className="p-2 rounded-xl bg-travel-soft text-travel dark:bg-travel-soft dark:text-travel">
                           <Compass className="w-4 h-4" />
                         </div>
                       )}
@@ -177,7 +177,7 @@ export default function FavoritesPage() {
                             const rid = data.sourceRecipeId || data.id || fav.title;
                             navigate(`/cook/${encodeURIComponent(rid)}`, { state: { recipe: data } });
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold inline-flex items-center gap-1"
+                          className="px-2.5 py-1 rounded-lg bg-primary hover:bg-primary-dark text-white text-[11px] font-semibold inline-flex items-center gap-1"
                         >
                           <Play className="w-3 h-3" />
                           Cook
@@ -185,7 +185,7 @@ export default function FavoritesPage() {
                       )}
                       <button
                         onClick={() => handleDelete(fav.id, fav.title)}
-                        className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                        className="p-1.5 text-slate-400 hover:text-danger rounded-lg hover:bg-danger/10 dark:hover:bg-danger/10 transition-colors"
                         title="Remove favorite"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -202,7 +202,7 @@ export default function FavoritesPage() {
 
                 <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
                   {data.diet && (
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                    <span className="px-2 py-0.5 rounded-md bg-primary-soft text-primary-dark dark:bg-primary-soft dark:text-primary">
                       {data.diet}
                     </span>
                   )}
@@ -212,7 +212,7 @@ export default function FavoritesPage() {
                     </span>
                   )}
                   {data.occasion && (
-                    <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                    <span className="px-2 py-0.5 rounded-md bg-primary-soft text-primary-dark dark:bg-primary-soft dark:text-primary">
                       {data.occasion}
                     </span>
                   )}
@@ -222,7 +222,7 @@ export default function FavoritesPage() {
                     </span>
                   )}
                   {data.estimated_budget && (
-                    <span className="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300">
+                    <span className="px-2 py-0.5 rounded-md bg-travel-soft text-travel dark:bg-travel-soft dark:text-travel">
                       {data.estimated_budget}
                     </span>
                   )}

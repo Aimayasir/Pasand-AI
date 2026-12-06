@@ -21,7 +21,7 @@ import { PREFERENCE_OPTIONS } from '../utils/constants';
 const GENDER_BADGE = {
   female: { label: 'Women', ur: 'خواتین', cls: 'bg-pink-50 text-pink-800 dark:bg-pink-950/60 dark:text-pink-300' },
   male: { label: 'Men', ur: 'مرد', cls: 'bg-sky-50 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300' },
-  unisex: { label: 'Unisex', ur: 'دونوں', cls: 'bg-violet-50 text-violet-800 dark:bg-violet-950/60 dark:text-violet-300' },
+  unisex: { label: 'Unisex', ur: 'دونوں', cls: 'bg-fashion-soft text-fashion dark:bg-fashion-soft/60 dark:text-fashion' },
 };
 
 export default function FashionPage() {
@@ -172,7 +172,7 @@ export default function FashionPage() {
       {/* Header */}
       <div>
         <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-          <Shirt className="w-6 h-6 text-indigo-600" />
+          <Shirt className="w-6 h-6 text-fashion" />
           Pakistani Fashion & Wardrobe
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -198,7 +198,7 @@ export default function FashionPage() {
                 }}
                 className={`p-2.5 rounded-xl border text-xs font-medium text-center transition-all ${
                   fashionGender === opt.value
-                    ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 font-semibold shadow-xs'
+                    ? 'border-fashion bg-fashion-soft text-fashion dark:bg-fashion/60 dark:text-fashion font-semibold shadow-xs'
                     : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                 }`}
               >
@@ -217,7 +217,7 @@ export default function FashionPage() {
             <select
               value={occasion}
               onChange={(e) => setOccasion(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-fashion/20"
             >
               <option value="Festive & Wedding">Festive Mehndi / Barat / Walima</option>
               <option value="Casual Dinner">Casual Brunch / Dinner Outing</option>
@@ -234,7 +234,7 @@ export default function FashionPage() {
             <select
               value={weather}
               onChange={(e) => setWeather(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-fashion/20"
             >
               <option value="Summer">Hot / Humid Summer (Breathable Lawn/Cotton)</option>
               <option value="Mild / Pleasant">Mild / Pleasant (Spring/Autumn Silk/Jacquard)</option>
@@ -249,7 +249,7 @@ export default function FashionPage() {
             <select
               value={garmentFocus}
               onChange={(e) => setGarmentFocus(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-fashion/20"
             >
               <option value="">Any matching style</option>
               {(PREFERENCE_OPTIONS.fashion.garmentCategoriesByGender[fashionGender] || []).map((g) => (
@@ -265,7 +265,7 @@ export default function FashionPage() {
             <select
               value={sizeOverride}
               onChange={(e) => setSizeOverride(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-fashion/20"
             >
               {(PREFERENCE_OPTIONS.fashion.sizeByGender[fashionGender] || ['XS', 'S', 'M', 'L', 'XL', 'XXL']).map((sz) => (
                 <option key={sz} value={sz}>{sz}</option>
@@ -287,14 +287,14 @@ export default function FashionPage() {
                 ? 'E.g., Charcoal waistcoat over white kurta with Peshawari chappal'
                 : 'E.g., Emerald green and gold accents, cotton kurta or festive wear'
             }
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-fashion/20"
           />
         </div>
 
         <button
           onClick={handleGenerate}
           disabled={generating}
-          className="w-full sm:w-auto py-2.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium text-sm shadow-md shadow-indigo-600/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+          className="w-full sm:w-auto py-2.5 px-6 rounded-xl bg-fashion hover:bg-fashion active:bg-fashion text-white font-medium text-sm shadow-md shadow-fashion/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
         >
           {generating ? (
             <>
@@ -313,7 +313,7 @@ export default function FashionPage() {
       {/* Recommendations Output */}
       {generating ? (
         <div className="py-16 flex flex-col items-center justify-center">
-          <Loader2 className="w-8 h-8 text-indigo-600 animate-spin mb-3" />
+          <Loader2 className="w-8 h-8 text-fashion animate-spin mb-3" />
           <p className="text-sm font-medium text-slate-500">Styling Pakistani designer looks for you...</p>
         </div>
       ) : recommendations.length > 0 ? (
@@ -347,7 +347,7 @@ export default function FashionPage() {
                         );
                       })()}
                       {outfit.estimatedCostRs && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-fashion-soft text-fashion dark:bg-fashion/60 dark:text-fashion">
                           <Wallet className="w-3 h-3" />
                           Rs. {Number(outfit.estimatedCostRs).toLocaleString()}
                         </span>
@@ -374,7 +374,7 @@ export default function FashionPage() {
                           ],
                         })
                       }
-                      className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                      className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-fashion hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                       title="Share outfit card"
                       aria-label="Share outfit card"
                     >
@@ -384,7 +384,7 @@ export default function FashionPage() {
                       onClick={() => handleFeedback(outfit, 'like')}
                       className={`p-2 rounded-xl border transition-colors ${
                         feedback === 'like'
-                          ? 'bg-indigo-100 border-indigo-300 text-indigo-700 dark:bg-indigo-950 dark:border-indigo-700 dark:text-indigo-300'
+                          ? 'bg-fashion-soft border-fashion text-fashion dark:bg-fashion dark:border-fashion dark:text-fashion'
                           : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                       }`}
                       title="Like this outfit"
@@ -395,7 +395,7 @@ export default function FashionPage() {
                       onClick={() => handleFeedback(outfit, 'dislike')}
                       className={`p-2 rounded-xl border transition-colors ${
                         feedback === 'dislike'
-                          ? 'bg-rose-100 border-rose-300 text-rose-700 dark:bg-rose-950 dark:border-rose-700 dark:text-rose-300'
+                          ? 'bg-danger/10 border-danger text-danger dark:bg-danger/10 dark:border-danger dark:text-danger'
                           : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                       }`}
                       title="Dislike this outfit"
@@ -406,12 +406,12 @@ export default function FashionPage() {
                       onClick={() => toggleFavorite(outfit)}
                       className={`p-2 rounded-xl border transition-colors ${
                         isFav
-                          ? 'bg-amber-100 border-amber-300 text-amber-700 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-300'
+                          ? 'bg-accent-soft border-amber-300 text-amber-700 dark:bg-accent-soft dark:border-amber-700 dark:text-amber-300'
                           : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                       }`}
                       title={isFav ? 'Remove favorite' : 'Save to favorites'}
                     >
-                      <Bookmark className={`w-4 h-4 ${isFav ? 'fill-amber-500 text-amber-500' : ''}`} />
+                      <Bookmark className={`w-4 h-4 ${isFav ? 'fill-amber-500 text-warning' : ''}`} />
                     </button>
                   </div>
                 </div>
@@ -428,7 +428,7 @@ export default function FashionPage() {
                           key={pIdx}
                           className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60"
                         >
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-1">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-fashion dark:text-fashion block mb-1">
                             {typeof piece === 'string' ? `Piece ${pIdx + 1}` : piece.item || 'Piece'}
                           </span>
                           <p className="text-xs font-medium text-slate-800 dark:text-slate-200">
@@ -445,7 +445,7 @@ export default function FashionPage() {
                   {palette.length > 0 && (
                     <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                       <div className="flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                        <Palette className="w-3.5 h-3.5 text-indigo-500" />
+                        <Palette className="w-3.5 h-3.5 text-fashion" />
                         Color Palette
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -462,16 +462,16 @@ export default function FashionPage() {
                   )}
 
                   {shops.length > 0 && (
-                    <div className="p-3.5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-900 dark:text-indigo-200 mb-2">
-                        <ShoppingBag className="w-3.5 h-3.5 text-indigo-500" />
+                    <div className="p-3.5 rounded-2xl bg-fashion-soft/50 dark:bg-fashion/30 border border-fashion-soft dark:border-fashion/40">
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-fashion dark:text-fashion mb-2">
+                        <ShoppingBag className="w-3.5 h-3.5 text-fashion" />
                         Where to Shop
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {shops.map((shop, sIdx) => (
                           <span
                             key={sIdx}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/80 dark:bg-slate-800 text-indigo-800 dark:text-indigo-200 border border-indigo-200/50 dark:border-indigo-800/50"
+                            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/80 dark:bg-slate-800 text-fashion dark:text-fashion border border-fashion/50 dark:border-fashion/50"
                           >
                             {shop}
                           </span>

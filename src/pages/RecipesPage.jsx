@@ -19,11 +19,14 @@ import {
   ChevronUp,
   Play,
   Share2,
+  Video,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ShareCardModal } from '../components/ShareCardModal';
+import { RecipeVideoModal } from '../components/RecipeVideoModal';
+import { buildYoutubeSearchUrl } from '../utils/youtubeHelpers';
 import { scaleQuantityString } from '../utils/quantityScaler';
 
 export default function RecipesPage() {
@@ -50,7 +53,8 @@ export default function RecipesPage() {
   // Favorites & Feedback state
   const [favoritedTitles, setFavoritedTitles] = useState(new Set());
   const [feedbackMap, setFeedbackMap] = useState({});
-  const [shareTarget, setShareTarget] = useState(null); // title -> 'like' | 'dislike'
+  const [shareTarget, setShareTarget] = useState(null);
+  const [videoTarget, setVideoTarget] = useState(null); // title -> 'like' | 'dislike'
   const [addedIngredients, setAddedIngredients] = useState(new Set());
 
   // Serving counts state (recipeTitle -> count, default 4)
@@ -247,7 +251,7 @@ export default function RecipesPage() {
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-xl font-bold text-slate-900 dark:text-white">{title}</h3>
               {recipe.cuisine && (
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary">
                   {recipe.cuisine}
                 </span>
               )}
@@ -258,7 +262,7 @@ export default function RecipesPage() {
               </p>
             )}
             {whyText && (
-              <div className="mt-2 text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/40 p-2.5 rounded-xl border border-emerald-200/60 dark:border-emerald-800/40">
+              <div className="mt-2 text-xs font-medium text-primary-dark dark:text-primary bg-primary-soft/70 dark:bg-primary-soft/40 p-2.5 rounded-xl border border-primary/60 dark:border-primary-dark/40">
                 ✨ <strong>Why recommended:</strong> {whyText}
               </div>
             )}
@@ -272,12 +276,42 @@ export default function RecipesPage() {
                 const rid = recipe.sourceRecipeId || recipe.id || encodeURIComponent(title);
                 navigate(`/cook/${encodeURIComponent(rid)}`, { state: { recipe } });
               }}
-              className="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs transition-colors"
+              className="px-3 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs transition-colors"
               title="Open full-screen Cooking Mode"
             >
               <Play className="w-3.5 h-3.5" />
               Start Cooking
             </button>
+            {recipe.videoId ? (
+              <button
+                type="button"
+                onClick={() =>
+                  setVideoTarget({
+                    recipeTitle: title,
+                    videoId: recipe.videoId,
+                    videoTitle: recipe.videoTitle,
+                    channelName: recipe.channelName,
+                  })
+                }
+                className="px-2.5 py-2 rounded-xl border border-line hover:bg-primary-soft text-ink text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                title="Watch verified recipe video"
+              >
+                <Video className="w-3.5 h-3.5 text-danger" />
+                Watch video
+              </button>
+            ) : (
+              <a
+                href={buildYoutubeSearchUrl(title)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-2 rounded-xl border border-line hover:bg-primary-soft text-ink text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                title="Video search on YouTube"
+              >
+                <Video className="w-3.5 h-3.5 text-danger" />
+                <span>Search on YouTube</span>
+                <span className="text-[10px] text-mute">(Video search)</span>
+              </a>
+            )}
             <button
               type="button"
               onClick={() =>
@@ -291,7 +325,7 @@ export default function RecipesPage() {
                   ],
                 })
               }
-              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-emerald-600 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-primary hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               title="Share recipe card"
               aria-label="Share recipe card"
             >
@@ -301,7 +335,7 @@ export default function RecipesPage() {
               onClick={() => handleFeedback(recipe, 'like')}
               className={`p-2 rounded-xl border transition-colors ${
                 feedback === 'like'
-                  ? 'bg-emerald-100 border-emerald-300 text-emerald-700 dark:bg-emerald-950 dark:border-emerald-700 dark:text-emerald-300'
+                  ? 'bg-primary-soft border-primary text-primary-dark dark:bg-primary-soft dark:border-primary-dark dark:text-primary'
                   : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
               }`}
               title="Like this dish"
@@ -312,7 +346,7 @@ export default function RecipesPage() {
               onClick={() => handleFeedback(recipe, 'dislike')}
               className={`p-2 rounded-xl border transition-colors ${
                 feedback === 'dislike'
-                  ? 'bg-rose-100 border-rose-300 text-rose-700 dark:bg-rose-950 dark:border-rose-700 dark:text-rose-300'
+                  ? 'bg-danger/10 border-danger text-danger dark:bg-danger/10 dark:border-danger dark:text-danger'
                   : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
               }`}
               title="Dislike this dish"
@@ -323,12 +357,12 @@ export default function RecipesPage() {
               onClick={() => toggleFavorite(recipe)}
               className={`p-2 rounded-xl border transition-colors ${
                 isFav
-                  ? 'bg-amber-100 border-amber-300 text-amber-700 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-300'
+                  ? 'bg-accent-soft border-amber-300 text-amber-700 dark:bg-accent-soft dark:border-amber-700 dark:text-amber-300'
                   : 'border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
               }`}
               title={isFav ? 'Remove favorite' : 'Save to favorites'}
             >
-              <Bookmark className={`w-4 h-4 ${isFav ? 'fill-amber-500 text-amber-500' : ''}`} />
+              <Bookmark className={`w-4 h-4 ${isFav ? 'fill-amber-500 text-warning' : ''}`} />
             </button>
           </div>
         </div>
@@ -337,7 +371,7 @@ export default function RecipesPage() {
         <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400">
           {timeLabel && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">
-              <Clock className="w-3.5 h-3.5 text-amber-500" />
+              <Clock className="w-3.5 h-3.5 text-warning" />
               {timeLabel}
             </span>
           )}
@@ -347,13 +381,13 @@ export default function RecipesPage() {
             </span>
           )}
           {recipe.diet && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-soft dark:bg-primary-soft/50 text-primary-dark dark:text-primary">
               {recipe.diet}
             </span>
           )}
           {recipe.spiceLevel && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300">
-              <Flame className="w-3.5 h-3.5 text-rose-500" />
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-danger/10 dark:bg-danger/10 text-danger dark:text-danger">
+              <Flame className="w-3.5 h-3.5 text-danger" />
               {recipe.spiceLevel} Spice
             </span>
           )}
@@ -363,7 +397,7 @@ export default function RecipesPage() {
             </span>
           )}
           {recipe.costLabel && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-accent-soft dark:bg-accent-soft text-amber-700 dark:text-amber-300">
               {recipe.costLabel}
             </span>
           )}
@@ -372,7 +406,7 @@ export default function RecipesPage() {
         {/* Serving Scaler */}
         <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
           <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-            Servings Scaler: <span className="text-emerald-600 font-bold">{currentServings} people</span>
+            Servings Scaler: <span className="text-primary font-bold">{currentServings} people</span>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -437,7 +471,7 @@ export default function RecipesPage() {
                           title="Add to shopping list"
                           className={`p-1 rounded-lg transition-colors ${
                             isAdded
-                              ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950'
+                              ? 'text-primary bg-primary-soft dark:bg-primary-soft'
                               : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
                           }`}
                         >
@@ -459,7 +493,7 @@ export default function RecipesPage() {
                 <ol className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                   {stepsList.map((step, sIdx) => (
                     <li key={sIdx} className="flex gap-2.5">
-                      <span className="font-bold text-emerald-600 shrink-0">{sIdx + 1}.</span>
+                      <span className="font-bold text-primary shrink-0">{sIdx + 1}.</span>
                       <span className="leading-relaxed">{step}</span>
                     </li>
                   ))}
@@ -469,7 +503,7 @@ export default function RecipesPage() {
 
             {/* Serving Suggestions */}
             {recipe.serving_suggestions && recipe.serving_suggestions.length > 0 && (
-              <div className="p-3 rounded-xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/50 dark:border-amber-900/30 text-xs">
+              <div className="p-3 rounded-xl bg-accent-soft dark:bg-accent-soft border border-amber-200/50 dark:border-amber-900/30 text-xs">
                 <span className="font-bold text-amber-900 dark:text-amber-200">Serving Suggestion: </span>
                 <span className="text-amber-800 dark:text-amber-300">
                   {recipe.serving_suggestions.join(' • ')}
@@ -479,7 +513,7 @@ export default function RecipesPage() {
 
             {/* Allergy Disclaimer */}
             <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] text-slate-600 dark:text-slate-400">
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <AlertTriangle className="w-3.5 h-3.5 text-warning shrink-0" />
               <span>
                 <strong>Allergy Disclaimer:</strong> Always inspect raw ingredients carefully for your specific allergens.
               </span>
@@ -496,7 +530,7 @@ export default function RecipesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <UtensilsCrossed className="w-6 h-6 text-emerald-600" />
+            <UtensilsCrossed className="w-6 h-6 text-primary" />
             Pakistani Recipes & Dining
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -549,12 +583,12 @@ export default function RecipesPage() {
                 value={promptInput}
                 onChange={(e) => setPromptInput(e.target.value)}
                 placeholder="E.g., high protein weekend dinner, quick vegetarian dal, or spicy chicken karahi"
-                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
               />
               <button
                 type="submit"
                 disabled={generating}
-                className="py-2.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-medium text-sm shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                className="py-2.5 px-6 rounded-xl bg-primary hover:bg-primary-dark active:bg-primary-dark text-white font-medium text-sm shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
               >
                 {generating ? (
                   <>
@@ -574,7 +608,7 @@ export default function RecipesPage() {
           {/* Results list */}
           {generating ? (
             <div className="py-16 flex flex-col items-center justify-center">
-              <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
+              <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
               <p className="text-sm font-medium text-slate-500">
                 Screening 115 Pakistani recipes against your dietary rules...
               </p>
@@ -586,7 +620,7 @@ export default function RecipesPage() {
                   <span>
                     Matched {retrievalMeta.retrievalHits || recommendations.length} candidate recipes from grounded database
                   </span>
-                  {retrievalMeta.cached && <span className="font-medium text-emerald-600">⚡ Cached response</span>}
+                  {retrievalMeta.cached && <span className="font-medium text-primary">⚡ Cached response</span>}
                 </div>
               )}
               {recommendations.map((rec, i) => renderRecipeCard(rec, i))}
@@ -616,7 +650,7 @@ export default function RecipesPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && loadCatalog()}
                 placeholder="Search recipe by name or ingredient..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
 
@@ -645,7 +679,7 @@ export default function RecipesPage() {
 
             <button
               onClick={loadCatalog}
-              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-700 text-white font-medium text-xs transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-primary dark:hover:bg-primary-dark text-white font-medium text-xs transition-colors flex items-center gap-1.5"
             >
               <Filter className="w-3.5 h-3.5" /> Filter
             </button>
@@ -653,7 +687,7 @@ export default function RecipesPage() {
 
           {catalogLoading ? (
             <div className="py-16 flex flex-col items-center justify-center">
-              <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
+              <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
               <p className="text-sm font-medium text-slate-500">Loading recipe library...</p>
             </div>
           ) : catalogRecipes.length > 0 ? (
@@ -674,6 +708,14 @@ export default function RecipesPage() {
         title={shareTarget?.title || ''}
         item={shareTarget?.item}
         facts={shareTarget?.facts || []}
+      />
+      <RecipeVideoModal
+        open={Boolean(videoTarget)}
+        onClose={() => setVideoTarget(null)}
+        recipeTitle={videoTarget?.recipeTitle || ''}
+        videoId={videoTarget?.videoId}
+        videoTitle={videoTarget?.videoTitle}
+        channelName={videoTarget?.channelName}
       />
     </div>
   );

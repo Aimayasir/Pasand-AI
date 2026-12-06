@@ -119,7 +119,7 @@ export default function OnboardingPage() {
               <div
                 key={s}
                 className={`h-full rounded-full transition-all duration-300 ${
-                  s <= step ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-800'
+                  s <= step ? 'bg-primary' : 'bg-slate-200 dark:bg-slate-800'
                 }`}
               />
             ))}
@@ -132,7 +132,7 @@ export default function OnboardingPage() {
           {step === 1 && (
             <div className="space-y-6">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-accent-soft dark:bg-accent-soft text-warning dark:text-warning flex items-center justify-center">
                   <UtensilsCrossed className="w-6 h-6" />
                 </div>
                 <div>
@@ -158,7 +158,7 @@ export default function OnboardingPage() {
                       onClick={() => setFoodDiet(diet)}
                       className={`p-3 rounded-xl border text-xs font-medium text-center transition-all ${
                         foodDiet === diet
-                          ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 font-semibold shadow-xs'
+                          ? 'border-primary bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary font-semibold shadow-xs'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                       }`}
                     >
@@ -181,7 +181,7 @@ export default function OnboardingPage() {
                       onClick={() => setFoodSpice(spice)}
                       className={`p-3 rounded-xl border text-xs font-medium text-center transition-all ${
                         foodSpice === spice
-                          ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 font-semibold shadow-xs'
+                          ? 'border-primary bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary font-semibold shadow-xs'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                       }`}
                     >
@@ -206,7 +206,7 @@ export default function OnboardingPage() {
                       onClick={() => setFoodTime(time)}
                       className={`p-3 rounded-xl border text-xs font-medium text-center transition-all ${
                         foodTime === time
-                          ? 'border-emerald-500 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 font-semibold shadow-xs'
+                          ? 'border-primary bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary font-semibold shadow-xs'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                       }`}
                     >
@@ -231,7 +231,7 @@ export default function OnboardingPage() {
                         onClick={() => toggleAllergy(item)}
                         className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
                           selected
-                            ? 'border-rose-500 bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200 font-semibold'
+                            ? 'border-danger bg-danger/10 text-danger dark:bg-danger/10 dark:text-danger font-semibold'
                             : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                         }`}
                       >
@@ -249,7 +249,7 @@ export default function OnboardingPage() {
           {step === 2 && (
             <div className="space-y-6">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-primary-soft dark:bg-primary-soft text-primary dark:text-primary flex items-center justify-center">
                   <Sparkles className="w-6 h-6" />
                 </div>
                 <div>
@@ -279,7 +279,7 @@ export default function OnboardingPage() {
                       onClick={() => setFashionGender(opt.value)}
                       className={`p-3 rounded-xl border text-xs font-medium text-center transition-all flex flex-col items-center gap-1 ${
                         fashionGender === opt.value
-                          ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 font-semibold shadow-xs'
+                          ? 'border-primary bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary font-semibold shadow-xs'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                       }`}
                     >
@@ -310,7 +310,7 @@ export default function OnboardingPage() {
                       onClick={() => setFashionStyle(style)}
                       className={`p-3 rounded-xl border text-xs font-medium text-center transition-all ${
                         fashionStyle === style
-                          ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 font-semibold shadow-xs'
+                          ? 'border-primary bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary font-semibold shadow-xs'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                       }`}
                     >
@@ -343,7 +343,7 @@ export default function OnboardingPage() {
                         onClick={() => toggleColor(col)}
                         className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
                           sel
-                            ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 font-semibold'
+                            ? 'border-primary bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary font-semibold'
                             : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                         }`}
                       >
@@ -369,7 +369,7 @@ export default function OnboardingPage() {
                         onClick={() => setFashionSize(s)}
                         className={`p-2 rounded-lg border text-xs font-medium text-center transition-all ${
                           fashionSize === s
-                            ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 font-semibold'
+                            ? 'border-primary bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary font-semibold'
                             : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                         }`}
                       >
@@ -391,7 +391,7 @@ export default function OnboardingPage() {
                         onClick={() => setFashionBudget(b)}
                         className={`p-2 rounded-lg border text-xs font-medium text-center transition-all ${
                           fashionBudget === b
-                            ? 'border-indigo-500 bg-indigo-50 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-200 font-semibold'
+                            ? 'border-primary bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary font-semibold'
                             : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                         }`}
                       >
@@ -408,7 +408,7 @@ export default function OnboardingPage() {
           {step === 3 && (
             <div className="space-y-6">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-travel-soft dark:bg-travel-soft text-travel dark:text-travel flex items-center justify-center">
                   <Compass className="w-6 h-6" />
                 </div>
                 <div>
@@ -434,7 +434,7 @@ export default function OnboardingPage() {
                       onClick={() => setTravelBudget(b)}
                       className={`p-3 rounded-xl border text-xs font-medium text-center transition-all ${
                         travelBudget === b
-                          ? 'border-teal-500 bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-200 font-semibold shadow-xs'
+                          ? 'border-travel bg-travel-soft text-travel dark:bg-travel-soft/60 dark:text-travel font-semibold shadow-xs'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                       }`}
                     >
@@ -457,7 +457,7 @@ export default function OnboardingPage() {
                       onClick={() => setTravelTripLength(tl)}
                       className={`p-3 rounded-xl border text-xs font-medium text-center transition-all ${
                         travelTripLength === tl
-                          ? 'border-teal-500 bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-200 font-semibold shadow-xs'
+                          ? 'border-travel bg-travel-soft text-travel dark:bg-travel-soft/60 dark:text-travel font-semibold shadow-xs'
                           : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                       }`}
                     >
@@ -489,7 +489,7 @@ export default function OnboardingPage() {
                         onClick={() => toggleInterest(act)}
                         className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
                           sel
-                            ? 'border-teal-500 bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-200 font-semibold'
+                            ? 'border-travel bg-travel-soft text-travel dark:bg-travel-soft/60 dark:text-travel font-semibold'
                             : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                         }`}
                       >
@@ -522,7 +522,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setStep((s) => s + 1)}
-                className="py-2.5 px-5 rounded-xl text-white font-medium bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-md shadow-emerald-600/20 text-sm transition-all flex items-center gap-1.5"
+                className="py-2.5 px-5 rounded-xl text-white font-medium bg-primary hover:bg-primary-dark active:bg-primary-dark shadow-md shadow-emerald-600/20 text-sm transition-all flex items-center gap-1.5"
               >
                 Continue
                 <ArrowRight className="w-4 h-4" />
@@ -532,7 +532,7 @@ export default function OnboardingPage() {
                 type="button"
                 disabled={loading}
                 onClick={handleComplete}
-                className="py-2.5 px-6 rounded-xl text-white font-medium bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-md shadow-emerald-600/20 text-sm transition-all flex items-center gap-2 disabled:opacity-50"
+                className="py-2.5 px-6 rounded-xl text-white font-medium bg-primary hover:bg-primary-dark active:bg-primary-dark shadow-md shadow-emerald-600/20 text-sm transition-all flex items-center gap-2 disabled:opacity-50"
               >
                 {loading ? (
                   <>

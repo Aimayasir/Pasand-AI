@@ -33,10 +33,10 @@ export default function RegisterPage() {
   const strengthLabels = ['Too weak', 'Weak', 'Fair', 'Good', 'Strong'];
   const strengthColors = [
     'bg-slate-300 dark:bg-slate-700',
-    'bg-rose-500',
-    'bg-amber-500',
+    'bg-danger',
+    'bg-accent',
     'bg-blue-500',
-    'bg-emerald-500',
+    'bg-primary',
   ];
 
   const handleSubmit = async (e) => {
@@ -86,18 +86,18 @@ export default function RegisterPage() {
     <div className="min-h-screen flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <Link to="/" className="flex items-center justify-center gap-2.5 mb-2">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white font-bold shadow-lg shadow-emerald-500/20 text-lg">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-travel flex items-center justify-center text-white font-bold shadow-lg shadow-emerald-500/20 text-lg">
             AI
           </div>
           <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Pasand <span className="text-emerald-600 dark:text-emerald-400">AI</span>
+            Pasand <span className="text-primary dark:text-primary">AI</span>
           </span>
         </Link>
-        <p className="text-center text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-2">
+        <p className="text-center text-xs font-medium text-primary dark:text-primary mb-2">
           Aap ki pasand, AI ki samajh.
         </p>
         {referralCode && (
-          <div className="mb-3 mx-auto max-w-sm px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-center text-xs text-emerald-800 dark:text-emerald-200 font-semibold">
+          <div className="mb-3 mx-auto max-w-sm px-3 py-1.5 rounded-xl bg-primary-soft dark:bg-primary-soft/60 border border-primary dark:border-primary-dark text-center text-xs text-primary-dark dark:text-primary font-semibold">
             Invited with referral code: <span className="font-mono">{referralCode}</span> (7 days Premium after onboarding!)
           </div>
         )}
@@ -108,7 +108,7 @@ export default function RegisterPage() {
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-emerald-600 hover:text-emerald-500 dark:text-emerald-400"
+            className="font-semibold text-primary hover:text-primary dark:text-primary"
           >
             Sign in here
           </Link>
@@ -118,8 +118,8 @@ export default function RegisterPage() {
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
         <div className="bg-white dark:bg-slate-900 py-8 px-6 sm:px-10 shadow-xl shadow-slate-200/50 dark:shadow-none rounded-2xl border border-slate-200/80 dark:border-slate-800">
           {errorMessage && (
-            <div className="mb-6 p-4 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 flex items-start gap-3 text-sm text-rose-800 dark:text-rose-300 animate-fade-in">
-              <AlertCircle className="w-5 h-5 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
+            <div className="mb-6 p-4 rounded-xl bg-danger/10 dark:bg-danger/10 border border-danger dark:border-danger flex items-start gap-3 text-sm text-danger dark:text-danger animate-fade-in">
+              <AlertCircle className="w-5 h-5 shrink-0 text-danger dark:text-danger mt-0.5" />
               <div>{errorMessage}</div>
             </div>
           )}
@@ -143,7 +143,7 @@ export default function RegisterPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ayesha Khan"
-                  className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm"
+                  className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
                 />
               </div>
             </div>
@@ -167,7 +167,7 @@ export default function RegisterPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ayesha@example.com"
-                  className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm"
+                  className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
                 />
               </div>
             </div>
@@ -190,7 +190,7 @@ export default function RegisterPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-sm"
+                  className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
                 />
                 <button
                   type="button"
@@ -247,12 +247,12 @@ export default function RegisterPage() {
                   placeholder="••••••••"
                   className={`w-full pl-10 pr-10 py-2.5 rounded-xl border bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 transition-all text-sm ${
                     confirmPassword && confirmPassword !== password
-                      ? 'border-rose-300 dark:border-rose-700 focus:ring-rose-500/20 focus:border-rose-500'
-                      : 'border-slate-300 dark:border-slate-700 focus:ring-emerald-500/20 focus:border-emerald-500'
+                      ? 'border-danger dark:border-danger focus:ring-danger/20 focus:border-danger'
+                      : 'border-slate-300 dark:border-slate-700 focus:ring-primary/20 focus:border-primary'
                   }`}
                 />
                 {confirmPassword && confirmPassword === password && (
-                  <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-emerald-500">
+                  <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-primary">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                 )}
@@ -263,7 +263,7 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-xl text-white font-medium bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-md shadow-emerald-600/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 text-sm"
+                className="w-full py-2.5 px-4 rounded-xl text-white font-medium bg-primary hover:bg-primary-dark active:bg-primary-dark shadow-md shadow-emerald-600/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 text-sm"
               >
                 {loading ? (
                   <>

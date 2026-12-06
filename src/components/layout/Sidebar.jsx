@@ -46,18 +46,21 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
   };
 
   const navContent = (
-    <div className="flex flex-col h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">
+    <div className="flex flex-col h-full bg-card border-r border-line">
       {/* Brand Header */}
-      <div className="flex items-center justify-between h-16 px-6 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex items-center justify-between h-16 px-6 border-b border-line">
         <NavLink to="/dashboard" className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white font-bold shadow-md shadow-emerald-500/20">
+          <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-accent font-extrabold shadow-sm">
             AI
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-slate-900 dark:text-white tracking-tight leading-tight text-base">
-              Pasand <span className="text-emerald-600 dark:text-emerald-400">AI</span>
+            <span className="font-bold text-ink tracking-tight leading-tight text-base">
+              Pasand{' '}
+              <span className="px-1.5 py-0.5 rounded-md bg-accent-soft text-ink text-xs font-extrabold">
+                AI
+              </span>
             </span>
-            <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate max-w-[145px]">
+            <span className="text-[10px] font-medium text-mute truncate max-w-[145px]">
               Aap ki pasand, AI ki samajh.
             </span>
           </div>
@@ -86,8 +89,8 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-colors ${
                   isActive
-                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60'
+                    ? 'bg-primary-soft text-primary font-semibold'
+                    : 'text-mute hover:text-ink hover:bg-primary-soft/40'
                 }`
               }
             >
@@ -104,7 +107,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm transition-colors ${
                 isActive
-                  ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 font-semibold'
+                  ? 'bg-danger/10 text-danger dark:bg-danger/10 dark:text-danger font-semibold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60'
               }`
             }
@@ -119,7 +122,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
       <div className="p-3 border-t border-slate-200 dark:border-slate-800">
         <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-xs shrink-0">
+            <div className="w-8 h-8 rounded-full bg-primary-soft dark:bg-primary-dark text-primary-dark dark:text-primary flex items-center justify-center font-bold text-xs shrink-0">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
             </div>
             <div className="min-w-0">
@@ -134,7 +137,7 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
           <button
             onClick={handleLogout}
             title="Log out"
-            className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+            className="p-1.5 text-slate-400 hover:text-danger dark:hover:text-danger rounded-lg hover:bg-danger/10 dark:hover:bg-danger/10 transition-colors"
           >
             <LogOut className="w-4 h-4" />
           </button>

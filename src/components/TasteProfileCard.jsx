@@ -49,7 +49,7 @@ export default function TasteProfileCard({
           type="button"
           onClick={onRefresh}
           disabled={isLoading}
-          className="inline-flex items-center gap-2 self-start rounded-full bg-violet/10 px-4 py-2 text-sm font-semibold text-ink hover:bg-lime disabled:opacity-40"
+          className="inline-flex items-center gap-2 self-start rounded-full bg-violet/10 px-4 py-2 text-sm font-semibold text-ink hover:bg-primary-soft disabled:opacity-40"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
           Refresh profile

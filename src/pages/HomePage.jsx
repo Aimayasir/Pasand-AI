@@ -352,7 +352,7 @@ export default function HomePage({ onSavedUpdated }) {
               type="button"
               onClick={handleRegenerate}
               disabled={isRefining}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm hover:bg-lime disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm hover:bg-primary-soft disabled:opacity-40"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Generate again</span>
@@ -378,7 +378,7 @@ export default function HomePage({ onSavedUpdated }) {
           <div className="pt-2 space-y-3">
             {isRefining && (
               <div className="text-sm text-mute flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-amber-600 animate-spin" />
+                <RefreshCw className="w-4 h-4 text-warning animate-spin" />
                 <span>Refining recommendations…</span>
               </div>
             )}

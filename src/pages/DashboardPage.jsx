@@ -56,8 +56,15 @@ export default function DashboardPage() {
   useEffect(() => {
     if (!dashboardData) return;
 
-    const textColor = isDark ? '#94a3b8' : '#64748b';
-    const gridColor = isDark ? 'rgba(51, 65, 85, 0.4)' : 'rgba(226, 232, 240, 0.8)';
+    const css = getComputedStyle(document.documentElement);
+    const colInk = css.getPropertyValue('--theme-ink').trim() || (isDark ? '#ECFDF5' : '#1F2937');
+    const colCard = css.getPropertyValue('--theme-card').trim() || (isDark ? '#0D1F19' : '#FFFFFF');
+    const colPrimary = css.getPropertyValue('--theme-primary').trim() || '#0B6E4F';
+    const colRecipes = css.getPropertyValue('--theme-recipes').trim() || '#F59E0B';
+    const colFashion = css.getPropertyValue('--theme-fashion').trim() || '#7C3AED';
+    const colTravel = css.getPropertyValue('--theme-travel').trim() || '#0F766E';
+    const textColor = colInk;
+    const gridColor = isDark ? 'rgba(30, 58, 48, 0.5)' : 'rgba(234, 223, 208, 0.75)';
 
     // 1. Doughnut Chart: Category Distribution
     if (categoryChartRef.current) {
@@ -79,9 +86,9 @@ export default function DashboardPage() {
           datasets: [
             {
               data: [catData.recipes, catData.fashion, catData.travel],
-              backgroundColor: ['#10b981', '#6366f1', '#14b8a6'],
+              backgroundColor: [colRecipes, colFashion, colTravel],
               borderWidth: 2,
-              borderColor: isDark ? '#0f172a' : '#ffffff',
+              borderColor: colCard,
             },
           ],
         },
@@ -126,11 +133,11 @@ export default function DashboardPage() {
             {
               label: 'Recommendations',
               data: counts,
-              borderColor: '#10b981',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
+              borderColor: colPrimary,
+              backgroundColor: isDark ? 'rgba(16, 185, 129, 0.16)' : 'rgba(11, 110, 79, 0.12)',
               tension: 0.35,
               fill: true,
-              pointBackgroundColor: '#10b981',
+              pointBackgroundColor: colPrimary,
               pointRadius: 4,
             },
           ],
@@ -196,7 +203,7 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-24">
-        <Loader2 className="w-8 h-8 text-emerald-600 animate-spin mb-3" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin mb-3" />
         <p className="text-sm font-medium text-slate-500">Preparing your personalized dashboard...</p>
       </div>
     );
@@ -217,7 +224,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8 animate-fade-in pb-12">
       {/* Welcome Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-800 p-6 sm:p-8 text-white shadow-lg shadow-emerald-900/10">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary via-travel to-primary-dark p-6 sm:p-8 text-white shadow-lg shadow-emerald-900/10">
         <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-semibold mb-3">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
@@ -226,27 +233,27 @@ export default function DashboardPage() {
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Welcome back, {user?.name || 'Friend'}!
           </h2>
-          <p className="mt-2 text-sm text-emerald-50 leading-relaxed max-w-xl">
+          <p className="mt-2 text-sm text-primary-soft leading-relaxed max-w-xl">
             Explore authentic Pakistani cuisines, curated outfits, and breathtaking travel itineraries tailored specifically to your taste profile.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
               to="/recipes"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 font-semibold text-xs transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-primary-dark hover:bg-primary-soft font-semibold text-xs transition-colors shadow-sm"
             >
               <UtensilsCrossed className="w-4 h-4" />
               Browse Recipes
             </Link>
             <Link
               to="/fashion"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700/60 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors backdrop-blur-xs"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-dark/60 hover:bg-primary-dark text-white font-semibold text-xs transition-colors backdrop-blur-xs"
             >
               <Shirt className="w-4 h-4" />
               Curate Outfit
             </Link>
             <Link
               to="/travel"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700/60 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors backdrop-blur-xs"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-dark/60 hover:bg-primary-dark text-white font-semibold text-xs transition-colors backdrop-blur-xs"
             >
               <Compass className="w-4 h-4" />
               Plan Trip
@@ -260,7 +267,7 @@ export default function DashboardPage() {
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Total Generated</span>
-            <Sparkles className="w-4 h-4 text-emerald-500" />
+            <Sparkles className="w-4 h-4 text-primary" />
           </div>
           <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
             {stats.totalRecommendations}
@@ -271,7 +278,7 @@ export default function DashboardPage() {
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Saved Favorites</span>
-            <Bookmark className="w-4 h-4 text-indigo-500" />
+            <Bookmark className="w-4 h-4 text-primary" />
           </div>
           <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
             {stats.savedFavorites}
@@ -282,7 +289,7 @@ export default function DashboardPage() {
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Top Category</span>
-            <TrendingUp className="w-4 h-4 text-teal-500" />
+            <TrendingUp className="w-4 h-4 text-travel" />
           </div>
           <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white capitalize">
             {stats.mostUsedCategory || 'Recipes'}
@@ -293,7 +300,7 @@ export default function DashboardPage() {
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider">Last Activity</span>
-            <Clock className="w-4 h-4 text-amber-500" />
+            <Clock className="w-4 h-4 text-warning" />
           </div>
           <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
             {stats.lastActivity}
@@ -308,7 +315,7 @@ export default function DashboardPage() {
           <div>
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">Current Plan</span>
-              <Crown className={`w-4 h-4 ${dashboardData?.plan?.id === 'premium' ? 'text-amber-500' : 'text-slate-400'}`} />
+              <Crown className={`w-4 h-4 ${dashboardData?.plan?.id === 'premium' ? 'text-warning' : 'text-slate-400'}`} />
             </div>
             <div className="text-xl font-bold text-slate-900 dark:text-white">
               {dashboardData?.plan?.name || 'Free'}
@@ -317,7 +324,7 @@ export default function DashboardPage() {
               Rs. {Number(dashboardData?.plan?.pricePkr || 0).toLocaleString()} / month
             </p>
           </div>
-          <Link to="/billing" className="mt-3 text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+          <Link to="/billing" className="mt-3 text-xs font-semibold text-primary hover:text-primary-dark">
             Manage billing →
           </Link>
         </div>
@@ -326,7 +333,7 @@ export default function DashboardPage() {
           <div>
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">Usage Today</span>
-              <Sparkles className="w-4 h-4 text-emerald-500" />
+              <Sparkles className="w-4 h-4 text-primary" />
             </div>
             <div className="text-xl font-bold text-slate-900 dark:text-white">
               {dashboardData?.usage?.aiRecommendationsToday || 0} / {dashboardData?.usage?.dailyAiLimit ?? '∞'}
@@ -336,7 +343,7 @@ export default function DashboardPage() {
           {dashboardData?.usage?.dailyAiLimit && (
             <div className="mt-3 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <div
-                className="h-full bg-emerald-500 rounded-full"
+                className="h-full bg-primary rounded-full"
                 style={{
                   width: `${Math.min(100, ((dashboardData?.usage?.aiRecommendationsToday || 0) / dashboardData.usage.dailyAiLimit) * 100)}%`,
                 }}
@@ -349,7 +356,7 @@ export default function DashboardPage() {
           <div>
             <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
               <span className="text-xs font-semibold uppercase tracking-wider">This Week&apos;s Plan</span>
-              <CalendarDays className="w-4 h-4 text-teal-500" />
+              <CalendarDays className="w-4 h-4 text-travel" />
             </div>
             {dashboardData?.thisWeekPlan ? (
               <>
@@ -367,12 +374,12 @@ export default function DashboardPage() {
               </>
             )}
           </div>
-          <Link to="/planner" className="mt-3 text-xs font-semibold text-teal-600 hover:text-teal-700">
+          <Link to="/planner" className="mt-3 text-xs font-semibold text-travel hover:text-travel">
             Open Meal Planner →
           </Link>
         </div>
 
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-emerald-50 dark:from-amber-950/30 dark:to-emerald-950/30 border border-amber-200/70 dark:border-amber-800/50 shadow-xs flex flex-col justify-between">
+        <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-primary-soft dark:from-amber-950/30 dark:to-primary-soft/30 border border-amber-200/70 dark:border-amber-800/50 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 font-bold text-xs uppercase tracking-wider mb-1.5">
               <Crown className="w-4 h-4" />
@@ -386,7 +393,7 @@ export default function DashboardPage() {
           </div>
           <Link
             to={dashboardData?.plan?.id === 'premium' ? '/billing' : '/pricing'}
-            className="mt-3 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold text-center"
+            className="mt-3 py-2 px-3 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold text-center"
           >
             {dashboardData?.plan?.id === 'premium' ? 'Manage Plan' : 'Upgrade — Rs. 999/mo'}
           </Link>
@@ -425,7 +432,7 @@ export default function DashboardPage() {
       {/* Quick Generate Panel */}
       <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
         <div className="flex items-center gap-2 mb-4">
-          <Flame className="w-5 h-5 text-amber-500" />
+          <Flame className="w-5 h-5 text-warning" />
           <h3 className="font-bold text-base text-slate-900 dark:text-white">Quick Generate</h3>
         </div>
         <form onSubmit={handleQuickGenerate} className="flex flex-col sm:flex-row gap-3">
@@ -457,13 +464,13 @@ export default function DashboardPage() {
                 ? 'E.g., summer Mehndi event, pastel shades'
                 : 'E.g., scenic 3-day family weekend in northern areas'
             }
-            className="flex-1 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"
+            className="flex-1 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
           />
 
           <button
             type="submit"
             disabled={quickGenerating}
-            className="py-2 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-medium text-xs sm:text-sm shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shrink-0"
+            className="py-2 px-5 rounded-xl bg-primary hover:bg-primary-dark active:bg-primary-dark text-white font-medium text-xs sm:text-sm shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shrink-0"
           >
             {quickGenerating ? (
               <>
@@ -487,12 +494,12 @@ export default function DashboardPage() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                   Recommended For You Today
                 </h3>
               </div>
-              <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950 px-2 py-0.5 rounded-full">
+              <span className="text-[11px] font-semibold text-primary dark:text-primary bg-primary-soft dark:bg-primary-soft px-2 py-0.5 rounded-full">
                 Featured
               </span>
             </div>
@@ -507,7 +514,7 @@ export default function DashboardPage() {
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {recommendedToday.diet && (
-                    <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary">
                       {recommendedToday.diet}
                     </span>
                   )}
@@ -517,7 +524,7 @@ export default function DashboardPage() {
                     </span>
                   )}
                   {recommendedToday.region && (
-                    <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                    <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-primary-soft text-primary-dark dark:bg-primary-soft/60 dark:text-primary">
                       📍 {recommendedToday.region}
                     </span>
                   )}
@@ -531,7 +538,7 @@ export default function DashboardPage() {
           <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
             <Link
               to="/recipes"
-              className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 flex items-center gap-1"
+              className="text-xs font-semibold text-primary hover:text-primary-dark dark:text-primary flex items-center gap-1"
             >
               Explore all Pakistani recipes <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -547,7 +554,7 @@ export default function DashboardPage() {
               </h3>
               <Link
                 to="/history"
-                className="text-xs font-medium text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
+                className="text-xs font-medium text-primary hover:text-primary-dark dark:text-primary"
               >
                 View all
               </Link>
@@ -581,7 +588,7 @@ export default function DashboardPage() {
           <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
             <Link
               to="/history"
-              className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 flex items-center gap-1"
+              className="text-xs font-semibold text-primary hover:text-primary-dark dark:text-primary flex items-center gap-1"
             >
               See complete history log <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -590,16 +597,16 @@ export default function DashboardPage() {
       </div>
 
       {/* Invite Friends Referral Card */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-6 rounded-3xl bg-gradient-to-r from-primary to-travel text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h3 className="text-base font-bold">Invite friends, get Premium days</h3>
-          <p className="text-xs text-emerald-100 max-w-xl">
+          <p className="text-xs text-primary-soft max-w-xl">
             Share your Pasand AI referral link. When a friend signs up, finishes onboarding, and tries their first recommendation, you both get 7 days of Premium!
           </p>
         </div>
         <Link
           to="/referrals"
-          className="px-4 py-2.5 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 font-bold text-xs inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center shadow-xs"
+          className="px-4 py-2.5 rounded-xl bg-white text-primary-dark hover:bg-primary-soft font-bold text-xs inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center shadow-xs"
         >
           Open Referrals <ArrowRight className="w-3.5 h-3.5" />
         </Link>

@@ -1,0 +1,12 @@
+{
+  "_note": "Add preferred Pakistani cooking channel names or YouTube channel IDs below to rank them first during fetch:recipe-videos.",
+  "channels": [
+    { "name": "Food Fusion", "channelId": "" },
+    { "name": "Kun Foods", "channelId": "" },
+    { "name": "Ruby Ka Kitchen", "channelId": "" },
+    { "name": "Ijaz Ansari Food Secrets", "channelId": "" },
+    { "name": "Baba Food RRC", "channelId": "" },
+    { "name": "Kitchen With Amna", "channelId": "" },
+    { "name": "SooperChef", "channelId": "" }
+  ]
+}

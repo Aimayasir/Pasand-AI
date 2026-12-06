@@ -109,17 +109,17 @@ export function renderPublicShareHtml(shared, origin = '') {
   <meta name="twitter:description" content="${desc}" />
   ${ogImg ? `<meta name="twitter:image" content="${ogImg}" />` : ''}
   <style>
-    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#f8fafc; color:#0f172a; padding:24px; }
-    .card { max-width:680px; margin:24px auto; background:#fff; border:1px solid #e2e8f0; border-radius:24px; overflow:hidden; box-shadow:0 12px 32px rgba(15,23,42,0.08); }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#FFFBF5; color:#1F2937; padding:24px; }
+    .card { max-width:680px; margin:24px auto; background:#FFFFFF; border:1px solid #EADFD0; border-radius:24px; overflow:hidden; box-shadow:0 12px 32px rgba(11,110,79,0.08); }
     .hero { width:100%; max-height:340px; object-fit:cover; display:block; }
     .body { padding:28px; }
-    .brand { font-size:12px; font-weight:700; color:#059669; letter-spacing:0.06em; text-transform:uppercase; }
-    h1 { margin:8px 0 12px; font-size:28px; line-height:1.2; }
+    .brand { font-size:12px; font-weight:700; color:#0B6E4F; letter-spacing:0.06em; text-transform:uppercase; }
+    h1 { margin:8px 0 12px; font-size:28px; line-height:1.2; color:#1F2937; }
     .pills { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-    .pill { background:#ecfdf5; color:#065f46; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; }
-    .desc { font-size:15px; line-height:1.6; color:#334155; }
-    .cta { display:inline-block; margin-top:24px; background:#059669; color:#fff; text-decoration:none; padding:12px 22px; border-radius:14px; font-weight:700; font-size:14px; }
-    .foot { margin-top:20px; font-size:12px; color:#64748b; }
+    .pill { background:#E3F3EC; color:#095A41; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:600; }
+    .desc { font-size:15px; line-height:1.6; color:#4B5563; }
+    .cta { display:inline-block; margin-top:24px; background:#0B6E4F; color:#FFFFFF; text-decoration:none; padding:12px 22px; border-radius:14px; font-weight:700; font-size:14px; }
+    .foot { margin-top:20px; font-size:12px; color:#6B7280; }
   </style>
 </head>
 <body>

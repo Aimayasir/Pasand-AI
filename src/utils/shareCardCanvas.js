@@ -54,30 +54,30 @@ export async function generateShareCardPng({
   // Background gradient
   const grad = ctx.createLinearGradient(0, 0, width, height);
   if (category === 'fashion') {
-    grad.addColorStop(0, '#1e1b4b');
-    grad.addColorStop(1, '#312e81');
+    grad.addColorStop(0, '#4C1D95');
+    grad.addColorStop(1, '#7C3AED');
   } else if (category === 'travel') {
-    grad.addColorStop(0, '#042f2e');
-    grad.addColorStop(1, '#065f46');
+    grad.addColorStop(0, '#042F2E');
+    grad.addColorStop(1, '#0F766E');
   } else {
-    grad.addColorStop(0, '#022c22');
-    grad.addColorStop(1, '#064e3b');
+    grad.addColorStop(0, '#095A41');
+    grad.addColorStop(1, '#0B6E4F');
   }
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, width, height);
 
-  // Subtle decorative glow
-  ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+  // Subtle decorative saffron glow
+  ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
   ctx.beginPath();
   ctx.arc(width - 140, 180, 260, 0, Math.PI * 2);
   ctx.fill();
 
   // Header brand badge
-  ctx.fillStyle = '#34d399';
+  ctx.fillStyle = '#F59E0B';
   ctx.font = '700 32px system-ui, -apple-system, sans-serif';
   ctx.fillText('✦ PASAND AI', 72, 92);
 
-  ctx.fillStyle = '#a7f3d0';
+  ctx.fillStyle = '#FEF3C7';
   ctx.font = '500 24px system-ui, -apple-system, sans-serif';
   ctx.fillText('Aap ki pasand, AI ki samajh.', 72, 130);
 

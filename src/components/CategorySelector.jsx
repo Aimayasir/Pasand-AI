@@ -5,8 +5,8 @@ const CATEGORIES = [
     id: 'recipes',
     name: 'Recipes',
     description: 'Meals that match your time, diet, and budget.',
-    active: 'bg-lime text-ink',
-    idle: 'bg-white text-ink hover:bg-lime/40',
+    active: 'bg-primary-soft text-ink',
+    idle: 'bg-white text-ink hover:bg-primary-soft/40',
   },
   {
     id: 'fashion',

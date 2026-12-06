@@ -21,11 +21,13 @@ import {
   CheckSquare,
   Square,
   AlertCircle,
+  Video,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useToast } from '../context/ToastContext';
 import { scaleIngredient } from '../utils/quantityScaler';
 import { parseStepDurationMinutes, formatTimerSeconds } from '../utils/stepDuration';
+import { buildYoutubeEmbedUrl, buildYoutubeSearchUrl } from '../utils/youtubeHelpers';
 
 function playTimerChime() {
   try {
@@ -63,6 +65,7 @@ export default function CookModePage() {
   const [stepIdx, setStepIdx] = useState(0);
   const [fontScale, setFontScale] = useState(1); // 0: normal, 1: large, 2: xl
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const [checkedIngredients, setCheckedIngredients] = useState({});
   const [servings, setServings] = useState(() => {
     const base = location.state?.recipe?.servings;
@@ -285,11 +288,11 @@ export default function CookModePage() {
   if (!recipe) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col items-center justify-center p-6 text-center gap-4">
-        <AlertCircle className="w-10 h-10 text-amber-500" />
+        <AlertCircle className="w-10 h-10 text-warning" />
         <h2 className="text-xl font-bold">Recipe not found</h2>
         <button
           onClick={() => navigate('/recipes')}
-          className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold"
+          className="px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold"
         >
           Back to Recipes
         </button>
@@ -329,7 +332,7 @@ export default function CookModePage() {
                 Step {stepIdx + 1} of {totalSteps || 1}
               </span>
               {wakeLockActive && (
-                <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1 text-primary dark:text-primary">
                   <Sun className="w-3 h-3" /> Screen awake
                 </span>
               )}
@@ -353,7 +356,7 @@ export default function CookModePage() {
                 disabled={translating}
                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
                   language === l.id
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-primary text-white'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700'
                 }`}
               >
@@ -388,7 +391,7 @@ export default function CookModePage() {
             aria-label="Read step aloud"
             className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
-            <Volume2 className="w-3.5 h-3.5 text-emerald-600" />
+            <Volume2 className="w-3.5 h-3.5 text-primary" />
             Read aloud
           </button>
 
@@ -398,7 +401,7 @@ export default function CookModePage() {
             aria-label="Toggle voice commands"
             className={`px-3 py-1.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors ${
               voiceActive
-                ? 'bg-rose-600 border-rose-600 text-white animate-pulse'
+                ? 'bg-danger border-danger text-white animate-pulse'
                 : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
@@ -408,9 +411,19 @@ export default function CookModePage() {
 
           <button
             type="button"
+            onClick={() => setShowVideo((v) => !v)}
+            aria-expanded={showVideo}
+            className="px-3 py-1.5 rounded-xl border border-line hover:bg-primary-soft text-xs font-semibold inline-flex items-center gap-1.5"
+          >
+            <Video className="w-3.5 h-3.5 text-danger" />
+            Watch while cooking
+          </button>
+
+          <button
+            type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open ingredient checklist"
-            className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold inline-flex items-center gap-1.5"
           >
             <ListChecks className="w-3.5 h-3.5" />
             Ingredients ({ingredients.length})
@@ -421,20 +434,58 @@ export default function CookModePage() {
       {/* Progress Bar */}
       <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-800">
         <div
-          className="h-full bg-emerald-500 transition-all duration-300"
+          className="h-full bg-primary transition-all duration-300"
           style={{ width: `${progressPct}%` }}
         />
       </div>
 
+      {/* Collapsible Watch While Cooking Player */}
+      {showVideo && (
+        <div className="px-4 sm:px-6 py-3 bg-card border-b border-line">
+          <div className="max-w-xl mx-auto">
+            {recipe.videoId ? (
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold truncate">{recipe.videoTitle || recipe.title || recipe.recipe_name}</span>
+                  {recipe.channelName && <span className="text-mute">{recipe.channelName}</span>}
+                </div>
+                <div className="aspect-video rounded-2xl overflow-hidden bg-black">
+                  <iframe
+                    src={buildYoutubeEmbedUrl(recipe.videoId)}
+                    title={recipe.videoTitle || 'Recipe Video'}
+                    className="w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center justify-between gap-3 py-2 text-xs">
+                <span className="text-mute">No verified embed video yet for this dish.</span>
+                <a
+                  href={buildYoutubeSearchUrl(recipe.title || recipe.recipe_name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-primary text-white font-semibold inline-flex items-center gap-1.5"
+                >
+                  <Video className="w-3.5 h-3.5" />
+                  Search on YouTube (Video search)
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Active Timers Strip */}
       {timers.length > 0 && (
-        <div className="px-4 sm:px-6 py-2.5 bg-amber-50 dark:bg-amber-950/30 border-b border-amber-200 dark:border-amber-900/50 flex flex-wrap gap-2">
+        <div className="px-4 sm:px-6 py-2.5 bg-accent-soft dark:bg-accent-soft border-b border-amber-200 dark:border-amber-900/50 flex flex-wrap gap-2">
           {timers.map((t) => (
             <div
               key={t.id}
               className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
                 t.done
-                  ? 'bg-rose-600 text-white border-rose-600 animate-bounce'
+                  ? 'bg-danger text-white border-danger animate-bounce'
                   : 'bg-white dark:bg-slate-900 border-amber-300 dark:border-amber-800'
               }`}
             >
@@ -472,11 +523,11 @@ export default function CookModePage() {
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 py-8 flex flex-col justify-between gap-6">
         <div className="my-auto space-y-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
+            <span className="px-3 py-1 rounded-full bg-primary-soft dark:bg-primary-soft text-primary-dark dark:text-primary text-xs font-bold uppercase tracking-wider">
               Step {stepIdx + 1} / {totalSteps || 1}
             </span>
             {isAiTranslated && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-soft dark:bg-primary-soft text-primary-dark dark:text-primary text-[11px] font-semibold">
                 <Sparkles className="w-3 h-3" />
                 AI-translated
               </span>
@@ -500,7 +551,7 @@ export default function CookModePage() {
               <button
                 type="button"
                 onClick={() => startStepTimer(detectedMinutes)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-accent hover:bg-accent text-white font-bold text-sm shadow-md transition-colors"
               >
                 <Timer className="w-4 h-4" />
                 Start timer ({detectedMinutes} min)
@@ -530,7 +581,7 @@ export default function CookModePage() {
             type="button"
             disabled={stepIdx >= totalSteps - 1}
             onClick={() => setStepIdx((i) => Math.min(totalSteps - 1, i + 1))}
-            className="py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold text-base flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-colors"
+            className="py-4 px-6 rounded-2xl bg-primary hover:bg-primary-dark disabled:opacity-40 text-white font-bold text-base flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-colors"
           >
             Next
             <ChevronRight className="w-5 h-5" />
@@ -594,12 +645,12 @@ export default function CookModePage() {
                       }
                       className={`w-full text-left p-3 rounded-xl border flex items-center gap-3 transition-colors ${
                         checked
-                          ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900 line-through text-slate-400'
+                          ? 'bg-primary-soft/70 dark:bg-primary-soft/30 border-primary dark:border-primary-dark line-through text-slate-400'
                           : 'bg-white dark:bg-slate-800/50 border-slate-200 dark:border-slate-700'
                       }`}
                     >
                       {checked ? (
-                        <CheckSquare className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckSquare className="w-4 h-4 text-primary shrink-0" />
                       ) : (
                         <Square className="w-4 h-4 text-slate-400 shrink-0" />
                       )}

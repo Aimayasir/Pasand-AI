@@ -16,17 +16,17 @@ export default function LandingPage() {
   const { isDark, toggleTheme } = useTheme();
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col selection:bg-primary selection:text-white">
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white font-bold shadow-md shadow-emerald-500/20 text-base">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-travel flex items-center justify-center text-white font-bold shadow-md shadow-emerald-500/20 text-base">
               AI
             </div>
             <div className="flex flex-col">
               <span className="font-bold text-slate-900 dark:text-white tracking-tight leading-tight text-base">
-                Pasand <span className="text-emerald-600 dark:text-emerald-400">AI</span>
+                Pasand <span className="text-primary dark:text-primary">AI</span>
               </span>
               <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
                 Aap ki pasand, AI ki samajh.
@@ -40,7 +40,7 @@ export default function LandingPage() {
               className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               aria-label="Toggle theme"
             >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+              {isDark ? <Sun className="w-4 h-4 text-warning" /> : <Moon className="w-4 h-4 text-primary" />}
             </button>
 
             <Link
@@ -52,7 +52,7 @@ export default function LandingPage() {
 
             <Link
               to="/register"
-              className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white font-medium text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1.5"
             >
               <span>Get Started</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -64,21 +64,21 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-16 sm:pt-24 pb-20 px-4 sm:px-8">
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold animate-fade-in">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-soft dark:bg-primary-soft/60 border border-primary dark:border-primary-dark text-primary-dark dark:text-primary text-xs font-semibold animate-fade-in">
+            <Sparkles className="w-3.5 h-3.5 text-primary dark:text-primary" />
             Next-Gen Lifestyle Intelligence for Pakistan
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-            Pasand <span className="text-emerald-600 dark:text-emerald-400">AI</span> —{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-indigo-600">
+            Pasand <span className="text-primary dark:text-primary">AI</span> —{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-travel to-primary">
               Aap ki pasand, AI ki samajh.
             </span>
           </h1>
 
           <p
             dir="rtl"
-            className="font-urdu text-xl sm:text-2xl text-emerald-700 dark:text-emerald-300 font-semibold"
+            className="font-urdu text-xl sm:text-2xl text-primary-dark dark:text-primary font-semibold"
           >
             آپ کی پسند، AI کی سمجھ
           </p>
@@ -90,7 +90,7 @@ export default function LandingPage() {
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               to="/register"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-primary hover:bg-primary-dark text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2"
             >
               <span>Start Free with Onboarding</span>
               <ArrowRight className="w-4 h-4" />
@@ -118,8 +118,8 @@ export default function LandingPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1: Recipes */}
-          <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 hover:border-emerald-500/50 transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 hover:border-primary/50 transition-all">
+            <div className="w-12 h-12 rounded-2xl bg-primary-soft dark:bg-primary-soft text-primary dark:text-primary flex items-center justify-center">
               <UtensilsCrossed className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-white">Grounded Recipes</h3>
@@ -128,23 +128,23 @@ export default function LandingPage() {
             </p>
             <ul className="space-y-1.5 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
               <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
                 Zero-hallucination verified database
               </li>
               <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
                 Allergen safety screening
               </li>
               <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
                 Serving scaler & shopping list
               </li>
             </ul>
           </div>
 
           {/* Card 2: Fashion */}
-          <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 hover:border-indigo-500/50 transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+          <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 hover:border-primary/50 transition-all">
+            <div className="w-12 h-12 rounded-2xl bg-primary-soft dark:bg-primary-soft text-primary dark:text-primary flex items-center justify-center">
               <Shirt className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-white">Desi & Fusion Fashion</h3>
@@ -153,23 +153,23 @@ export default function LandingPage() {
             </p>
             <ul className="space-y-1.5 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
               <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-indigo-500" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
                 Complete pieces breakdown
               </li>
               <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-indigo-500" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
                 Weather & fabric suitability
               </li>
               <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-indigo-500" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
                 Color palette & styling tips
               </li>
             </ul>
           </div>
 
           {/* Card 3: Travel */}
-          <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 hover:border-teal-500/50 transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+          <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 hover:border-travel/50 transition-all">
+            <div className="w-12 h-12 rounded-2xl bg-travel-soft dark:bg-travel-soft text-travel dark:text-travel flex items-center justify-center">
               <Compass className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-white">Expeditions Across Pakistan</h3>
@@ -178,15 +178,15 @@ export default function LandingPage() {
             </p>
             <ul className="space-y-1.5 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
               <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-500" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-travel" />
                 Day-by-day structured schedules
               </li>
               <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-500" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-travel" />
                 Local road & transport advice
               </li>
               <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-500" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-travel" />
                 Packing & season checklists
               </li>
             </ul>
@@ -205,7 +205,7 @@ export default function LandingPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
           <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-            <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center mx-auto mb-3 text-sm">
+            <div className="w-10 h-10 rounded-full bg-primary-soft dark:bg-primary-dark text-primary-dark dark:text-primary font-bold flex items-center justify-center mx-auto mb-3 text-sm">
               1
             </div>
             <h4 className="font-bold text-sm text-slate-900 dark:text-white">Build Your Taste Profile</h4>
@@ -215,7 +215,7 @@ export default function LandingPage() {
           </div>
 
           <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-            <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center mx-auto mb-3 text-sm">
+            <div className="w-10 h-10 rounded-full bg-primary-soft dark:bg-primary-dark text-primary-dark dark:text-primary font-bold flex items-center justify-center mx-auto mb-3 text-sm">
               2
             </div>
             <h4 className="font-bold text-sm text-slate-900 dark:text-white">Grounded AI Reranking</h4>
@@ -225,7 +225,7 @@ export default function LandingPage() {
           </div>
 
           <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-            <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 font-bold flex items-center justify-center mx-auto mb-3 text-sm">
+            <div className="w-10 h-10 rounded-full bg-primary-soft dark:bg-primary-dark text-primary-dark dark:text-primary font-bold flex items-center justify-center mx-auto mb-3 text-sm">
               3
             </div>
             <h4 className="font-bold text-sm text-slate-900 dark:text-white">Save, Scale & Refine</h4>
@@ -238,17 +238,17 @@ export default function LandingPage() {
 
       {/* Bottom CTA Banner */}
       <section className="py-16 px-4 sm:px-8 max-w-4xl mx-auto w-full">
-        <div className="rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 p-8 sm:p-12 text-center text-white shadow-xl">
+        <div className="rounded-3xl bg-gradient-to-r from-primary via-travel to-primary p-8 sm:p-12 text-center text-white shadow-xl">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Ready to upgrade your Pakistani lifestyle experience?
           </h2>
-          <p className="mt-2 text-sm text-emerald-100 max-w-xl mx-auto">
+          <p className="mt-2 text-sm text-primary-soft max-w-xl mx-auto">
             Create an account in 30 seconds and generate your first personalized recipe, outfit, or travel plan today.
           </p>
           <div className="mt-6 flex justify-center">
             <Link
               to="/register"
-              className="px-8 py-3.5 rounded-2xl bg-white text-emerald-900 hover:bg-emerald-50 font-bold text-sm shadow-md transition-all flex items-center gap-2"
+              className="px-8 py-3.5 rounded-2xl bg-white text-primary-dark hover:bg-primary-soft font-bold text-sm shadow-md transition-all flex items-center gap-2"
             >
               <span>Get Started Free</span>
               <ArrowRight className="w-4 h-4" />
