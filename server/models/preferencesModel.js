@@ -53,6 +53,19 @@ export function updatePreferencesByUserId(db, userId, payload = {}) {
   const fashion = { ...current.fashion, ...(payload.fashion || {}) };
   const travel = { ...current.travel, ...(payload.travel || {}) };
 
+  const allergiesVal = Array.isArray(food.allergies)
+    ? food.allergies.length > 0
+      ? food.allergies.map((a) => String(a).trim()).filter(Boolean).join(', ')
+      : 'None'
+    : String(food.allergies || 'None').trim() || 'None';
+
+  const colorsVal = Array.isArray(fashion.colors)
+    ? fashion.colors.map((c) => String(c).trim()).filter(Boolean).join(', ') || 'Neutral & Earth Tones'
+    : String(fashion.colors || 'Neutral & Earth Tones');
+
+  const cookingTimeVal = String(food.cookingTime || food.preferredCookingTime || '20 - 30 minutes');
+  const travelDaysVal = String(travel.days || travel.tripLength || '5 - 7 Days (1 Week)');
+
   const interests = Array.isArray(travel.interests)
     ? travel.interests.map((i) => String(i).trim()).filter(Boolean).slice(0, 10)
     : current.travel.interests;
@@ -76,15 +89,15 @@ export function updatePreferencesByUserId(db, userId, payload = {}) {
   `).run(
     String(food.diet || 'Any Diet'),
     String(food.spiceLevel || 'Medium'),
-    String(food.allergies || 'None'),
-    String(food.cookingTime || '20 - 30 minutes'),
+    allergiesVal,
+    cookingTimeVal,
     String(fashion.style || 'Modern Eastern & Smart Casual'),
-    String(fashion.colors || 'Neutral & Earth Tones'),
+    colorsVal,
     String(fashion.size || 'M'),
     String(fashion.budget || 'Mid-range (Rs)'),
     normalizeFashionGender(fashion.fashionGender || fashion.audience || current.fashion?.fashionGender || 'both'),
     String(travel.budget || 'Mid-range (Rs)'),
-    String(travel.days || '5 - 7 Days (1 Week)'),
+    travelDaysVal,
     JSON.stringify(interests),
     Number(userId)
   );

@@ -52,8 +52,15 @@ export default function ProfilePage() {
       if (preferences.food) {
         setDiet(preferences.food.diet || 'Halal / All Meat');
         setSpiceLevel(preferences.food.spiceLevel || 'Medium');
-        setCookingTime(preferences.food.preferredCookingTime || '30-60 min');
-        setAllergies(preferences.food.allergies || []);
+        setCookingTime(preferences.food.cookingTime || preferences.food.preferredCookingTime || '30-60 min');
+        const rawAllergies = preferences.food.allergies;
+        if (Array.isArray(rawAllergies)) {
+          setAllergies(rawAllergies);
+        } else if (typeof rawAllergies === 'string' && rawAllergies !== 'None' && rawAllergies.trim()) {
+          setAllergies(rawAllergies.split(/[,;]+/).map((s) => s.trim()).filter(Boolean));
+        } else {
+          setAllergies([]);
+        }
       }
       if (preferences.fashion) {
         setFashionGender(preferences.fashion.fashionGender || 'both');
@@ -63,7 +70,7 @@ export default function ProfilePage() {
       }
       if (preferences.travel) {
         setTravelBudget(preferences.travel.budget || 'Moderate');
-        setTravelTripLength(preferences.travel.tripLength || '4-7 days');
+        setTravelTripLength(preferences.travel.days || preferences.travel.tripLength || '4-7 days');
       }
     }
     apiRequest('/api/shopping-list/stores?city=all')
@@ -94,8 +101,8 @@ export default function ProfilePage() {
         food: {
           diet,
           spiceLevel,
-          preferredCookingTime: cookingTime,
-          allergies,
+          cookingTime,
+          allergies: allergies.length > 0 ? allergies.join(', ') : 'None',
         },
         fashion: {
           fashionGender,
@@ -105,7 +112,7 @@ export default function ProfilePage() {
         },
         travel: {
           budget: travelBudget,
-          tripLength: travelTripLength,
+          days: travelTripLength,
         },
       });
       await apiRequest('/api/shopping-list/settings', {

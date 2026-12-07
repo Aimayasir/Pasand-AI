@@ -74,19 +74,19 @@ export default function OnboardingPage() {
         food: {
           diet: foodDiet,
           spiceLevel: foodSpice,
-          preferredCookingTime: foodTime,
-          allergies,
+          cookingTime: foodTime,
+          allergies: allergies.length > 0 ? allergies.join(', ') : 'None',
         },
         fashion: {
           fashionGender,
           style: fashionStyle,
-          colors: fashionColors,
+          colors: fashionColors.length > 0 ? fashionColors.join(', ') : 'Neutral & Earth Tones',
           size: fashionSize,
           budget: fashionBudget,
         },
         travel: {
           budget: travelBudget,
-          tripLength: travelTripLength,
+          days: travelTripLength,
           interests: travelInterests,
         },
       });
