@@ -78,6 +78,10 @@ export default function LandingPage() {
             Personalized Pakistani recipes, fashion and travel recommendations.
           </p>
 
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary-soft border border-primary/25 text-xs font-semibold text-primary">
+            Free for everyone during beta
+          </div>
+
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
               to="/register"
@@ -231,10 +235,10 @@ export default function LandingPage() {
       <section className="py-16 px-4 sm:px-8 max-w-4xl mx-auto w-full">
         <div className="rounded-3xl bg-gradient-to-r from-primary via-travel to-primary p-8 sm:p-12 text-center text-white shadow-xl">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Ready to upgrade your Pakistani lifestyle experience?
+            Ready to personalize your Pakistani lifestyle experience?
           </h2>
           <p className="mt-2 text-sm text-primary-soft max-w-xl mx-auto">
-            Create an account in 30 seconds and generate your first personalized recipe, outfit, or travel plan today.
+            Free during beta — create an account in 30 seconds and generate your first personalized recipe, outfit, or travel plan today.
           </p>
           <div className="mt-6 flex justify-center">
             <Link

@@ -11,11 +11,13 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
+import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
 const ALLERGY_OPTIONS = ['Nuts', 'Dairy', 'Gluten', 'Egg', 'Shellfish', 'Soy', 'Fish'];
 
 export default function BillingPage() {
+  const { premiumEnabled } = useAuth();
   const { success, error, info } = useToast();
   const [loading, setLoading] = useState(true);
   const [statusData, setStatusData] = useState(null);
@@ -130,17 +132,28 @@ export default function BillingPage() {
   return (
     <div className="space-y-6 pb-12 max-w-4xl">
       <div>
-        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-          <CreditCard className="w-6 h-6 text-primary" />
-          Billing, Usage & Family Profiles
-        </h2>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
+            {premiumEnabled ? <CreditCard className="w-6 h-6 text-primary" /> : <Users className="w-6 h-6 text-primary" />}
+            {premiumEnabled ? 'Billing, Usage & Family Profiles' : 'Family Profiles'}
+          </h2>
+          {!premiumEnabled && (
+            <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-soft text-primary">
+              Free for everyone during beta
+            </span>
+          )}
+        </div>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Manage your subscription, check daily/weekly limits, and configure family allergy profiles.
+          {premiumEnabled
+            ? 'Manage your subscription, check daily/weekly limits, and configure family allergy profiles.'
+            : 'Configure up to 4 family member allergy & dietary profiles — included free for everyone during beta.'}
         </p>
       </div>
 
-      {/* Current Plan & Usage Meters */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {premiumEnabled && (
+        <>
+          {/* Current Plan & Usage Meters */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -277,6 +290,8 @@ export default function BillingPage() {
           )}
         </div>
       </div>
+        </>
+      )}
 
       {/* Family Profiles Section */}
       <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
@@ -284,10 +299,10 @@ export default function BillingPage() {
           <div className="flex items-center gap-2">
             <Users className="w-5 h-5 text-primary" />
             <h3 className="font-bold text-base text-slate-900 dark:text-white">
-              Family Profiles ({familyProfiles.length} / {usage.maxProfiles || 1})
+              Family Profiles ({familyProfiles.length} / {usage.maxProfiles || 4})
             </h3>
           </div>
-          {!isPremium && (
+          {premiumEnabled && !isPremium && (
             <span className="text-[11px] text-warning font-semibold">
               Free: 1 profile • Premium: up to 4
             </span>

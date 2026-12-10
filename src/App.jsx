@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { ProtectedRoute, PublicOnlyRoute } from './components/auth/ProtectedRoute';
 
@@ -26,6 +26,12 @@ import B2BPortalPage from './pages/B2BPortalPage';
 import AdminPage from './pages/AdminPage';
 import CookModePage from './pages/CookModePage';
 import ReferralsPage from './pages/ReferralsPage';
+
+function PremiumGateRoute({ children }) {
+  const { premiumEnabled } = useAuth();
+  if (!premiumEnabled) return <Navigate to="/family" replace />;
+  return children;
+}
 
 export default function App() {
   return (
@@ -104,8 +110,23 @@ export default function App() {
                 <Route path="/history" element={<HistoryPage />} />
                 <Route path="/shopping-list" element={<ShoppingListPage />} />
                 <Route path="/planner" element={<PlannerPage />} />
-                <Route path="/pricing" element={<PricingPage />} />
-                <Route path="/billing" element={<BillingPage />} />
+                <Route path="/family" element={<BillingPage />} />
+                <Route
+                  path="/pricing"
+                  element={
+                    <PremiumGateRoute>
+                      <PricingPage />
+                    </PremiumGateRoute>
+                  }
+                />
+                <Route
+                  path="/billing"
+                  element={
+                    <PremiumGateRoute>
+                      <BillingPage />
+                    </PremiumGateRoute>
+                  }
+                />
                 <Route path="/referrals" element={<ReferralsPage />} />
                 <Route path="/b2b" element={<B2BPortalPage />} />
                 <Route path="/admin" element={<AdminPage />} />

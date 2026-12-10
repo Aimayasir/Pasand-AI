@@ -40,9 +40,10 @@ Personalized Pakistani recipes, fashion and travel recommendations — powered b
   - Per-slot **Lock/Unlock**, **Swap** (next best match), and **Remove**, plus **Regenerate** keeping locked slots.
 - **Smart Shopping List**:
   - Merges duplicate ingredients across the week's meal plan using `parseQuantity`, sums compatible units, groups items by category (`vegetables`, `meat`, `dairy`, `spices`, `pantry`), shows PKR estimate when prices exist (`estimate unavailable` otherwise), and supports **Print View** and **Share on WhatsApp** (`wa.me`).
-- **Free vs Premium Plans (`/pricing`, `/billing`)**:
-  - **Free (Rs. 0/mo)**: 10 AI recommendations/day, 1 meal plan/week, 1 profile.
-  - **Premium (Rs. 999/mo)**: Unlimited AI recommendations, unlimited weekly meal plans, WhatsApp shopping list export, and up to 4 family profiles with separate allergy screening.
+- **Free During Beta (`PREMIUM_ENABLED=false` by default)**:
+  - All features are **free for everyone during beta**: unlimited weekly meal plans, WhatsApp shopping list export, and up to 4 family allergy profiles (`/family`).
+  - Fair-use protection for shared Gemini API quotas is configurable via `FAIR_USE_DAILY_AI_LIMIT` (default `30`/day) and `FAIR_USE_MAX_PER_MINUTE` (default `5`/min), plus an automatic 429 circuit breaker that serves local deterministic fallback results when Gemini is rate-limited.
+  - Consumer billing/pricing code remains intact and can be re-enabled anytime by setting `PREMIUM_ENABLED=true`.
   - Includes a payment-provider abstraction (`Sandbox Mock Checkout` + placeholder adapters for `JazzCash` and `Easypaisa`). No real card data is stored.
 
 ---

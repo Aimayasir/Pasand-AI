@@ -1238,8 +1238,11 @@ async function runTests() {
   assert(turmericItem && turmericItem.quantity === '10 ml' && turmericItem.category === 'spices', `Expected merged Turmeric = 10 ml (spices), got ${JSON.stringify(turmericItem)}`);
   assert(merged.costLabel === 'estimate unavailable', `Expected 'estimate unavailable' when prices are null, got ${merged.costLabel}`);
 
-  // 3. Usage limits + Billing (Free vs Premium) via HTTP routes
-  const billingApp = createApp({ getDb: () => upgradeDb });
+  // 3. Usage limits + Billing (Free vs Premium) via HTTP routes (with PREMIUM_ENABLED=true)
+  const prevPremiumFlag = process.env.PREMIUM_ENABLED;
+  process.env.PREMIUM_ENABLED = 'true';
+  try {
+    const billingApp = createApp({ getDb: () => upgradeDb });
   const planGen1 = await invokeApp(billingApp, {
     url: '/api/planner/generate',
     headers: { authorization: `Bearer ${loginRes.body.token}` },
@@ -1290,7 +1293,14 @@ async function runTests() {
     url: `/api/planner/${planGenPremium.body.plan.id}/export`,
     headers: { authorization: `Bearer ${loginRes.body.token}` },
   });
-  assert(exportPremium.status === 200 && exportPremium.body.whatsappUrl.startsWith('https://wa.me/'), 'Premium WhatsApp export failed');
+    assert(exportPremium.status === 200 && exportPremium.body.whatsappUrl.startsWith('https://wa.me/'), 'Premium WhatsApp export failed');
+  } finally {
+    if (prevPremiumFlag === undefined) {
+      delete process.env.PREMIUM_ENABLED;
+    } else {
+      process.env.PREMIUM_ENABLED = prevPremiumFlag;
+    }
+  }
 
   console.log('✓ Phase 14 Meal Planner, Shopping Merge, Occasion Mode & Usage Limits passed.');
 
@@ -1868,6 +1878,118 @@ async function runTests() {
   assert(parseIso8601Duration('PT1H5M') === 3900, 'Duration PT1H5M should be 3900s');
 
   console.log('✓ Phase 21 Recipe YouTube Videos, Grounding & Search URL Encoding passed.');
+
+  // =========================================================
+  // TEST 22: Free Beta Mode (PREMIUM_ENABLED=false), Fair-Use Limits & Gemini 429 Circuit Breaker
+  // =========================================================
+  console.log('\n[Test 22] Verifying Free Beta Mode, Fair-Use Limits & Gemini 429 Circuit Breaker...');
+  const { resetFairUseRateLimitsForTests } = await import('./server/middleware/usageLimits.js');
+  const { resetGeminiCircuitBreakerForTests, isGeminiCircuitOpen } = await import('./server/index.js');
+
+  const savedPremium = process.env.PREMIUM_ENABLED;
+  const savedDailyLimit = process.env.FAIR_USE_DAILY_AI_LIMIT;
+  const savedMinuteLimit = process.env.FAIR_USE_MAX_PER_MINUTE;
+
+  try {
+    process.env.PREMIUM_ENABLED = 'false';
+    process.env.FAIR_USE_DAILY_AI_LIMIT = '2';
+    process.env.FAIR_USE_MAX_PER_MINUTE = '10';
+    resetFairUseRateLimitsForTests();
+    resetGeminiCircuitBreakerForTests();
+
+    const betaDb = initDb(':memory:');
+    let llmCallCount = 0;
+    const betaApp = createApp({
+      getDb: () => betaDb,
+      generateText: async () => {
+        llmCallCount += 1;
+        const err = new Error('429 RESOURCE_EXHAUSTED: Gemini quota exceeded');
+        err.status = 429;
+        throw err;
+      },
+    });
+
+    const cfgRes = await invokeApp(betaApp, { method: 'GET', url: '/api/config' });
+    assert(
+      cfgRes.status === 200 && cfgRes.body.premiumEnabled === false && cfgRes.body.betaFree === true,
+      `Expected /api/config premiumEnabled=false, got ${JSON.stringify(cfgRes.body)}`
+    );
+
+    const betaReg = await invokeApp(betaApp, {
+      url: '/api/auth/register',
+      body: {
+        name: 'Beta User',
+        email: 'betauser@pasand.ai',
+        password: 'Password123!',
+        confirmPassword: 'Password123!',
+      },
+    });
+    assert(betaReg.status === 201 && betaReg.body.token, 'Beta user registration failed');
+    const betaAuthHeader = { authorization: `Bearer ${betaReg.body.token}` };
+
+    // Multiple meal plans & WhatsApp export must NEVER return 402/403
+    const p1 = await invokeApp(betaApp, {
+      url: '/api/planner/generate',
+      headers: betaAuthHeader,
+      body: { occasionMode: 'normal', familySize: 4 },
+    });
+    const p2 = await invokeApp(betaApp, {
+      url: '/api/planner/generate',
+      headers: betaAuthHeader,
+      body: { occasionMode: 'eid', familySize: 4, keepLocked: false },
+    });
+    assert(p1.status === 201 && p2.status === 201, `Beta meal plans must succeed without 402 (got ${p1.status}, ${p2.status})`);
+
+    const expRes = await invokeApp(betaApp, {
+      url: `/api/planner/${p2.body.plan.id}/export`,
+      headers: betaAuthHeader,
+    });
+    assert(expRes.status === 200, `Beta shopping export must succeed without 403 (got ${expRes.status})`);
+
+    // Deterministic features must NOT consume AI fair-use quota; 1st AI recommend triggers 429 breaker + fallback
+    const rec1 = await invokeApp(betaApp, {
+      url: '/api/recommend',
+      headers: betaAuthHeader,
+      body: { category: 'recipes', freeText: 'chicken biryani dinner' },
+    });
+    assert(rec1.status === 200 && rec1.body.fallbackFromLocal === true, '1st AI call on 429 should serve local fallback');
+    assert(isGeminiCircuitOpen(), 'Gemini 429 should open global circuit breaker');
+    assert(llmCallCount === 1, `Expected 1 LLM call before breaker opened, got ${llmCallCount}`);
+
+    // 2nd AI recommend while circuit is open must NOT call LLM again, and still returns 200 fallback
+    const rec2 = await invokeApp(betaApp, {
+      url: '/api/recommend',
+      headers: betaAuthHeader,
+      body: { category: 'recipes', freeText: 'mutton karahi lunch' },
+    });
+    assert(rec2.status === 200 && rec2.body.fallbackFromLocal === true, '2nd AI call should still serve local fallback');
+    assert(llmCallCount === 1, `Circuit breaker should skip LLM call (expected 1, got ${llmCallCount})`);
+
+    // 3rd AI recommend exceeds FAIR_USE_DAILY_AI_LIMIT=2 -> 429 polite message (never 402!)
+    const rec3 = await invokeApp(betaApp, {
+      url: '/api/recommend',
+      headers: betaAuthHeader,
+      body: { category: 'recipes', freeText: 'nihari breakfast' },
+    });
+    assert(
+      rec3.status === 429 &&
+        rec3.body.code === 'fair_use_exceeded' &&
+        rec3.body.upgradeRequired === false &&
+        rec3.body.error.includes('Daily fair-use limit reached'),
+      `Expected 429 fair_use_exceeded, got ${rec3.status}: ${JSON.stringify(rec3.body)}`
+    );
+  } finally {
+    resetGeminiCircuitBreakerForTests();
+    resetFairUseRateLimitsForTests();
+    if (savedPremium === undefined) delete process.env.PREMIUM_ENABLED;
+    else process.env.PREMIUM_ENABLED = savedPremium;
+    if (savedDailyLimit === undefined) delete process.env.FAIR_USE_DAILY_AI_LIMIT;
+    else process.env.FAIR_USE_DAILY_AI_LIMIT = savedDailyLimit;
+    if (savedMinuteLimit === undefined) delete process.env.FAIR_USE_MAX_PER_MINUTE;
+    else process.env.FAIR_USE_MAX_PER_MINUTE = savedMinuteLimit;
+  }
+
+  console.log('✓ Phase 22 Free Beta Mode, Fair-Use Limits & Gemini 429 Circuit Breaker passed.');
 
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }

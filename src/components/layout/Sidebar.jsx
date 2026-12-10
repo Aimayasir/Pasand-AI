@@ -38,8 +38,18 @@ const NAV_ITEMS = [
 ];
 
 export default function Sidebar({ mobileOpen, setMobileOpen }) {
-  const { user, logout } = useAuth();
+  const { user, logout, premiumEnabled } = useAuth();
   const navigate = useNavigate();
+
+  const visibleNavItems = NAV_ITEMS.filter((item) => {
+    if (!premiumEnabled && item.path === '/pricing') return false;
+    return true;
+  }).map((item) => {
+    if (!premiumEnabled && item.path === '/billing') {
+      return { ...item, name: 'Family Profiles', path: '/family' };
+    }
+    return item;
+  });
 
   const handleLogout = async () => {
     await logout();
@@ -67,7 +77,12 @@ export default function Sidebar({ mobileOpen, setMobileOpen }) {
 
       {/* Navigation Links */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        {NAV_ITEMS.map((item) => {
+        {!premiumEnabled && (
+          <div className="mx-1 mb-2 px-3 py-1.5 rounded-xl bg-primary-soft/70 border border-primary/20 text-[11px] font-semibold text-primary text-center">
+            Free for everyone during beta
+          </div>
+        )}
+        {visibleNavItems.map((item) => {
           const Icon = item.icon;
           return (
             <NavLink

@@ -19,6 +19,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
+import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 
@@ -34,6 +35,7 @@ const TABS = [
 ];
 
 export default function B2BPortalPage() {
+  const { premiumEnabled } = useAuth();
   const { isDark } = useTheme();
   const { success, error, info } = useToast();
 
@@ -423,9 +425,9 @@ export default function B2BPortalPage() {
               onChange={(e) => setNewOrgPlan(e.target.value)}
               className="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs sm:text-sm"
             >
-              <option value="starter">Starter (Rs. 4,999/mo)</option>
-              <option value="business">Business (Rs. 19,999/mo)</option>
-              <option value="enterprise">Enterprise (Rs. 59,999/mo)</option>
+              <option value="starter">{premiumEnabled ? 'Starter (Rs. 4,999/mo)' : 'Starter (Contact us)'}</option>
+              <option value="business">{premiumEnabled ? 'Business (Rs. 19,999/mo)' : 'Business (Contact us)'}</option>
+              <option value="enterprise">{premiumEnabled ? 'Enterprise (Rs. 59,999/mo)' : 'Enterprise (Contact us)'}</option>
             </select>
           </div>
           <button
@@ -842,7 +844,9 @@ export default function B2BPortalPage() {
                   >
                     <div className="space-y-2">
                       <h4 className="font-bold text-base">{p.name}</h4>
-                      <div className="text-2xl font-extrabold">Rs. {p.pricePkr.toLocaleString()}/mo</div>
+                      <div className="text-2xl font-extrabold">
+                        {premiumEnabled ? `Rs. ${p.pricePkr.toLocaleString()}/mo` : 'Contact us'}
+                      </div>
                       <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-400">
                         {p.features.map((f, i) => (
                           <li key={i}>✓ {f}</li>

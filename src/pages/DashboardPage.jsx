@@ -21,7 +21,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 
 export default function DashboardPage() {
-  const { user } = useAuth();
+  const { user, premiumEnabled } = useAuth();
   const { isDark } = useTheme();
   const { success, error } = useToast();
   const navigate = useNavigate();
@@ -310,47 +310,51 @@ export default function DashboardPage() {
       </div>
 
       {/* Plan, Usage & Weekly Meal Plan Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Current Plan</span>
-              <Crown className={`w-4 h-4 ${dashboardData?.plan?.id === 'premium' ? 'text-warning' : 'text-slate-400'}`} />
+      <div className={`grid grid-cols-1 ${premiumEnabled ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2'} gap-4`}>
+        {premiumEnabled && (
+          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
+                <span className="text-xs font-semibold uppercase tracking-wider">Current Plan</span>
+                <Crown className={`w-4 h-4 ${dashboardData?.plan?.id === 'premium' ? 'text-warning' : 'text-slate-400'}`} />
+              </div>
+              <div className="text-xl font-bold text-slate-900 dark:text-white">
+                {dashboardData?.plan?.name || 'Free'}
+              </div>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Rs. {Number(dashboardData?.plan?.pricePkr || 0).toLocaleString()} / month
+              </p>
             </div>
-            <div className="text-xl font-bold text-slate-900 dark:text-white">
-              {dashboardData?.plan?.name || 'Free'}
-            </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Rs. {Number(dashboardData?.plan?.pricePkr || 0).toLocaleString()} / month
-            </p>
+            <Link to="/billing" className="mt-3 text-xs font-semibold text-primary hover:text-primary-dark">
+              Manage billing →
+            </Link>
           </div>
-          <Link to="/billing" className="mt-3 text-xs font-semibold text-primary hover:text-primary-dark">
-            Manage billing →
-          </Link>
-        </div>
+        )}
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Usage Today</span>
-              <Sparkles className="w-4 h-4 text-primary" />
+        {premiumEnabled && (
+          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2">
+                <span className="text-xs font-semibold uppercase tracking-wider">Usage Today</span>
+                <Sparkles className="w-4 h-4 text-primary" />
+              </div>
+              <div className="text-xl font-bold text-slate-900 dark:text-white">
+                {dashboardData?.usage?.aiRecommendationsToday || 0} / {dashboardData?.usage?.dailyAiLimit ?? '∞'}
+              </div>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">AI recommendations used today</p>
             </div>
-            <div className="text-xl font-bold text-slate-900 dark:text-white">
-              {dashboardData?.usage?.aiRecommendationsToday || 0} / {dashboardData?.usage?.dailyAiLimit ?? '∞'}
-            </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">AI recommendations used today</p>
+            {dashboardData?.usage?.dailyAiLimit && (
+              <div className="mt-3 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div
+                  className="h-full bg-primary rounded-full"
+                  style={{
+                    width: `${Math.min(100, ((dashboardData?.usage?.aiRecommendationsToday || 0) / dashboardData.usage.dailyAiLimit) * 100)}%`,
+                  }}
+                />
+              </div>
+            )}
           </div>
-          {dashboardData?.usage?.dailyAiLimit && (
-            <div className="mt-3 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div
-                className="h-full bg-primary rounded-full"
-                style={{
-                  width: `${Math.min(100, ((dashboardData?.usage?.aiRecommendationsToday || 0) / dashboardData.usage.dailyAiLimit) * 100)}%`,
-                }}
-              />
-            </div>
-          )}
-        </div>
+        )}
 
         <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
           <div>
@@ -379,25 +383,45 @@ export default function DashboardPage() {
           </Link>
         </div>
 
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-primary-soft dark:from-amber-950/30 dark:to-primary-soft/30 border border-amber-200/70 dark:border-amber-800/50 shadow-xs flex flex-col justify-between">
-          <div>
-            <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 font-bold text-xs uppercase tracking-wider mb-1.5">
-              <Crown className="w-4 h-4" />
-              {dashboardData?.plan?.id === 'premium' ? 'Premium Active' : 'Go Premium'}
+        {premiumEnabled ? (
+          <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-primary-soft dark:from-amber-950/30 dark:to-primary-soft/30 border border-amber-200/70 dark:border-amber-800/50 shadow-xs flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 font-bold text-xs uppercase tracking-wider mb-1.5">
+                <Crown className="w-4 h-4" />
+                {dashboardData?.plan?.id === 'premium' ? 'Premium Active' : 'Go Premium'}
+              </div>
+              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                {dashboardData?.plan?.id === 'premium'
+                  ? 'Enjoy unlimited AI, meal plans, WhatsApp export & 4 family profiles.'
+                  : 'Unlock unlimited AI, weekly plans, WhatsApp export & 4 family profiles.'}
+              </p>
             </div>
-            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              {dashboardData?.plan?.id === 'premium'
-                ? 'Enjoy unlimited AI, meal plans, WhatsApp export & 4 family profiles.'
-                : 'Unlock unlimited AI, weekly plans, WhatsApp export & 4 family profiles.'}
-            </p>
+            <Link
+              to={dashboardData?.plan?.id === 'premium' ? '/billing' : '/pricing'}
+              className="mt-3 py-2 px-3 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold text-center"
+            >
+              {dashboardData?.plan?.id === 'premium' ? 'Manage Plan' : 'Upgrade — Rs. 999/mo'}
+            </Link>
           </div>
-          <Link
-            to={dashboardData?.plan?.id === 'premium' ? '/billing' : '/pricing'}
-            className="mt-3 py-2 px-3 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold text-center"
-          >
-            {dashboardData?.plan?.id === 'premium' ? 'Manage Plan' : 'Upgrade — Rs. 999/mo'}
-          </Link>
-        </div>
+        ) : (
+          <div className="p-5 rounded-2xl bg-primary-soft/50 dark:bg-primary-soft/20 border border-primary/20 shadow-xs flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-1.5 text-primary font-bold text-xs uppercase tracking-wider mb-1.5">
+                <Sparkles className="w-4 h-4" />
+                Free for everyone during beta
+              </div>
+              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                Unlimited meal plans, WhatsApp shopping list export, and up to 4 family allergy profiles are unlocked for all users.
+              </p>
+            </div>
+            <Link
+              to="/family"
+              className="mt-3 py-2 px-3 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold text-center"
+            >
+              Manage Family Profiles →
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* Charts Section */}
@@ -599,9 +623,13 @@ export default function DashboardPage() {
       {/* Invite Friends Referral Card */}
       <div className="p-6 rounded-3xl bg-gradient-to-r from-primary to-travel text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h3 className="text-base font-bold">Invite friends, get Premium days</h3>
+          <h3 className="text-base font-bold">
+            {premiumEnabled ? 'Invite friends, get Premium days' : 'Invite friends & earn your Early Supporter badge'}
+          </h3>
           <p className="text-xs text-primary-soft max-w-xl">
-            Share your Pasand AI referral link. When a friend signs up, finishes onboarding, and tries their first recommendation, you both get 7 days of Premium!
+            {premiumEnabled
+              ? 'Share your Pasand AI referral link. When a friend signs up, finishes onboarding, and tries their first recommendation, you both get 7 days of Premium!'
+              : 'Share your Pasand AI referral link. When friends sign up and try their first recommendation, you unlock the Early Supporter badge!'}
           </p>
         </div>
         <Link

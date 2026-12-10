@@ -1,3 +1,5 @@
+import { getFairUseConfig, isPremiumEnabled } from '../config/features.js';
+
 export function getDailyPeriodKey(date = new Date()) {
   return date.toISOString().slice(0, 10);
 }
@@ -107,6 +109,31 @@ export function getUserPlanAndUsage(db, userId) {
   const profilesRow = db
     .prepare('SELECT COUNT(*) AS cnt FROM family_profiles WHERE user_id = ?')
     .get(Number(userId));
+
+  if (!isPremiumEnabled()) {
+    const fairUse = getFairUseConfig();
+    return {
+      plan: {
+        ...plan,
+        id: 'beta_free',
+        name: 'Free Beta',
+        pricePkr: 0,
+        dailyAiLimit: fairUse.dailyAiLimit,
+        weeklyPlanLimit: null,
+        maxProfiles: 4,
+        canExportShoppingList: true,
+      },
+      subscription,
+      usage: {
+        aiRecommendationsToday: aiToday,
+        dailyAiLimit: fairUse.dailyAiLimit,
+        mealPlansThisWeek: plansThisWeek,
+        weeklyPlanLimit: null,
+        familyProfilesCount: profilesRow ? Number(profilesRow.cnt) : 0,
+        maxProfiles: 4,
+      },
+    };
+  }
 
   return {
     plan,

@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Gift, Copy, MessageCircle, Users, CheckCircle2, Award, Loader2 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
+import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
 export default function ReferralsPage() {
+  const { premiumEnabled } = useAuth();
   const { success, error } = useToast();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -28,7 +30,9 @@ export default function ReferralsPage() {
   };
 
   const waHref = `https://wa.me/?text=${encodeURIComponent(
-    `Join me on Pasand AI (Aap ki pasand, AI ki samajh) and get 7 days of Premium free! Sign up with my link: ${referralLink}`
+    premiumEnabled
+      ? `Join me on Pasand AI (Aap ki pasand, AI ki samajh) and get 7 days of Premium free! Sign up with my link: ${referralLink}`
+      : `Join me on Pasand AI (Aap ki pasand, AI ki samajh) — completely free during beta! Sign up with my link: ${referralLink}`
   )}`;
 
   return (
@@ -36,10 +40,12 @@ export default function ReferralsPage() {
       <div>
         <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
           <Gift className="w-6 h-6 text-primary" />
-          Invite Friends & Earn Premium
+          {premiumEnabled ? 'Invite Friends & Earn Premium' : 'Invite Friends & Earn Early Supporter Badge'}
         </h2>
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Share Pasand AI with friends. When they complete onboarding and generate their first recommendation, you both get 7 days of Premium!
+          {premiumEnabled
+            ? 'Share Pasand AI with friends. When they complete onboarding and generate their first recommendation, you both get 7 days of Premium!'
+            : 'Share Pasand AI with friends during beta. When they complete onboarding and generate their first recommendation, you earn your Early Supporter badge!'}
         </p>
       </div>
 
@@ -111,10 +117,14 @@ export default function ReferralsPage() {
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
                 <Award className="w-4 h-4 text-warning" />
-                Premium Days Earned
+                {premiumEnabled ? 'Premium Days Earned' : 'Early Supporter'}
               </div>
               <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
-                {stats?.totalDaysEarned ?? 0} days
+                {premiumEnabled
+                  ? `${stats?.totalDaysEarned ?? 0} days`
+                  : (stats?.qualifiedCount ?? 0) >= 1
+                    ? 'Unlocked'
+                    : 'Invite 1 friend'}
               </div>
             </div>
           </div>

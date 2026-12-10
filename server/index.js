@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import express from 'express';
 import { getDb as defaultGetDb } from './config/db.js';
+import { getPublicAppConfig } from './config/features.js';
 import { generateText, scrubKey } from './llm.js';
 import {
   buildSystemPrompt,
@@ -70,7 +71,7 @@ import {
 import { createReferralRouter } from './routes/referralRoutes.js';
 import { tryQualifyAndRewardReferral } from './services/referralService.js';
 import { createApiKeyAuthMiddleware } from './middleware/apiKeyAuth.js';
-import { requireAiQuota } from './middleware/usageLimits.js';
+import { recordFairUseMinuteHit, requireAiQuota } from './middleware/usageLimits.js';
 import { getDailyPeriodKey, incrementUsageCounter } from './models/subscriptionModel.js';
 import { getPreferencesByUserId } from './models/preferencesModel.js';
 import { listAllRecipesFromDb } from './models/recipeModel.js';
@@ -238,10 +239,45 @@ function normalizeTasteItems(list) {
     .slice(0, 30);
 }
 
+const GEMINI_CIRCUIT_COOLDOWN_MS = 60_000;
+let geminiCircuitOpenUntil = 0;
+
+export function resetGeminiCircuitBreakerForTests() {
+  geminiCircuitOpenUntil = 0;
+}
+
+export function isGeminiCircuitOpen() {
+  return Date.now() < geminiCircuitOpenUntil;
+}
+
+function isQuota429Error(err) {
+  if (!err) return false;
+  if (err.status === 429 || err.code === 429) return true;
+  const msg = String(err.message || '');
+  return /\b429\b|RESOURCE_EXHAUSTED|quota/i.test(msg);
+}
+
+async function callGenTextWithBreaker(genText, params) {
+  if (isGeminiCircuitOpen()) {
+    const err = new Error('AI quota temporarily busy (circuit breaker active).');
+    err.status = 429;
+    err.code = 'gemini_circuit_open';
+    throw err;
+  }
+  try {
+    return await genText(params);
+  } catch (err) {
+    if (isQuota429Error(err)) {
+      geminiCircuitOpenUntil = Date.now() + GEMINI_CIRCUIT_COOLDOWN_MS;
+    }
+    throw err;
+  }
+}
+
 async function generateWithSchema({ system, user, schema, responseSchema, repairBuilder }, deps = {}) {
   const genText = deps.generateText || generateText;
 
-  let rawText = await genText({ system, user, responseSchema });
+  let rawText = await callGenTextWithBreaker(genText, { system, user, responseSchema });
   let parsed = null;
   let firstParseError = 'Could not parse JSON.';
   try {
@@ -267,7 +303,7 @@ async function generateWithSchema({ system, user, schema, responseSchema, repair
     zodError,
   });
 
-  rawText = await genText({ system, user: repairUser, responseSchema });
+  rawText = await callGenTextWithBreaker(genText, { system, user: repairUser, responseSchema });
   let repairedParsed = null;
   let repairParseError = null;
   try {
@@ -860,6 +896,10 @@ export function createApp(deps = {}) {
     res.json({ ok: true });
   });
 
+  app.get('/api/config', (_req, res) => {
+    res.json(getPublicAppConfig());
+  });
+
   // Auth & User management
   app.use('/api/auth', createAuthRouter({ getDb, requireAuth, authRateLimiter }));
   app.use('/api/profile', createProfileRouter({ getDb, requireAuth }));
@@ -1028,6 +1068,7 @@ export function createApp(deps = {}) {
       });
 
       incrementUsageCounter(db, req.user.id, 'ai_recommendations', getDailyPeriodKey());
+      recordFairUseMinuteHit(db, req.user.id);
       try {
         tryQualifyAndRewardReferral(db, req.user.id);
       } catch {
