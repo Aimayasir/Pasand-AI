@@ -21,6 +21,8 @@ function hydrateRecipeRow(row) {
     serving_suggestions: JSON.parse(row.serving_suggestions_json || '[]'),
     tags: JSON.parse(row.tags_json || '[]'),
     source: row.source || null,
+    course: row.course || 'main',
+    dataStatus: row.data_status || 'verified',
   };
 }
 

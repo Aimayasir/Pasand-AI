@@ -26,22 +26,45 @@ export function loadTravelDestinations(dataPath = TRAVEL_DATA_PATH) {
 function mapPreferenceToCategory(prefText) {
   const s = String(prefText || '').toLowerCase();
   const matched = new Set();
-  if (/(mountain|hill|northern|hunza|skardu|swat|naran|kaghan|murree|neelum|trek|adventure)/.test(s)) {
+  if (/(mountain|hill|northern|hunza|skardu|swat|naran|kaghan|murree|neelum|trek|adventure|galiyat|ziarat|gorakh|nature|wildlife)/.test(s)) {
     matched.add('mountains');
   }
-  if (/(heritage|historic|fort|mosque|ruin|museum|culture|cultural|lahore|taxila|mohenjo)/.test(s)) {
+  if (/(heritage|historic|fort|mosque|ruin|museum|culture|cultural|lahore|taxila|mohenjo|pilgrimage|religious|shrine|gurdwara|katas|desert|rural|cholistan|thar|derawar)/.test(s)) {
     matched.add('heritage');
   }
-  if (/(beach|coast|coastal|sea|island|gwadar|makran|kund|clifton|astola)/.test(s)) {
+  if (/(beach|coast|coastal|sea|island|gwadar|makran|kund|clifton|astola|ormara|pasni)/.test(s)) {
     matched.add('beach');
   }
-  if (/(lake|jheel|attabad|saiful|kachura|banjosa|ratti|phander)/.test(s)) {
+  if (/(lake|jheel|attabad|saiful|kachura|banjosa|ratti|phander|keenjhar|manchar|hanna|nature|wildlife)/.test(s)) {
     matched.add('lake');
   }
-  if (/(city|urban|islamabad|karachi|lahore|shopping|food)/.test(s)) {
+  if (/(city|urban|islamabad|karachi|lahore|shopping|food|family-friendly)/.test(s)) {
     matched.add('city');
   }
   return matched;
+}
+
+const PROVINCE_MATCHERS = [
+  { key: 'punjab', test: /\b(punjab|lahore|multan|bahawalpur|rawalpindi|murree|cholistan|taxila|chakwal|sialkot)\b/i, match: (p) => p.includes('punjab') },
+  { key: 'sindh', test: /\b(sindh|karachi|hyderabad|thatta|sukkur|larkana|tharparkar|gorakh|mohenjo)\b/i, match: (p) => p.includes('sindh') },
+  { key: 'kpk', test: /\b(kpk|khyber pakhtunkhwa|peshawar|swat|chitral|naran|kaghan|abbottabad|nathia|kumrat|kalash)\b/i, match: (p) => p.includes('khyber') || p.includes('kpk') },
+  { key: 'balochistan', test: /\b(balochistan|quetta|gwadar|ziarat|hingol|kund malir|makran|pasni|ormara)\b/i, match: (p) => p.includes('balochistan') },
+  { key: 'gb', test: /\b(gilgit|baltistan|hunza|skardu|deosai|fairy meadows|astore|ghizer|khaplu|nagar)\b/i, match: (p) => p.includes('gilgit') || p.includes('baltistan') },
+  { key: 'ajk', test: /\b(azad kashmir|ajk|neelum|muzaffarabad|rawalakot|banjosa|ratti gali|arang kel|lepa)\b/i, match: (p) => p.includes('azad kashmir') || p.includes('kashmir') },
+  { key: 'islamabad', test: /\b(islamabad|margalla|faisal mosque|daman-e-koh|rawal lake)\b/i, match: (p) => p.includes('islamabad') },
+];
+
+function filterBySelectedRegion(destinations, preferences = {}, freeText = '') {
+  const regionQuery = `${preferences?.region || ''} ${preferences?.province || ''} ${preferences?.destinationType || ''} ${freeText || ''}`.trim();
+  if (!regionQuery) return destinations;
+  const matchedProvinces = PROVINCE_MATCHERS.filter((pm) => pm.test.test(regionQuery));
+  if (matchedProvinces.length === 0) return destinations;
+  const filtered = destinations.filter((d) => {
+    const prov = String(d.province || '').toLowerCase();
+    const region = String(d.region || '').toLowerCase();
+    return matchedProvinces.some((pm) => pm.match(prov) || pm.match(region));
+  });
+  return filtered.length > 0 ? filtered : destinations;
 }
 
 function mapBudgetLevel(budgetPref) {
@@ -87,11 +110,18 @@ export function retrieveTravelDestinations(
     (feedback?.disliked || []).map((d) => String(typeof d === 'string' ? d : d?.title || '').toLowerCase())
   );
 
-  const scored = destinations.map((dest) => {
+  const regionFiltered = filterBySelectedRegion(destinations, preferences, freeText);
+  const categoryFiltered =
+    wantedCategories.size > 0
+      ? regionFiltered.filter((d) => wantedCategories.has(d.category))
+      : regionFiltered;
+  const pool = categoryFiltered.length >= Math.min(3, limit) ? categoryFiltered : regionFiltered;
+
+  const scored = pool.map((dest) => {
     let score = 1.0;
 
     if (wantedCategories.size > 0 && wantedCategories.has(dest.category)) {
-      score += 3.0;
+      score += 5.0;
     }
     if (wantedBudget && dest.budgetLevel === wantedBudget) {
       score += 1.5;

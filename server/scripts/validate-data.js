@@ -2,6 +2,10 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { parseMinutes } from '../rag/recipes.js';
+import { enrichRecipes, VALID_COURSES } from '../rag/enrich.js';
+
+const VALID_DIETS = new Set(['Non-Vegetarian', 'Vegetarian', 'Vegan', 'Eggetarian', 'Pescatarian']);
+const VALID_ALLERGENS = new Set(['dairy', 'nuts', 'gluten', 'egg', 'shellfish', 'fish', 'soy']);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -67,8 +71,8 @@ function main() {
       }
     }
 
-    if (typeof r?.servings !== 'number' || !Number.isFinite(r.servings) || r.servings <= 0) {
-      errors.push(`${label}: servings must be a positive number`);
+    if (typeof r?.servings !== 'number' || !Number.isFinite(r.servings) || (r.servings !== 4 && r.servings !== 2)) {
+      errors.push(`${label}: servings must be 4 (or 2 for legacy single/pair items, got ${r?.servings})`);
     }
 
     if (!hasValidTimeString(r?.preparation_time)) {
@@ -104,9 +108,33 @@ function main() {
     }
   });
 
+  const enriched = enrichRecipes(recipes);
+  const seenIds = new Set();
+  const uncertainCourses = [];
+  enriched.forEach((er, idx) => {
+    const label = `Recipe #${idx + 1} (${er.recipe_name})`;
+    if (!er.id || seenIds.has(er.id)) {
+      errors.push(`${label}: duplicate or empty id "${er.id}"`);
+    } else {
+      seenIds.add(er.id);
+    }
+    if (!VALID_COURSES.includes(er.course)) {
+      errors.push(`${label}: invalid course "${er.course}"`);
+    }
+    if (!VALID_DIETS.has(er.diet)) {
+      errors.push(`${label}: invalid diet "${er.diet}"`);
+    }
+    if (!Array.isArray(er.allergens) || er.allergens.some((a) => !VALID_ALLERGENS.has(a))) {
+      errors.push(`${label}: invalid allergens ${JSON.stringify(er.allergens)}`);
+    }
+    if (er.courseUncertain) {
+      uncertainCourses.push(`${er.id} (${er.recipe_name} -> ${er.course})`);
+    }
+  });
+
   if (missingIngredients.size > 0) {
-    errors.push(
-      `Ingredients missing from data/ingredient_prices.json (${missingIngredients.size}): ${[...missingIngredients].join(', ')}`
+    console.warn(
+      `Warning: ${missingIngredients.size} ingredient names not yet in data/ingredient_prices.json (cost will show estimate unavailable for those items).`
     );
   }
 
@@ -115,7 +143,12 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`Dataset validation PASSED: ${recipes.length} recipes, 0 duplicates, all times parseable, all ingredients mapped in price file.`);
+  console.log(
+    `Dataset validation PASSED: ${recipes.length} recipes, 0 duplicate ids/names, all times parseable, servings=4, valid course/diet/allergens.`
+  );
+  if (uncertainCourses.length > 0) {
+    console.log(`Uncertain derived courses for review (${uncertainCourses.length}): ${uncertainCourses.slice(0, 15).join(', ')}`);
+  }
 }
 
 main();

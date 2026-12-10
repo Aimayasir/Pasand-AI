@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { BrandLogo } from '../components/BrandLogo';
+import { DATASET_COUNTS } from '../utils/constants';
 
 export default function LandingPage() {
   const { isDark, toggleTheme } = useTheme();
@@ -119,7 +120,7 @@ export default function LandingPage() {
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-white">Grounded Recipes</h3>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Curated from 115 authentic Pakistani recipes. Filtered strictly for your diet, spice tolerance, and allergens with dynamic serving scalers and shopping lists.
+              Curated from {DATASET_COUNTS.recipes} authentic Pakistani recipes. Filtered strictly for your diet, spice tolerance, and allergens with dynamic serving scalers and shopping lists.
             </p>
             <ul className="space-y-1.5 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
               <li className="flex items-center gap-1.5">

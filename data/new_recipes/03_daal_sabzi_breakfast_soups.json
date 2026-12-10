@@ -1,0 +1,2565 @@
+[
+  {
+    "recipe_name": "Dal Makhani (Creamy Black Lentils)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "60 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Whole Black Urad Dal",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Red Kidney Beans",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Butter",
+        "quantity": "4 tablespoons"
+      },
+      {
+        "name": "Cream",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Garam Masala",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Soak urad dal and kidney beans overnight, then simmer until very soft.",
+      "Cook tomato puree with butter, ginger garlic, chili powder, and salt.",
+      "Simmer lentils with tomato base for 30 minutes; finish with cream and garam masala."
+    ],
+    "serving_suggestions": [
+      "Garlic Naan",
+      "Jeera Rice"
+    ]
+  },
+  {
+    "recipe_name": "Chana Dal Fry",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "30 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Chana Dal",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Boil soaked chana dal with turmeric and salt until tender.",
+      "Prepare tarka with oil, cumin, onions, ginger garlic, tomatoes, and chili powder; pour over dal and simmer 5 minutes."
+    ],
+    "serving_suggestions": [
+      "Whole Wheat Roti",
+      "Kachumber Salad"
+    ]
+  },
+  {
+    "recipe_name": "Masoor Dal Tadka",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Red Lentils",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "5 cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Dried Red Chilies",
+        "quantity": "3"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Boil washed red lentils with turmeric, chopped tomato, and salt for 15 minutes.",
+      "Heat ghee and fry sliced garlic, cumin seeds, and dried red chilies until fragrant; pour over dal."
+    ],
+    "serving_suggestions": [
+      "Steamed Basmati Rice",
+      "Mango Pickle"
+    ]
+  },
+  {
+    "recipe_name": "Maash Ki Dal (Dry White Lentils)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Split White Urad Dal",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Ginger",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "3"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Soak maash dal 30 minutes and boil until just tender (grains separate), then drain.",
+      "Saute cumin, julienned ginger, green chilies, and black pepper in ghee; toss gently with dal."
+    ],
+    "serving_suggestions": [
+      "Tandoori Roti",
+      "Mint Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Arhar Dal (Toor Dal Tadka)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Yellow Pigeon Peas",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Curry Leaves",
+        "quantity": "8"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Boil soaked arhar dal with turmeric and salt until creamy.",
+      "Temper garlic, curry leaves, onions, and tomatoes in oil and fold into dal."
+    ],
+    "serving_suggestions": [
+      "Basmati Rice",
+      "Papad"
+    ]
+  },
+  {
+    "recipe_name": "Baingan Bharta (Smoky Roasted Eggplant)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Eggplant",
+        "quantity": "2 large"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "3"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Roast eggplants directly over flame until charred and soft; peel and mash.",
+      "Saute onions, garlic, cumin, tomatoes, and green chilies in oil; fold in mashed eggplant and cook 8 minutes."
+    ],
+    "serving_suggestions": [
+      "Chapati",
+      "Plain Yogurt"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Matar (Potato & Pea Curry)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Green Peas",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute onions, cumin, ginger garlic, tomatoes, and spices in oil.",
+      "Add cubed potatoes and green peas with 1.5 cups water; simmer 15 minutes until tender."
+    ],
+    "serving_suggestions": [
+      "Roti",
+      "Steamed Rice"
+    ]
+  },
+  {
+    "recipe_name": "Tinda Masala (Apple Gourd Curry)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Apple Gourd",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Coriander Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Peel and quarter tinday.",
+      "Cook onion-tomato masala with ginger garlic and spices, add tinday, and simmer covered 15 minutes until tender."
+    ],
+    "serving_suggestions": [
+      "Whole Wheat Roti"
+    ]
+  },
+  {
+    "recipe_name": "Karela Pyaz (Bitter Gourd & Onions)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Bitter Gourd",
+        "quantity": "400 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Fennel Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Coriander Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Amchoor Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Slice karela, rub with salt, rest 15 minutes, and rinse well.",
+      "Fry karela slices in oil until golden; saute onions, tomatoes, fennel, coriander, and amchoor, then toss together."
+    ],
+    "serving_suggestions": [
+      "Chapati",
+      "Sweet Lassi"
+    ]
+  },
+  {
+    "recipe_name": "Turai Masala (Ridge Gourd Curry)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Ridge Gourd",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Peel and slice turai.",
+      "Saute onions, cumin, tomatoes, turmeric, and chili; add turai and cook covered 10 minutes in its own moisture."
+    ],
+    "serving_suggestions": [
+      "Chapati"
+    ]
+  },
+  {
+    "recipe_name": "Kaddu Chana Dal (Bottle Gourd & Lentils)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "30 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Bottle Gourd",
+        "quantity": "400 grams"
+      },
+      {
+        "name": "Chana Dal",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Soak chana dal 30 minutes.",
+      "Prepare onion-tomato masala, add dal and cubed lauki with 2 cups water, and simmer 25 minutes until tender."
+    ],
+    "serving_suggestions": [
+      "Whole Wheat Roti",
+      "Zeera Rice"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Shimla Mirch (Potato & Bell Pepper)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "18 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Bell Peppers",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2.5 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute cumin, onions, and tomatoes with turmeric and chili.",
+      "Add diced potatoes, cook 10 minutes, then add sliced bell peppers and cook 6 minutes until crisp-tender."
+    ],
+    "serving_suggestions": [
+      "Chapati"
+    ]
+  },
+  {
+    "recipe_name": "Arvi Masala (Spiced Taro Root)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Taro Root",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Carom Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Peel, slice, and pan-fry arvi until golden.",
+      "Saute carom seeds, onions, tomatoes, and spices; fold in arvi and finish with lemon juice."
+    ],
+    "serving_suggestions": [
+      "Roti"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Methi (Potato & Fenugreek Stir-Fry)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Fresh Fenugreek Leaves",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Red Chili Flakes",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2.5 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Temper cumin and garlic in oil, add cubed potatoes, turmeric, and salt; cook 10 minutes.",
+      "Add chopped methi leaves and chili flakes; stir-fry 5 minutes uncovered."
+    ],
+    "serving_suggestions": [
+      "Paratha",
+      "Plain Yogurt"
+    ]
+  },
+  {
+    "recipe_name": "Lobhiya Masala (Black-Eyed Peas Curry)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "30 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Black-Eyed Peas",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Coriander Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Garam Masala",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Boil soaked lobhiya until tender.",
+      "Cook onion-tomato-ginger-garlic masala with coriander and salt; add lobhiya and simmer 12 minutes."
+    ],
+    "serving_suggestions": [
+      "Steamed Rice",
+      "Chapati"
+    ]
+  },
+  {
+    "recipe_name": "Lahori Chana Masala",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Chickpeas",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Chana Masala",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Amchoor Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute onions and ginger garlic, add tomatoes and chana masala.",
+      "Stir in boiled chickpeas and 1 cup water; simmer 15 minutes until thick."
+    ],
+    "serving_suggestions": [
+      "Kulcha",
+      "Puri"
+    ]
+  },
+  {
+    "recipe_name": "Palak Chana (Spinach & Chickpeas)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Spinach",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Chickpeas",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2.5 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Blanch and chop spinach.",
+      "Saute onions, garlic, cumin, and tomatoes, then simmer with boiled chickpeas and spinach for 12 minutes."
+    ],
+    "serving_suggestions": [
+      "Chapati",
+      "Basmati Rice"
+    ]
+  },
+  {
+    "recipe_name": "Moong Masoor Mix Dal",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Yellow Moong Dal",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Red Lentils",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Boil moong and masoor lentils with turmeric and salt for 18 minutes.",
+      "Pour hot ghee tarka of garlic, cumin, and chili over the dal."
+    ],
+    "serving_suggestions": [
+      "Basmati Rice",
+      "Kachumber Salad"
+    ]
+  },
+  {
+    "recipe_name": "Matar Paneer (Peas & Cottage Cheese)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "quantity": "250 grams"
+      },
+      {
+        "name": "Green Peas",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Garam Masala",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cream",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute onions, ginger garlic, and tomatoes, then blend into a smooth gravy.",
+      "Simmer green peas and paneer cubes in the gravy 10 minutes; finish with garam masala and cream."
+    ],
+    "serving_suggestions": [
+      "Naan",
+      "Jeera Rice"
+    ]
+  },
+  {
+    "recipe_name": "Malai Kofta (Paneer Dumplings in Gravy)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Mughlai",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "quantity": "200 grams"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Cashews",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Cream",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Mix mashed paneer and boiled potato with salt and shape balls; fry until golden.",
+      "Simmer blended onion-tomato-cashew gravy with cardamom and cream; pour over warm koftas before serving."
+    ],
+    "serving_suggestions": [
+      "Butter Naan"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Baingan (Potato & Eggplant Curry)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Eggplant",
+        "quantity": "300 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute onions, tomatoes, turmeric, chili, and salt.",
+      "Add cubed potatoes and eggplant; cover and cook 18 minutes until tender."
+    ],
+    "serving_suggestions": [
+      "Whole Wheat Roti"
+    ]
+  },
+  {
+    "recipe_name": "Gajar Matar (Carrots & Peas Sabzi)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "18 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Carrots",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Green Peas",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "3 cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Temper cumin and garlic in oil.",
+      "Add diced carrots, green peas, turmeric, pepper, and salt; cook covered 15 minutes until tender."
+    ],
+    "serving_suggestions": [
+      "Chapati",
+      "Plain Yogurt"
+    ]
+  },
+  {
+    "recipe_name": "Bhindi Do Pyaza (Okra with Double Onions)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Okra",
+        "quantity": "450 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Coriander Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Amchoor Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Dry and slice okra; stir-fry in oil until no longer sticky and set aside.",
+      "Saute onion petals, tomatoes, and spices, then toss with fried okra for 4 minutes."
+    ],
+    "serving_suggestions": [
+      "Tandoori Roti"
+    ]
+  },
+  {
+    "recipe_name": "Baghara Baingan (Tamarind Baby Eggplant)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Mughlai",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Baby Eggplants",
+        "quantity": "400 grams"
+      },
+      {
+        "name": "Peanuts",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Sesame Seeds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Tamarind Pulp",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Curry Leaves",
+        "quantity": "8"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Slit baby eggplants crosswise and pan-sear until half cooked.",
+      "Roast and grind peanuts and sesame seeds; cook with curry leaves, cumin, chili, and tamarind pulp.",
+      "Simmer eggplants in nutty gravy 12 minutes."
+    ],
+    "serving_suggestions": [
+      "Biryani",
+      "Steamed Rice"
+    ]
+  },
+  {
+    "recipe_name": "Halwa Puri Nashta Platter",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Punjabi",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Semolina",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Chickpeas",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Knead soft puri dough with flour, salt, and 2 tbsp oil; rest 20 minutes.",
+      "Roast semolina in ghee, add sugar and 2.5 cups hot water to make fluffy suji halwa.",
+      "Roll thin puris and deep-fry until puffed; serve with spiced chana and halwa."
+    ],
+    "serving_suggestions": [
+      "Mango Pickle",
+      "Sweet Lassi"
+    ]
+  },
+  {
+    "recipe_name": "Keema Paratha (Stuffed Mince Flatbread)",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Whole Wheat Flour",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Minced Beef",
+        "quantity": "300 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Garam Masala",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Cook minced beef dry with onion, chilies, coriander, garam masala, and salt.",
+      "Stuff into wheat dough balls, roll gently, and fry on tawa with ghee until crisp."
+    ],
+    "serving_suggestions": [
+      "Plain Yogurt",
+      "Doodh Patti Chai"
+    ]
+  },
+  {
+    "recipe_name": "Anda Paratha Roll",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Karachi",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Whole Wheat Flour",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Eggs",
+        "quantity": "4"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Cook flaky parathas on a hot tawa.",
+      "Pour beaten spiced egg onto tawa and press cooked paratha over it until set.",
+      "Roll tightly and serve hot."
+    ],
+    "serving_suggestions": [
+      "Karak Chai"
+    ]
+  },
+  {
+    "recipe_name": "Nihari Nashta (Slow-Cooked Breakfast Stew)",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "120 minutes",
+    "region": "Karachi",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Beef",
+        "quantity": "700 grams"
+      },
+      {
+        "name": "Nihari Masala",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Wheat Flour",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Ginger",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "3"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Brown beef in ghee with nihari masala and salt.",
+      "Add 5 cups water and simmer 90 minutes until melt-in-the-mouth tender.",
+      "Whisk in flour slurry and simmer 10 minutes; garnish with ginger and lemon."
+    ],
+    "serving_suggestions": [
+      "Khamiri Roti",
+      "Lemon Wedges"
+    ]
+  },
+  {
+    "recipe_name": "Suji Ka Halwa (Breakfast Semolina)",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Semolina",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cardamom Pods",
+        "quantity": "4"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Water",
+        "quantity": "3 cups"
+      }
+    ],
+    "instructions": [
+      "Boil water with sugar and cardamom pods.",
+      "Roast semolina in ghee on low heat until golden and nutty.",
+      "Pour sugar syrup carefully and stir until thick and glossy; top with almonds."
+    ],
+    "serving_suggestions": [
+      "Hot Puris"
+    ]
+  },
+  {
+    "recipe_name": "Peshawari Chana & Kulcha",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Pashtun",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Chickpeas",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Baking Soda",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Simmer boiled chickpeas with onion-tomato masala, cumin, black pepper, and salt until thick.",
+      "Serve piping hot with warm tandoori kulcha."
+    ],
+    "serving_suggestions": [
+      "Peshawari Kahwa"
+    ]
+  },
+  {
+    "recipe_name": "Shakshuka Pakistani Style (Anday Tamatar)",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": "4"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "4 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Cook onions, tomatoes, green chilies, cumin, and salt into a thick sauce.",
+      "Make 4 wells, crack eggs in, cover, and cook 5 minutes until whites set."
+    ],
+    "serving_suggestions": [
+      "Warm Paratha",
+      "Toast"
+    ]
+  },
+  {
+    "recipe_name": "Paya Breakfast Stew (Trotter Curry)",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "150 minutes",
+    "region": "Punjabi",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Mutton",
+        "quantity": "800 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Coriander Powder",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Garam Masala",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1.5 teaspoons"
+      }
+    ],
+    "instructions": [
+      "Sear trotters/mutton with onions, ginger garlic, coriander, turmeric, and salt.",
+      "Add 6 cups water and simmer slowly 2.5 hours until gelatinous and rich.",
+      "Finish with garam masala."
+    ],
+    "serving_suggestions": [
+      "Naan",
+      "Lemon Wedges"
+    ]
+  },
+  {
+    "recipe_name": "Savoury Oats Daliya Masala",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Cracked Wheat",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Carrots",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Green Peas",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Lightly toast cracked wheat in a dry pan.",
+      "Temper cumin, saute carrots and peas, add daliya, 3 cups water, turmeric, and salt.",
+      "Simmer 12 minutes until soft."
+    ],
+    "serving_suggestions": [
+      "Plain Yogurt"
+    ]
+  },
+  {
+    "recipe_name": "Cheese & Herb Omelette Paratha",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Pan-Pakistani",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": "4"
+      },
+      {
+        "name": "Cheddar Cheese",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Whole Wheat Flour",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Butter",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Make 4 thin parathas.",
+      "Beat eggs with coriander, pepper, and salt; cook into soft omelettes topped with grated cheese and fold into parathas."
+    ],
+    "serving_suggestions": [
+      "Tea"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Bhujia (Quick Breakfast Potato Curry)",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": "4 medium"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Red Chili Flakes",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2.5 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Thinly slice potatoes.",
+      "Temper cumin in oil, add potatoes, turmeric, chili flakes, and salt; cook covered 12 minutes until soft."
+    ],
+    "serving_suggestions": [
+      "Puri",
+      "Paratha"
+    ]
+  },
+  {
+    "recipe_name": "Kheema & Egg Skillet",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Minced Chicken",
+        "quantity": "300 grams"
+      },
+      {
+        "name": "Eggs",
+        "quantity": "4"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Stir-fry chicken mince with onion, ginger garlic, tomato, pepper, and salt for 10 minutes.",
+      "Crack eggs on top, cover 4 minutes until set."
+    ],
+    "serving_suggestions": [
+      "Whole Wheat Toast",
+      "Paratha"
+    ]
+  },
+  {
+    "recipe_name": "Sweet French Toast Pakistani Style",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Pan-Pakistani",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Bread Slices",
+        "quantity": "8"
+      },
+      {
+        "name": "Eggs",
+        "quantity": "3"
+      },
+      {
+        "name": "Milk",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Butter",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Whisk eggs, milk, sugar, and cardamom.",
+      "Dip bread slices and pan-fry in butter until golden on both sides."
+    ],
+    "serving_suggestions": [
+      "Honey",
+      "Doodh Patti Chai"
+    ]
+  },
+  {
+    "recipe_name": "Chana & Egg Masala Bowl",
+    "category": "Breakfast",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "breakfast_main",
+    "ingredients": [
+      {
+        "name": "Chickpeas",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Eggs",
+        "quantity": "4"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute onion, tomato, cumin, and salt; simmer boiled chickpeas 8 minutes.",
+      "Top with sliced boiled eggs and chaat masala."
+    ],
+    "serving_suggestions": [
+      "Roghni Naan"
+    ]
+  },
+  {
+    "recipe_name": "Desi Chicken Corn Soup",
+    "category": "Soup",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "soup",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "250 grams"
+      },
+      {
+        "name": "Sweet Corn",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Eggs",
+        "quantity": "2"
+      },
+      {
+        "name": "Cornflour",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Soy Sauce",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Boil chicken in 5 cups water until cooked; shred chicken and reserve stock.",
+      "Bring stock, shredded chicken, corn, salt, and pepper to a boil.",
+      "Stir in cornflour slurry, then drizzle beaten eggs in slowly while stirring."
+    ],
+    "serving_suggestions": [
+      "Green Chilies in Vinegar"
+    ]
+  },
+  {
+    "recipe_name": "Hot & Sour Pakistani Soup",
+    "category": "Soup",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Karachi",
+    "course": "soup",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "200 grams"
+      },
+      {
+        "name": "Carrots",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cabbage",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Soy Sauce",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Vinegar",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Chili Sauce",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cornflour",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Egg",
+        "quantity": "1"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Simmer shredded boiled chicken and finely chopped vegetables in 5 cups chicken stock.",
+      "Season with soy sauce, vinegar, chili sauce, and salt.",
+      "Thicken with cornflour slurry and swirl in beaten egg."
+    ],
+    "serving_suggestions": [
+      "Crisp Prawn Crackers"
+    ]
+  },
+  {
+    "recipe_name": "Murg Yakhni (Spiced Chicken Broth)",
+    "category": "Soup",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "35 minutes",
+    "region": "Pan-Pakistani",
+    "course": "soup",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "5 cloves"
+      },
+      {
+        "name": "Ginger",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Black Peppercorns",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cinnamon Stick",
+        "quantity": "1"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Combine bone-in chicken, onion, garlic, ginger, whole spices, turmeric, salt, and 6 cups water.",
+      "Simmer gently 35 minutes and strain into mugs."
+    ],
+    "serving_suggestions": [
+      "Toasted Whole Wheat Bread"
+    ]
+  },
+  {
+    "recipe_name": "Lentil & Spinach Light Soup (Shorba)",
+    "category": "Soup",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "soup",
+    "ingredients": [
+      {
+        "name": "Red Lentils",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Spinach",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Simmer lentils with garlic, cumin, salt, and 5 cups water for 15 minutes.",
+      "Stir in chopped spinach for 3 minutes and finish with lemon juice."
+    ],
+    "serving_suggestions": [
+      "Whole Wheat Roti"
+    ]
+  },
+  {
+    "recipe_name": "Grilled Lemon Herb Chicken Breast",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "12 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Olive Oil",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Marinate chicken breasts with lemon juice, garlic, cumin, pepper, olive oil, and salt for 15 minutes.",
+      "Grill on a hot grill pan 5 to 6 minutes per side until juicy and cooked through."
+    ],
+    "serving_suggestions": [
+      "Kachumber Salad",
+      "Mint Yogurt"
+    ]
+  },
+  {
+    "recipe_name": "Steamed Masala Fish Parcels",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Fish Fillets",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "3 cloves"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Rub fish fillets with lemon, garlic, turmeric, cumin, coriander, and salt.",
+      "Wrap in foil or parchment and steam 12 to 15 minutes until flaky."
+    ],
+    "serving_suggestions": [
+      "Steamed Rice",
+      "Cucumber Salad"
+    ]
+  },
+  {
+    "recipe_name": "Quick Garlic Pepper Chicken Stir-Fry",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "12 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "450 grams"
+      },
+      {
+        "name": "Bell Peppers",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "5 cloves"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Soy Sauce",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Stir-fry sliced chicken strips with garlic and black pepper on high heat for 6 minutes.",
+      "Add bell peppers and soy sauce; toss 4 minutes until crisp-tender."
+    ],
+    "serving_suggestions": [
+      "Steamed Rice"
+    ]
+  },
+  {
+    "recipe_name": "Light Zucchini & Tomato Sabzi (Torai)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Zucchini",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "3 cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute cumin and garlic in 1 tbsp oil, add chopped tomatoes and turmeric.",
+      "Add sliced zucchini and salt; cook covered 10 minutes."
+    ],
+    "serving_suggestions": [
+      "Whole Wheat Chapati"
+    ]
+  },
+  {
+    "recipe_name": "Tomato & Roasted Cumin Soup",
+    "category": "Soup",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "soup",
+    "ingredients": [
+      {
+        "name": "Tomatoes",
+        "quantity": "6 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "3 cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Butter",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Simmer tomatoes, onion, garlic, and 3 cups water for 15 minutes, then blend smooth.",
+      "Finish with butter, roasted cumin, black pepper, and salt."
+    ],
+    "serving_suggestions": [
+      "Garlic Croutons"
+    ]
+  },
+  {
+    "recipe_name": "Kala Chana Soup (Black Chickpea Broth)",
+    "category": "Soup",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Punjabi",
+    "course": "soup",
+    "ingredients": [
+      {
+        "name": "Black Chickpeas",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Ginger",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Simmer boiled black chickpeas with 4 cups cooking water, garlic, ginger, cumin, pepper, and salt for 20 minutes.",
+      "Finish with fresh lemon juice."
+    ],
+    "serving_suggestions": [
+      "Fresh Coriander"
+    ]
+  },
+  {
+    "recipe_name": "Quick Cucumber & Chickpea Protein Bowl",
+    "category": "Salad",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Pan-Pakistani",
+    "course": "salad",
+    "ingredients": [
+      {
+        "name": "Chickpeas",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Cucumber",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Toss boiled chickpeas with diced cucumber, tomatoes, onion, coriander, lemon juice, chaat masala, and salt."
+    ],
+    "serving_suggestions": [
+      "Mint Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Quick Aloo Jeera (15-Minute Cumin Potatoes)",
+    "category": "Side Dish",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "side",
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": "4 medium"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Dice boiled or parboiled potatoes.",
+      "Pop cumin seeds in oil, toss potatoes with turmeric, green chilies, and salt until crisp on edges; garnish with coriander."
+    ],
+    "serving_suggestions": [
+      "Dal Tadka",
+      "Chapati"
+    ]
+  }
+]

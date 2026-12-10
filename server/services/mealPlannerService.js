@@ -35,9 +35,13 @@ function occasionAndSlotBonus(recipe, slot, occasionMode) {
   const tags = (recipe.tags || []).map((t) => String(t).toLowerCase()).join(' ');
   const text = `${cat} ${name} ${tags}`;
 
+  const course = String(recipe.course || '').toLowerCase();
+  const NON_MEAL_COURSES = new Set(['side', 'sauce_chutney', 'salad', 'beverage', 'dessert', 'bread']);
   let bonus = 0;
 
   if (slot === 'breakfast' || slot === 'sehri') {
+    if (course === 'breakfast_main' || course === 'bread') bonus += 2.5;
+    else if (NON_MEAL_COURSES.has(course)) bonus -= 6.0;
     if (/(breakfast|nashta|paratha|egg|omelette|halwa|puri|chai|lassi|khichdi|oats)/.test(text)) {
       bonus += 3.0;
     }
@@ -45,14 +49,20 @@ function occasionAndSlotBonus(recipe, slot, occasionMode) {
       bonus += 1.5;
     }
   } else if (slot === 'iftar') {
+    if (course === 'snack' || course === 'beverage' || course === 'dessert') bonus += 2.5;
+    else if (course === 'sauce_chutney') bonus -= 4.0;
     if (/(snack|chaat|pakora|samosa|roll|fruit|drink|sharbat|rooh|chana|dahi|tikka|kebab)/.test(text)) {
       bonus += 3.2;
     }
   } else if (slot === 'lunch') {
+    if (course === 'main' || course === 'rice' || course === 'soup') bonus += 2.0;
+    else if (NON_MEAL_COURSES.has(course)) bonus -= 8.0;
     if (/(lunch|main|dal|daal|rice|pulao|sabzi|curry|bhindi|aloo|palak|raita|salad)/.test(text)) {
       bonus += 2.2;
     }
   } else if (slot === 'dinner') {
+    if (course === 'main' || course === 'rice' || course === 'soup') bonus += 2.0;
+    else if (NON_MEAL_COURSES.has(course)) bonus -= 8.0;
     if (/(dinner|main|karahi|biryani|korma|nihari|haleem|kebab|tikka|gosht|handi|pulao)/.test(text)) {
       bonus += 2.2;
     }

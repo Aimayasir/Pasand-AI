@@ -5,15 +5,39 @@
     "nameUrdu": "کڑھائی والا لان تھری پیس سوٹ",
     "category": "casual",
     "gender": "women",
-    "occasion": ["casual", "everyday", "eid", "summer-gathering"],
-    "season": ["summer", "spring"],
-    "colors": ["mint green", "ivory", "pastel"],
+    "occasion": [
+      "casual",
+      "everyday",
+      "eid",
+      "summer-gathering"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "mint green",
+      "ivory",
+      "pastel"
+    ],
     "fabric": "Swiss Lawn & Chiffon Dupatta",
     "region": "Lahore / Karachi",
     "budgetLevel": "budget",
     "estimatedCostRs": 4500,
-    "tags": ["lawn", "3-piece", "printed", "embroidered", "summer", "breathable"],
-    "whereToShop": ["Khaadi", "Sapphire", "Sana Safinaz", "Alkaram Studio"],
+    "tags": [
+      "lawn",
+      "3-piece",
+      "printed",
+      "embroidered",
+      "summer",
+      "breathable"
+    ],
+    "whereToShop": [
+      "Khaadi",
+      "Sapphire",
+      "Sana Safinaz",
+      "Alkaram Studio"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -23,15 +47,38 @@
     "nameUrdu": "سفید چکن کاری کاٹن کرتی",
     "category": "casual",
     "gender": "women",
-    "occasion": ["casual", "university", "office", "ramadan"],
-    "season": ["summer", "spring"],
-    "colors": ["white", "off-white", "cream"],
+    "occasion": [
+      "casual",
+      "university",
+      "office",
+      "ramadan"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "white",
+      "off-white",
+      "cream"
+    ],
     "fabric": "Pure Cotton Chikankari",
     "region": "Karachi / Multan",
     "budgetLevel": "budget",
     "estimatedCostRs": 3200,
-    "tags": ["chikankari", "kurti", "cotton", "minimalist", "breathable"],
-    "whereToShop": ["Generation", "Khaadi", "Ethnic", "Beechtree"],
+    "tags": [
+      "chikankari",
+      "kurti",
+      "cotton",
+      "minimalist",
+      "breathable"
+    ],
+    "whereToShop": [
+      "Generation",
+      "Khaadi",
+      "Ethnic",
+      "Beechtree"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -41,15 +88,39 @@
     "nameUrdu": "سندھی اجرک بلاک پرنٹ کرتا",
     "category": "cultural",
     "gender": "unisex",
-    "occasion": ["casual", "cultural-day", "university", "travel"],
-    "season": ["summer", "spring", "autumn"],
-    "colors": ["crimson red", "indigo blue", "black"],
+    "occasion": [
+      "casual",
+      "cultural-day",
+      "university",
+      "travel"
+    ],
+    "season": [
+      "summer",
+      "spring",
+      "autumn"
+    ],
+    "colors": [
+      "crimson red",
+      "indigo blue",
+      "black"
+    ],
     "fabric": "Handloom Cotton",
     "region": "Sindh / Hyderabad",
     "budgetLevel": "budget",
     "estimatedCostRs": 3500,
-    "tags": ["ajrak", "sindhi", "block-print", "heritage", "cotton"],
-    "whereToShop": ["Sindh Handicrafts", "Khaadi", "Rung", "Local Artisans"],
+    "tags": [
+      "ajrak",
+      "sindhi",
+      "block-print",
+      "heritage",
+      "cotton"
+    ],
+    "whereToShop": [
+      "Sindh Handicrafts",
+      "Khaadi",
+      "Rung",
+      "Local Artisans"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -59,15 +130,38 @@
     "nameUrdu": "سرخ عروسی زردوزی لہنگا چولی",
     "category": "bridal",
     "gender": "women",
-    "occasion": ["wedding", "baraat", "nikkah"],
-    "season": ["all-season", "winter"],
-    "colors": ["crimson red", "gold", "maroon"],
+    "occasion": [
+      "wedding",
+      "baraat",
+      "nikkah"
+    ],
+    "season": [
+      "all-season",
+      "winter"
+    ],
+    "colors": [
+      "crimson red",
+      "gold",
+      "maroon"
+    ],
     "fabric": "Raw Silk & Organza",
     "region": "Lahore",
     "budgetLevel": "luxury",
     "estimatedCostRs": 125000,
-    "tags": ["bridal", "lehenga", "zardozi", "dabka", "baraat", "heavy-formal"],
-    "whereToShop": ["HSY", "Elan", "Bunto Kazmi", "Liberty Market Lahore"],
+    "tags": [
+      "bridal",
+      "lehenga",
+      "zardozi",
+      "dabka",
+      "baraat",
+      "heavy-formal"
+    ],
+    "whereToShop": [
+      "HSY",
+      "Elan",
+      "Bunto Kazmi",
+      "Liberty Market Lahore"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -77,15 +171,38 @@
     "nameUrdu": "پیلا اور سبز گوٹہ پتی غرارہ",
     "category": "festive",
     "gender": "women",
-    "occasion": ["mehndi", "dholki", "mayun", "wedding"],
-    "season": ["all-season", "spring"],
-    "colors": ["mustard yellow", "emerald green", "gold"],
+    "occasion": [
+      "mehndi",
+      "dholki",
+      "mayun",
+      "wedding"
+    ],
+    "season": [
+      "all-season",
+      "spring"
+    ],
+    "colors": [
+      "mustard yellow",
+      "emerald green",
+      "gold"
+    ],
     "fabric": "Silk & Tissue",
     "region": "Lahore / Karachi",
     "budgetLevel": "mid",
     "estimatedCostRs": 18500,
-    "tags": ["gharara", "gotta-patti", "mehndi", "dholki", "festive"],
-    "whereToShop": ["Maria.B", "Agha Noor", "Mushq", "Tariq Road Karachi"],
+    "tags": [
+      "gharara",
+      "gotta-patti",
+      "mehndi",
+      "dholki",
+      "festive"
+    ],
+    "whereToShop": [
+      "Maria.B",
+      "Agha Noor",
+      "Mushq",
+      "Tariq Road Karachi"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -95,15 +212,38 @@
     "nameUrdu": "پیسٹل آئس بلیو ولیمہ میکسی",
     "category": "formal",
     "gender": "women",
-    "occasion": ["walima", "wedding", "reception", "formal"],
-    "season": ["all-season", "winter"],
-    "colors": ["ice blue", "silver", "pearl"],
+    "occasion": [
+      "walima",
+      "wedding",
+      "reception",
+      "formal"
+    ],
+    "season": [
+      "all-season",
+      "winter"
+    ],
+    "colors": [
+      "ice blue",
+      "silver",
+      "pearl"
+    ],
     "fabric": "Net & Raw Silk",
     "region": "Karachi / Islamabad",
     "budgetLevel": "luxury",
     "estimatedCostRs": 42000,
-    "tags": ["walima", "maxi", "anarkali", "pastel", "silver-work"],
-    "whereToShop": ["Suffuse", "Faiza Saqlain", "Zara Shahjahan", "Sana Safinaz"],
+    "tags": [
+      "walima",
+      "maxi",
+      "anarkali",
+      "pastel",
+      "silver-work"
+    ],
+    "whereToShop": [
+      "Suffuse",
+      "Faiza Saqlain",
+      "Zara Shahjahan",
+      "Sana Safinaz"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -113,15 +253,38 @@
     "nameUrdu": "سادہ آف وائٹ کاٹن شلوار قمیض",
     "category": "casual",
     "gender": "men",
-    "occasion": ["casual", "jummah", "eid", "ramadan"],
-    "season": ["summer", "spring"],
-    "colors": ["ivory", "white", "cream"],
+    "occasion": [
+      "casual",
+      "jummah",
+      "eid",
+      "ramadan"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "ivory",
+      "white",
+      "cream"
+    ],
     "fabric": "Egyptian Wash & Wear Cotton",
     "region": "Nationwide",
     "budgetLevel": "budget",
     "estimatedCostRs": 4200,
-    "tags": ["shalwar-kameez", "cotton", "jummah", "eid", "classic"],
-    "whereToShop": ["Junaid Jamshed (J.)", "Gul Ahmed", "Alkaram", "Amir Adnan"],
+    "tags": [
+      "shalwar-kameez",
+      "cotton",
+      "jummah",
+      "eid",
+      "classic"
+    ],
+    "whereToShop": [
+      "Junaid Jamshed (J.)",
+      "Gul Ahmed",
+      "Alkaram",
+      "Amir Adnan"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -131,15 +294,40 @@
     "nameUrdu": "چارکول کرتا اور جامہ وار واسکٹ",
     "category": "formal",
     "gender": "men",
-    "occasion": ["eid", "wedding", "mehndi", "formal", "dawat"],
-    "season": ["autumn", "winter", "spring"],
-    "colors": ["charcoal black", "gold", "slate"],
+    "occasion": [
+      "eid",
+      "wedding",
+      "mehndi",
+      "formal",
+      "dawat"
+    ],
+    "season": [
+      "autumn",
+      "winter",
+      "spring"
+    ],
+    "colors": [
+      "charcoal black",
+      "gold",
+      "slate"
+    ],
     "fabric": "Cotton Karandi & Banarsi Jamawar",
     "region": "Lahore / Karachi",
     "budgetLevel": "mid",
     "estimatedCostRs": 11500,
-    "tags": ["waistcoat", "kurta", "jamawar", "eid", "formal"],
-    "whereToShop": ["J.", "Bonanza Satrangi", "Edenrobe", "Charcoal"],
+    "tags": [
+      "waistcoat",
+      "kurta",
+      "jamawar",
+      "eid",
+      "formal"
+    ],
+    "whereToShop": [
+      "J.",
+      "Bonanza Satrangi",
+      "Edenrobe",
+      "Charcoal"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -149,15 +337,37 @@
     "nameUrdu": "آف وائٹ اور سنہری دولہا شیروانی",
     "category": "bridal",
     "gender": "men",
-    "occasion": ["wedding", "baraat", "nikkah"],
-    "season": ["winter", "all-season"],
-    "colors": ["ivory", "antique gold", "maroon"],
+    "occasion": [
+      "wedding",
+      "baraat",
+      "nikkah"
+    ],
+    "season": [
+      "winter",
+      "all-season"
+    ],
+    "colors": [
+      "ivory",
+      "antique gold",
+      "maroon"
+    ],
     "fabric": "Raw Silk & Velvet Collar",
     "region": "Lahore / Rawalpindi",
     "budgetLevel": "luxury",
     "estimatedCostRs": 65000,
-    "tags": ["sherwani", "groom", "baraat", "kulla", "formal"],
-    "whereToShop": ["HSY", "Deepak Perwani", "Mohsin Naveed Ranjha", "Rana Noman"],
+    "tags": [
+      "sherwani",
+      "groom",
+      "baraat",
+      "kulla",
+      "formal"
+    ],
+    "whereToShop": [
+      "HSY",
+      "Deepak Perwani",
+      "Mohsin Naveed Ranjha",
+      "Rana Noman"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -167,15 +377,37 @@
     "nameUrdu": "ہاتھ سے بنی پشاوری چپل",
     "category": "footwear",
     "gender": "men",
-    "occasion": ["eid", "casual", "wedding", "cultural-day"],
-    "season": ["all-season"],
-    "colors": ["tan brown", "mahogany", "black"],
+    "occasion": [
+      "eid",
+      "casual",
+      "wedding",
+      "cultural-day"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "tan brown",
+      "mahogany",
+      "black"
+    ],
     "fabric": "Full-Grain Cowhide Leather",
     "region": "Peshawar / KPK",
     "budgetLevel": "budget",
     "estimatedCostRs": 3800,
-    "tags": ["peshawari-chappal", "footwear", "leather", "handmade", "kpk"],
-    "whereToShop": ["Qissa Khwani Bazaar", "J.", "Borjan", "Kaptaan Chappal Store"],
+    "tags": [
+      "peshawari-chappal",
+      "footwear",
+      "leather",
+      "handmade",
+      "kpk"
+    ],
+    "whereToShop": [
+      "Qissa Khwani Bazaar",
+      "J.",
+      "Borjan",
+      "Kaptaan Chappal Store"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -185,15 +417,37 @@
     "nameUrdu": "تلہ کڑھائی والا ملتانی کھسہ",
     "category": "footwear",
     "gender": "women",
-    "occasion": ["eid", "mehndi", "wedding", "casual"],
-    "season": ["all-season"],
-    "colors": ["gold", "maroon", "turquoise"],
+    "occasion": [
+      "eid",
+      "mehndi",
+      "wedding",
+      "casual"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "gold",
+      "maroon",
+      "turquoise"
+    ],
     "fabric": "Soft Leather & Silk Tilla",
     "region": "Multan / Bahawalpur",
     "budgetLevel": "budget",
     "estimatedCostRs": 2500,
-    "tags": ["khussa", "multani", "tilla", "footwear", "ethnic"],
-    "whereToShop": ["Hussain Agahi Multan", "Chapter 2", "Stylo", "ECS"],
+    "tags": [
+      "khussa",
+      "multani",
+      "tilla",
+      "footwear",
+      "ethnic"
+    ],
+    "whereToShop": [
+      "Hussain Agahi Multan",
+      "Chapter 2",
+      "Stylo",
+      "ECS"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -203,15 +457,38 @@
     "nameUrdu": "کشمیری سوزنی کڑھائی شال",
     "category": "winter",
     "gender": "unisex",
-    "occasion": ["winter", "formal", "wedding", "dawat"],
-    "season": ["winter", "autumn"],
-    "colors": ["rust maroon", "beige", "black"],
+    "occasion": [
+      "winter",
+      "formal",
+      "wedding",
+      "dawat"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "rust maroon",
+      "beige",
+      "black"
+    ],
     "fabric": "Pure Merino & Pashmina Wool",
     "region": "Kashmir / Swat",
     "budgetLevel": "mid",
     "estimatedCostRs": 14000,
-    "tags": ["shawl", "kashmiri", "sozni", "winter", "warm"],
-    "whereToShop": ["Bareeze", "Kashmir Crafts", "Khaadi", "Sana Safinaz"],
+    "tags": [
+      "shawl",
+      "kashmiri",
+      "sozni",
+      "winter",
+      "warm"
+    ],
+    "whereToShop": [
+      "Bareeze",
+      "Kashmir Crafts",
+      "Khaadi",
+      "Sana Safinaz"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -221,15 +498,37 @@
     "nameUrdu": "روایتی چترالی اونی پکول ٹوپی",
     "category": "accessories",
     "gender": "men",
-    "occasion": ["winter", "travel", "casual", "cultural-day"],
-    "season": ["winter", "autumn"],
-    "colors": ["charcoal", "camel brown", "off-white"],
+    "occasion": [
+      "winter",
+      "travel",
+      "casual",
+      "cultural-day"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "charcoal",
+      "camel brown",
+      "off-white"
+    ],
     "fabric": "Handspun Chitrali Wool",
     "region": "Chitral / Gilgit-Baltistan",
     "budgetLevel": "budget",
     "estimatedCostRs": 1500,
-    "tags": ["pakol", "chitrali", "cap", "winter", "northern-areas"],
-    "whereToShop": ["Chitral Bazaar", "Gilgit Handicrafts", "Lok Virsa"],
+    "tags": [
+      "pakol",
+      "chitrali",
+      "cap",
+      "winter",
+      "northern-areas"
+    ],
+    "whereToShop": [
+      "Chitral Bazaar",
+      "Gilgit Handicrafts",
+      "Lok Virsa"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -239,15 +538,38 @@
     "nameUrdu": "پرنٹڈ اور کڑھائی والا کھدر سوٹ",
     "category": "winter",
     "gender": "women",
-    "occasion": ["casual", "office", "winter", "family-gathering"],
-    "season": ["winter", "autumn"],
-    "colors": ["plum", "ochre", "forest green"],
+    "occasion": [
+      "casual",
+      "office",
+      "winter",
+      "family-gathering"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "plum",
+      "ochre",
+      "forest green"
+    ],
     "fabric": "Heavy Slub Khaddar & Wool Shawl",
     "region": "Faisalabad / Lahore",
     "budgetLevel": "budget",
     "estimatedCostRs": 5200,
-    "tags": ["khaddar", "winter", "shawl", "3-piece", "warm"],
-    "whereToShop": ["Sapphire", "Limelight", "Nishat Linen", "Gul Ahmed"],
+    "tags": [
+      "khaddar",
+      "winter",
+      "shawl",
+      "3-piece",
+      "warm"
+    ],
+    "whereToShop": [
+      "Sapphire",
+      "Limelight",
+      "Nishat Linen",
+      "Gul Ahmed"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -257,15 +579,37 @@
     "nameUrdu": "گہرا زیتونی کرنڈی شلوار قمیض",
     "category": "winter",
     "gender": "men",
-    "occasion": ["casual", "office", "eid", "winter"],
-    "season": ["winter", "autumn"],
-    "colors": ["olive green", "navy", "slate"],
+    "occasion": [
+      "casual",
+      "office",
+      "eid",
+      "winter"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "olive green",
+      "navy",
+      "slate"
+    ],
     "fabric": "Textured Cotton Karandi",
     "region": "Nationwide",
     "budgetLevel": "budget",
     "estimatedCostRs": 5500,
-    "tags": ["karandi", "winter", "shalwar-kameez", "men"],
-    "whereToShop": ["J.", "Bonanza Satrangi", "Almirah", "Dynasty"],
+    "tags": [
+      "karandi",
+      "winter",
+      "shalwar-kameez",
+      "men"
+    ],
+    "whereToShop": [
+      "J.",
+      "Bonanza Satrangi",
+      "Almirah",
+      "Dynasty"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -275,15 +619,38 @@
     "nameUrdu": "پنجابی پھلکاری دوپٹہ اور انارکلی",
     "category": "festive",
     "gender": "women",
-    "occasion": ["mehndi", "basant", "dholki", "cultural-day"],
-    "season": ["spring", "autumn"],
-    "colors": ["fuchsia", "orange", "ivory"],
+    "occasion": [
+      "mehndi",
+      "basant",
+      "dholki",
+      "cultural-day"
+    ],
+    "season": [
+      "spring",
+      "autumn"
+    ],
+    "colors": [
+      "fuchsia",
+      "orange",
+      "ivory"
+    ],
     "fabric": "Silk Thread Phulkari & Cotton Silk",
     "region": "Multan / Bahawalpur / Lahore",
     "budgetLevel": "mid",
     "estimatedCostRs": 12000,
-    "tags": ["phulkari", "anarkali", "punjabi", "dupatta", "festive"],
-    "whereToShop": ["Generation", "Zara Shahjahan", "Rang Ja", "Lahore Artisans"],
+    "tags": [
+      "phulkari",
+      "anarkali",
+      "punjabi",
+      "dupatta",
+      "festive"
+    ],
+    "whereToShop": [
+      "Generation",
+      "Zara Shahjahan",
+      "Rang Ja",
+      "Lahore Artisans"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -293,15 +660,35 @@
     "nameUrdu": "سبز اور سنہری بنارسی سلک ساڑھی",
     "category": "formal",
     "gender": "women",
-    "occasion": ["wedding", "walima", "formal", "evening"],
-    "season": ["all-season"],
-    "colors": ["emerald green", "antique gold"],
+    "occasion": [
+      "wedding",
+      "walima",
+      "formal",
+      "evening"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "emerald green",
+      "antique gold"
+    ],
     "fabric": "Pure Katan Banarsi Silk",
     "region": "Karachi / Banaras Colony",
     "budgetLevel": "mid",
     "estimatedCostRs": 22000,
-    "tags": ["saree", "banarsi", "silk", "formal", "walima"],
-    "whereToShop": ["Banaras Silk House Karachi", "Sana Safinaz", "Nomi Ansari"],
+    "tags": [
+      "saree",
+      "banarsi",
+      "silk",
+      "formal",
+      "walima"
+    ],
+    "whereToShop": [
+      "Banaras Silk House Karachi",
+      "Sana Safinaz",
+      "Nomi Ansari"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -311,15 +698,39 @@
     "nameUrdu": "گلابی شفون انگرکھا پیشواز",
     "category": "festive",
     "gender": "women",
-    "occasion": ["eid", "nikkah", "engagement", "dawat"],
-    "season": ["spring", "summer", "autumn"],
-    "colors": ["tea pink", "rose gold", "peach"],
+    "occasion": [
+      "eid",
+      "nikkah",
+      "engagement",
+      "dawat"
+    ],
+    "season": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "colors": [
+      "tea pink",
+      "rose gold",
+      "peach"
+    ],
     "fabric": "Crinkle Chiffon & Raw Silk",
     "region": "Lahore / Karachi",
     "budgetLevel": "mid",
     "estimatedCostRs": 16500,
-    "tags": ["angrakha", "peshwas", "chiffon", "eid", "nikkah"],
-    "whereToShop": ["Agha Noor", "Faiza Saqlain", "Baroque", "Mushq"],
+    "tags": [
+      "angrakha",
+      "peshwas",
+      "chiffon",
+      "eid",
+      "nikkah"
+    ],
+    "whereToShop": [
+      "Agha Noor",
+      "Faiza Saqlain",
+      "Baroque",
+      "Mushq"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -329,15 +740,37 @@
     "nameUrdu": "نیوی بلیو پرنس کوٹ اور پتلون",
     "category": "formal",
     "gender": "men",
-    "occasion": ["wedding", "walima", "formal", "engagement"],
-    "season": ["winter", "autumn"],
-    "colors": ["navy blue", "black", "brass gold"],
+    "occasion": [
+      "wedding",
+      "walima",
+      "formal",
+      "engagement"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "navy blue",
+      "black",
+      "brass gold"
+    ],
     "fabric": "Italian Suiting Wool & Velvet",
     "region": "Lahore / Islamabad",
     "budgetLevel": "mid",
     "estimatedCostRs": 19500,
-    "tags": ["prince-coat", "bandhgala", "walima", "formal"],
-    "whereToShop": ["Amir Adnan", "Uniworth", "Charcoal", "Republic Womenswear/Menswear"],
+    "tags": [
+      "prince-coat",
+      "bandhgala",
+      "walima",
+      "formal"
+    ],
+    "whereToShop": [
+      "Amir Adnan",
+      "Uniworth",
+      "Charcoal",
+      "Republic Womenswear/Menswear"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -347,15 +780,36 @@
     "nameUrdu": "بلوچی شیشہ ورک کڑھائی لباس",
     "category": "cultural",
     "gender": "women",
-    "occasion": ["cultural-day", "eid", "mehndi", "festive"],
-    "season": ["all-season"],
-    "colors": ["crimson", "black", "multicolor"],
+    "occasion": [
+      "cultural-day",
+      "eid",
+      "mehndi",
+      "festive"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "crimson",
+      "black",
+      "multicolor"
+    ],
     "fabric": "Cotton & Silk Thread Mirrorwork",
     "region": "Quetta / Balochistan",
     "budgetLevel": "mid",
     "estimatedCostRs": 11000,
-    "tags": ["balochi", "mirrorwork", "doch", "handcrafted", "cultural"],
-    "whereToShop": ["Quetta Handicrafts", "Lok Virsa Islamabad", "Rung"],
+    "tags": [
+      "balochi",
+      "mirrorwork",
+      "doch",
+      "handcrafted",
+      "cultural"
+    ],
+    "whereToShop": [
+      "Quetta Handicrafts",
+      "Lok Virsa Islamabad",
+      "Rung"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -365,15 +819,35 @@
     "nameUrdu": "سیاہ قراقلی جناح کیپ",
     "category": "accessories",
     "gender": "men",
-    "occasion": ["formal", "national-day", "eid", "nikkah"],
-    "season": ["winter", "all-season"],
-    "colors": ["black", "charcoal grey"],
+    "occasion": [
+      "formal",
+      "national-day",
+      "eid",
+      "nikkah"
+    ],
+    "season": [
+      "winter",
+      "all-season"
+    ],
+    "colors": [
+      "black",
+      "charcoal grey"
+    ],
     "fabric": "Faux Karakul Wool",
     "region": "Islamabad / Lahore",
     "budgetLevel": "budget",
     "estimatedCostRs": 2800,
-    "tags": ["jinnah-cap", "karakul", "heritage", "formal"],
-    "whereToShop": ["Anarkali Bazaar", "Saddar Rawalpindi", "J."],
+    "tags": [
+      "jinnah-cap",
+      "karakul",
+      "heritage",
+      "formal"
+    ],
+    "whereToShop": [
+      "Anarkali Bazaar",
+      "Saddar Rawalpindi",
+      "J."
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -383,15 +857,37 @@
     "nameUrdu": "قدیم سنہری کندن جھمکا اور ٹیکہ سیٹ",
     "category": "accessories",
     "gender": "women",
-    "occasion": ["wedding", "mehndi", "eid", "walima"],
-    "season": ["all-season"],
-    "colors": ["antique gold", "pearl white", "ruby"],
+    "occasion": [
+      "wedding",
+      "mehndi",
+      "eid",
+      "walima"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "antique gold",
+      "pearl white",
+      "ruby"
+    ],
     "fabric": "Gold-Plated Brass & Kundan Stones",
     "region": "Lahore / Karachi",
     "budgetLevel": "budget",
     "estimatedCostRs": 3500,
-    "tags": ["kundan", "jhumka", "maang-tikka", "jewelry", "wedding"],
-    "whereToShop": ["Rangoli", "Neemar", "Liberty Market", "Tariq Road"],
+    "tags": [
+      "kundan",
+      "jhumka",
+      "maang-tikka",
+      "jewelry",
+      "wedding"
+    ],
+    "whereToShop": [
+      "Rangoli",
+      "Neemar",
+      "Liberty Market",
+      "Tariq Road"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -401,15 +897,38 @@
     "nameUrdu": "سیج گرین لینن کو آرڈ سیٹ",
     "category": "modest-western",
     "gender": "women",
-    "occasion": ["office", "university", "brunch", "travel"],
-    "season": ["summer", "spring"],
-    "colors": ["sage green", "beige", "taupe"],
+    "occasion": [
+      "office",
+      "university",
+      "brunch",
+      "travel"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "sage green",
+      "beige",
+      "taupe"
+    ],
     "fabric": "Breathable Cotton Linen",
     "region": "Karachi / Islamabad",
     "budgetLevel": "budget",
     "estimatedCostRs": 4800,
-    "tags": ["co-ord", "linen", "modest", "smart-casual", "office"],
-    "whereToShop": ["Sapphire", "Ego", "Outfitters", "Lama"],
+    "tags": [
+      "co-ord",
+      "linen",
+      "modest",
+      "smart-casual",
+      "office"
+    ],
+    "whereToShop": [
+      "Sapphire",
+      "Ego",
+      "Outfitters",
+      "Lama"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -419,15 +938,39 @@
     "nameUrdu": "نیوی پولو شرٹ اور بیج چینو پینٹ",
     "category": "modest-western",
     "gender": "men",
-    "occasion": ["casual", "office", "university", "travel"],
-    "season": ["summer", "spring", "autumn"],
-    "colors": ["navy", "beige", "white"],
+    "occasion": [
+      "casual",
+      "office",
+      "university",
+      "travel"
+    ],
+    "season": [
+      "summer",
+      "spring",
+      "autumn"
+    ],
+    "colors": [
+      "navy",
+      "beige",
+      "white"
+    ],
     "fabric": "Combed Cotton Pique & Stretch Twill",
     "region": "Nationwide",
     "budgetLevel": "budget",
     "estimatedCostRs": 4500,
-    "tags": ["polo", "chinos", "smart-casual", "western", "office"],
-    "whereToShop": ["Outfitters", "Breakout", "Cougar", "Diners"],
+    "tags": [
+      "polo",
+      "chinos",
+      "smart-casual",
+      "western",
+      "office"
+    ],
+    "whereToShop": [
+      "Outfitters",
+      "Breakout",
+      "Cougar",
+      "Diners"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -437,15 +980,37 @@
     "nameUrdu": "میرون مخملی کڑھائی والا سوٹ",
     "category": "winter",
     "gender": "women",
-    "occasion": ["wedding", "walima", "winter", "formal"],
-    "season": ["winter"],
-    "colors": ["deep maroon", "gold", "plum"],
+    "occasion": [
+      "wedding",
+      "walima",
+      "winter",
+      "formal"
+    ],
+    "season": [
+      "winter"
+    ],
+    "colors": [
+      "deep maroon",
+      "gold",
+      "plum"
+    ],
     "fabric": "Micro Velvet 9000 & Silk",
     "region": "Lahore / Islamabad",
     "budgetLevel": "mid",
     "estimatedCostRs": 16000,
-    "tags": ["velvet", "winter-wedding", "shawl", "formal", "tilla"],
-    "whereToShop": ["Bareeze", "Maria.B", "Sana Safinaz", "Baroque"],
+    "tags": [
+      "velvet",
+      "winter-wedding",
+      "shawl",
+      "formal",
+      "tilla"
+    ],
+    "whereToShop": [
+      "Bareeze",
+      "Maria.B",
+      "Sana Safinaz",
+      "Baroque"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -455,15 +1020,37 @@
     "nameUrdu": "آف وائٹ آرگینزا کرتی اور شرارہ",
     "category": "festive",
     "gender": "women",
-    "occasion": ["eid", "dawat", "nikkah", "engagement"],
-    "season": ["summer", "spring"],
-    "colors": ["ivory", "champagne gold"],
+    "occasion": [
+      "eid",
+      "dawat",
+      "nikkah",
+      "engagement"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "ivory",
+      "champagne gold"
+    ],
     "fabric": "Organza & Raw Silk",
     "region": "Karachi / Lahore",
     "budgetLevel": "mid",
     "estimatedCostRs": 13500,
-    "tags": ["sharara", "organza", "eid", "festive", "chikankari"],
-    "whereToShop": ["Agha Noor", "Khaadi Khas", "Zara Shahjahan", "Image"],
+    "tags": [
+      "sharara",
+      "organza",
+      "eid",
+      "festive",
+      "chikankari"
+    ],
+    "whereToShop": [
+      "Agha Noor",
+      "Khaadi Khas",
+      "Zara Shahjahan",
+      "Image"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -473,15 +1060,38 @@
     "nameUrdu": "کریم خالص بوسکی کرتا پاجامہ",
     "category": "formal",
     "gender": "men",
-    "occasion": ["eid", "jummah", "nikkah", "dawat"],
-    "season": ["spring", "summer", "autumn"],
-    "colors": ["cream", "champagne"],
+    "occasion": [
+      "eid",
+      "jummah",
+      "nikkah",
+      "dawat"
+    ],
+    "season": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "colors": [
+      "cream",
+      "champagne"
+    ],
     "fabric": "100% Spun Silk Boski",
     "region": "Karachi / Lahore",
     "budgetLevel": "mid",
     "estimatedCostRs": 15000,
-    "tags": ["boski", "silk", "eid", "luxury-casual", "men"],
-    "whereToShop": ["J.", "Grace", "Lakhani Silk", "Amir Adnan"],
+    "tags": [
+      "boski",
+      "silk",
+      "eid",
+      "luxury-casual",
+      "men"
+    ],
+    "whereToShop": [
+      "J.",
+      "Grace",
+      "Lakhani Silk",
+      "Amir Adnan"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -491,15 +1101,37 @@
     "nameUrdu": "سنہری چمڑے کی کولہاپوری سینڈل",
     "category": "footwear",
     "gender": "women",
-    "occasion": ["eid", "casual", "dawat", "summer-gathering"],
-    "season": ["summer", "spring"],
-    "colors": ["metallic gold", "tan"],
+    "occasion": [
+      "eid",
+      "casual",
+      "dawat",
+      "summer-gathering"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "metallic gold",
+      "tan"
+    ],
     "fabric": "Genuine Leather",
     "region": "Karachi / Lahore",
     "budgetLevel": "budget",
     "estimatedCostRs": 2800,
-    "tags": ["kolhapuri", "sandals", "footwear", "eid", "summer"],
-    "whereToShop": ["Stylo", "ECS", "Borjan", "Unze London"],
+    "tags": [
+      "kolhapuri",
+      "sandals",
+      "footwear",
+      "eid",
+      "summer"
+    ],
+    "whereToShop": [
+      "Stylo",
+      "ECS",
+      "Borjan",
+      "Unze London"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -509,15 +1141,37 @@
     "nameUrdu": "ڈسٹی روز ندھا عبایا اور شفون حجاب",
     "category": "modest-western",
     "gender": "women",
-    "occasion": ["ramadan", "office", "university", "travel"],
-    "season": ["all-season"],
-    "colors": ["dusty rose", "taupe", "black"],
+    "occasion": [
+      "ramadan",
+      "office",
+      "university",
+      "travel"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "dusty rose",
+      "taupe",
+      "black"
+    ],
     "fabric": "Korean Nidha & Georgette Chiffon",
     "region": "Karachi / Islamabad",
     "budgetLevel": "budget",
     "estimatedCostRs": 5500,
-    "tags": ["abaya", "hijab", "modest", "ramadan", "everyday"],
-    "whereToShop": ["Hijabista", "Amani", "Modest Studio", "J."],
+    "tags": [
+      "abaya",
+      "hijab",
+      "modest",
+      "ramadan",
+      "everyday"
+    ],
+    "whereToShop": [
+      "Hijabista",
+      "Amani",
+      "Modest Studio",
+      "J."
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -527,15 +1181,37 @@
     "nameUrdu": "سیاہ پٹھانی کالر والا کرتا",
     "category": "casual",
     "gender": "men",
-    "occasion": ["casual", "dawat", "eid", "travel"],
-    "season": ["autumn", "winter", "spring"],
-    "colors": ["jet black", "charcoal"],
+    "occasion": [
+      "casual",
+      "dawat",
+      "eid",
+      "travel"
+    ],
+    "season": [
+      "autumn",
+      "winter",
+      "spring"
+    ],
+    "colors": [
+      "jet black",
+      "charcoal"
+    ],
     "fabric": "Heavy Cotton Twill",
     "region": "Peshawar / Islamabad",
     "budgetLevel": "budget",
     "estimatedCostRs": 4000,
-    "tags": ["pathani", "kurta", "collar", "pashtun", "men"],
-    "whereToShop": ["J.", "Almirah", "Local Tailors Peshawar"],
+    "tags": [
+      "pathani",
+      "kurta",
+      "collar",
+      "pashtun",
+      "men"
+    ],
+    "whereToShop": [
+      "J.",
+      "Almirah",
+      "Local Tailors Peshawar"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -545,15 +1221,37 @@
     "nameUrdu": "بہاولپوری چنری ٹائی ڈائی سوٹ",
     "category": "cultural",
     "gender": "women",
-    "occasion": ["mehndi", "basant", "casual", "summer-gathering"],
-    "season": ["summer", "spring"],
-    "colors": ["magenta", "turmeric yellow", "teal"],
+    "occasion": [
+      "mehndi",
+      "basant",
+      "casual",
+      "summer-gathering"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "magenta",
+      "turmeric yellow",
+      "teal"
+    ],
     "fabric": "Fine Lawn & Malmal",
     "region": "Bahawalpur / Cholistan",
     "budgetLevel": "budget",
     "estimatedCostRs": 4800,
-    "tags": ["chunri", "tie-dye", "bahawalpuri", "heritage", "colorful"],
-    "whereToShop": ["Bahawalpur Crafts", "Generation", "Rang Ja"],
+    "tags": [
+      "chunri",
+      "tie-dye",
+      "bahawalpuri",
+      "heritage",
+      "colorful"
+    ],
+    "whereToShop": [
+      "Bahawalpur Crafts",
+      "Generation",
+      "Rang Ja"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -563,15 +1261,36 @@
     "nameUrdu": "ٹین سویڈ ٹیسل لوفرز",
     "category": "footwear",
     "gender": "men",
-    "occasion": ["wedding", "office", "eid", "formal"],
-    "season": ["all-season"],
-    "colors": ["tan", "espresso brown"],
+    "occasion": [
+      "wedding",
+      "office",
+      "eid",
+      "formal"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "tan",
+      "espresso brown"
+    ],
     "fabric": "Suede Leather",
     "region": "Lahore / Karachi",
     "budgetLevel": "mid",
     "estimatedCostRs": 6500,
-    "tags": ["loafers", "suede", "men-footwear", "formal", "smart-casual"],
-    "whereToShop": ["Hush Puppies", "Ndure", "Bata", "Servis"],
+    "tags": [
+      "loafers",
+      "suede",
+      "men-footwear",
+      "formal",
+      "smart-casual"
+    ],
+    "whereToShop": [
+      "Hush Puppies",
+      "Ndure",
+      "Bata",
+      "Servis"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -581,15 +1300,36 @@
     "nameUrdu": "سیاہ را سلک کڑھائی والا ٹیونک اور پینٹس",
     "category": "formal",
     "gender": "women",
-    "occasion": ["dawat", "dinner", "office-party", "eid"],
-    "season": ["all-season"],
-    "colors": ["black", "champagne gold"],
+    "occasion": [
+      "dawat",
+      "dinner",
+      "office-party",
+      "eid"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "black",
+      "champagne gold"
+    ],
     "fabric": "Pure Raw Silk",
     "region": "Karachi / Lahore",
     "budgetLevel": "mid",
     "estimatedCostRs": 11000,
-    "tags": ["raw-silk", "cigarette-pants", "dawat", "chic", "evening"],
-    "whereToShop": ["Sana Safinaz", "Sapphire", "Ethnic", "Cross Stitch"],
+    "tags": [
+      "raw-silk",
+      "cigarette-pants",
+      "dawat",
+      "chic",
+      "evening"
+    ],
+    "whereToShop": [
+      "Sana Safinaz",
+      "Sapphire",
+      "Ethnic",
+      "Cross Stitch"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -599,15 +1339,38 @@
     "nameUrdu": "سفر کے لیے گرم کوئلٹڈ جیکٹ اور کارگو پینٹ",
     "category": "winter",
     "gender": "unisex",
-    "occasion": ["travel", "northern-areas", "hiking", "winter"],
-    "season": ["winter", "autumn"],
-    "colors": ["olive", "black", "rust"],
+    "occasion": [
+      "travel",
+      "northern-areas",
+      "hiking",
+      "winter"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "olive",
+      "black",
+      "rust"
+    ],
     "fabric": "Water-Resistant Nylon & Fleece",
     "region": "Hunza / Skardu / Murree",
     "budgetLevel": "mid",
     "estimatedCostRs": 7500,
-    "tags": ["travel", "jacket", "hunza", "winter", "outdoor"],
-    "whereToShop": ["Outfitters", "Lama", "North Face Outlets", "Zainab Market"],
+    "tags": [
+      "travel",
+      "jacket",
+      "hunza",
+      "winter",
+      "outdoor"
+    ],
+    "whereToShop": [
+      "Outfitters",
+      "Lama",
+      "North Face Outlets",
+      "Zainab Market"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -617,15 +1380,38 @@
     "nameUrdu": "سوات اور کیلاش کی ہاتھ سے بنی شال اور بیگ",
     "category": "accessories",
     "gender": "women",
-    "occasion": ["travel", "university", "casual", "cultural-day"],
-    "season": ["autumn", "winter", "spring"],
-    "colors": ["black", "crimson", "cobalt blue"],
+    "occasion": [
+      "travel",
+      "university",
+      "casual",
+      "cultural-day"
+    ],
+    "season": [
+      "autumn",
+      "winter",
+      "spring"
+    ],
+    "colors": [
+      "black",
+      "crimson",
+      "cobalt blue"
+    ],
     "fabric": "Handwoven Cotton & Wool",
     "region": "Swat / Chitral",
     "budgetLevel": "budget",
     "estimatedCostRs": 3200,
-    "tags": ["swat", "kalash", "tote", "shawl", "artisanal"],
-    "whereToShop": ["Mingora Bazaar", "Lok Virsa", "Polly & Other Stories"],
+    "tags": [
+      "swat",
+      "kalash",
+      "tote",
+      "shawl",
+      "artisanal"
+    ],
+    "whereToShop": [
+      "Mingora Bazaar",
+      "Lok Virsa",
+      "Polly & Other Stories"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -635,15 +1421,38 @@
     "nameUrdu": "ٹیل اور گولڈ پرنٹڈ سلک کافتان",
     "category": "festive",
     "gender": "women",
-    "occasion": ["dawat", "ramadan", "iftar-party", "eid"],
-    "season": ["summer", "spring"],
-    "colors": ["teal", "gold", "coral"],
+    "occasion": [
+      "dawat",
+      "ramadan",
+      "iftar-party",
+      "eid"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "teal",
+      "gold",
+      "coral"
+    ],
     "fabric": "Grip Silk & Satin",
     "region": "Karachi / Islamabad",
     "budgetLevel": "mid",
     "estimatedCostRs": 9500,
-    "tags": ["kaftan", "iftar", "ramadan", "silk", "breezy"],
-    "whereToShop": ["Sana Safinaz", "Khaadi", "Crimson", "Elan"],
+    "tags": [
+      "kaftan",
+      "iftar",
+      "ramadan",
+      "silk",
+      "breezy"
+    ],
+    "whereToShop": [
+      "Sana Safinaz",
+      "Khaadi",
+      "Crimson",
+      "Elan"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -653,15 +1462,37 @@
     "nameUrdu": "چارکول ٹیلرڈ تھری پیس بزنس سوٹ",
     "category": "formal",
     "gender": "men",
-    "occasion": ["office", "corporate", "walima", "formal"],
-    "season": ["all-season"],
-    "colors": ["charcoal", "white shirt", "burgundy tie"],
+    "occasion": [
+      "office",
+      "corporate",
+      "walima",
+      "formal"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "charcoal",
+      "white shirt",
+      "burgundy tie"
+    ],
     "fabric": "Worsted Wool Blend",
     "region": "Karachi / Lahore / Islamabad",
     "budgetLevel": "mid",
     "estimatedCostRs": 24000,
-    "tags": ["suit", "corporate", "tailored", "walima", "formal"],
-    "whereToShop": ["Lawrencepur", "Uniworth", "Royal Tag", "Charcoal"],
+    "tags": [
+      "suit",
+      "corporate",
+      "tailored",
+      "walima",
+      "formal"
+    ],
+    "whereToShop": [
+      "Lawrencepur",
+      "Uniworth",
+      "Royal Tag",
+      "Charcoal"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -671,15 +1502,36 @@
     "nameUrdu": "چاند رات کانچ اور لاکھ کی چوڑیاں",
     "category": "accessories",
     "gender": "women",
-    "occasion": ["eid", "mehndi", "chand-raat", "festive"],
-    "season": ["all-season"],
-    "colors": ["emerald", "gold", "ruby red"],
+    "occasion": [
+      "eid",
+      "mehndi",
+      "chand-raat",
+      "festive"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "emerald",
+      "gold",
+      "ruby red"
+    ],
     "fabric": "Hyderabad Glass & Lacquer",
     "region": "Hyderabad / Sindh",
     "budgetLevel": "budget",
     "estimatedCostRs": 1200,
-    "tags": ["bangles", "chooriyan", "hyderabad", "chand-raat", "eid"],
-    "whereToShop": ["Resham Gali Hyderabad", "Liberty Market", "Local Bangle Stalls"],
+    "tags": [
+      "bangles",
+      "chooriyan",
+      "hyderabad",
+      "chand-raat",
+      "eid"
+    ],
+    "whereToShop": [
+      "Resham Gali Hyderabad",
+      "Liberty Market",
+      "Local Bangle Stalls"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -689,15 +1541,37 @@
     "nameUrdu": "انڈیگو بلاک پرنٹ لانگ فراک",
     "category": "casual",
     "gender": "women",
-    "occasion": ["university", "casual", "brunch", "summer-gathering"],
-    "season": ["summer", "spring"],
-    "colors": ["indigo blue", "white"],
+    "occasion": [
+      "university",
+      "casual",
+      "brunch",
+      "summer-gathering"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "indigo blue",
+      "white"
+    ],
     "fabric": "Cambric Cotton",
     "region": "Lahore / Karachi",
     "budgetLevel": "budget",
     "estimatedCostRs": 3900,
-    "tags": ["block-print", "frock", "indigo", "university", "cotton"],
-    "whereToShop": ["Generation", "Ethnic", "Zellbury", "Limelight"],
+    "tags": [
+      "block-print",
+      "frock",
+      "indigo",
+      "university",
+      "cotton"
+    ],
+    "whereToShop": [
+      "Generation",
+      "Ethnic",
+      "Zellbury",
+      "Limelight"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   },
@@ -707,15 +1581,1662 @@
     "nameUrdu": "مڈنائٹ بلیو چکن کاری عید کرتا",
     "category": "festive",
     "gender": "men",
-    "occasion": ["eid", "mehndi", "dawat", "nikkah"],
-    "season": ["summer", "spring"],
-    "colors": ["midnight blue", "white"],
+    "occasion": [
+      "eid",
+      "mehndi",
+      "dawat",
+      "nikkah"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "midnight blue",
+      "white"
+    ],
     "fabric": "Cotton Chikankari",
     "region": "Karachi / Lahore",
     "budgetLevel": "budget",
     "estimatedCostRs": 5800,
-    "tags": ["kurta", "chikankari", "eid", "men", "festive"],
-    "whereToShop": ["J.", "Almirah", "Sapphire Men", "Bonanza Satrangi"],
+    "tags": [
+      "kurta",
+      "chikankari",
+      "eid",
+      "men",
+      "festive"
+    ],
+    "whereToShop": [
+      "J.",
+      "Almirah",
+      "Sapphire Men",
+      "Bonanza Satrangi"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "bridal-maroon-lehenga-41",
+    "name": "Maroon Zardozi Bridal Lehenga",
+    "nameUrdu": "میرون زردوزی عروسی لہنگا",
+    "category": "bridal",
+    "gender": "women",
+    "occasion": [
+      "wedding",
+      "baraat"
+    ],
+    "season": [
+      "winter",
+      "all-season"
+    ],
+    "colors": [
+      "maroon",
+      "antique gold"
+    ],
+    "fabric": "Raw Silk & Velvet",
+    "region": "Lahore / Karachi",
+    "budgetLevel": "luxury",
+    "estimatedCostRs": 95000,
+    "tags": [
+      "bridal",
+      "lehenga",
+      "zardozi",
+      "baraat",
+      "wedding"
+    ],
+    "whereToShop": [
+      "HSY",
+      "Elan",
+      "Maria B",
+      "Sana Safinaz"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "walima-ice-blue-maxi-42",
+    "name": "Ice Blue Embellished Walima Maxi",
+    "nameUrdu": "آئس بلیو ولیمہ میکسی",
+    "category": "bridal",
+    "gender": "women",
+    "occasion": [
+      "wedding",
+      "walima"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "ice blue",
+      "silver"
+    ],
+    "fabric": "Organza & Net",
+    "region": "Lahore",
+    "budgetLevel": "luxury",
+    "estimatedCostRs": 65000,
+    "tags": [
+      "walima",
+      "maxi",
+      "bridal",
+      "formal",
+      "embellished"
+    ],
+    "whereToShop": [
+      "Elan",
+      "Suffuse",
+      "Saira Shakira"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "mehndi-mustard-gharara-43",
+    "name": "Mustard Mirror-Work Mehndi Gharara",
+    "nameUrdu": "سرسوں مہندی غرارہ",
+    "category": "festive",
+    "gender": "women",
+    "occasion": [
+      "mehndi",
+      "wedding"
+    ],
+    "season": [
+      "spring",
+      "all-season"
+    ],
+    "colors": [
+      "mustard",
+      "emerald",
+      "magenta"
+    ],
+    "fabric": "Silk & Tissue",
+    "region": "Karachi / Lahore",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 24000,
+    "tags": [
+      "mehndi",
+      "gharara",
+      "gota",
+      "mirror-work",
+      "festive"
+    ],
+    "whereToShop": [
+      "Khaadi Khas",
+      "Zaha",
+      "Agha Noor"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "eid-ivory-chikankari-44",
+    "name": "Ivory Organza Dupatta Eid Suit",
+    "nameUrdu": "آئیوری آرگنزا عید سوٹ",
+    "category": "festive",
+    "gender": "women",
+    "occasion": [
+      "eid",
+      "festive",
+      "dinner"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "ivory",
+      "champagne"
+    ],
+    "fabric": "Cotton Net & Organza",
+    "region": "Islamabad / Lahore",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 12500,
+    "tags": [
+      "eid",
+      "chikankari",
+      "organza",
+      "festive",
+      "modest"
+    ],
+    "whereToShop": [
+      "Sapphire",
+      "Sana Safinaz",
+      "Crimson"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "office-linen-coord-45",
+    "name": "Tailored Olive Linen Co-ord Set",
+    "nameUrdu": "زیتونی لینن کوآرڈ سیٹ",
+    "category": "office",
+    "gender": "women",
+    "occasion": [
+      "office",
+      "casual",
+      "university"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "olive",
+      "beige"
+    ],
+    "fabric": "Pure Linen",
+    "region": "Karachi / Islamabad",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 5800,
+    "tags": [
+      "office",
+      "coord",
+      "linen",
+      "modest",
+      "smart-casual"
+    ],
+    "whereToShop": [
+      "Generation",
+      "Sapphire",
+      "Ethnic"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "winter-khaddar-3piece-46",
+    "name": "Rust Embroidered Khaddar 3-Piece",
+    "nameUrdu": "رسٹ کھدر تھری پیس سوٹ",
+    "category": "casual",
+    "gender": "women",
+    "occasion": [
+      "casual",
+      "office",
+      "winter"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "rust",
+      "terracotta",
+      "cream"
+    ],
+    "fabric": "Winter Khaddar & Wool Shawl",
+    "region": "Lahore / Faisalabad",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 6200,
+    "tags": [
+      "khaddar",
+      "winter",
+      "3-piece",
+      "shawl",
+      "warm"
+    ],
+    "whereToShop": [
+      "Limelight",
+      "Nishat Linen",
+      "Khaadi"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "karandi-eid-formal-47",
+    "name": "Emerald Karandi Gold-Print Suit",
+    "nameUrdu": "زمرد کرنڈی گولڈ پرنٹ سوٹ",
+    "category": "festive",
+    "gender": "women",
+    "occasion": [
+      "eid",
+      "formal",
+      "dinner"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "emerald",
+      "gold"
+    ],
+    "fabric": "Slub Karandi",
+    "region": "Multan / Lahore",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 9500,
+    "tags": [
+      "karandi",
+      "eid",
+      "winter-festive",
+      "emerald"
+    ],
+    "whereToShop": [
+      "Maria B",
+      "Baroque",
+      "Asim Jofa"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "modest-crepe-abaya-48",
+    "name": "Plum Pleated Modest Crepe Abaya",
+    "nameUrdu": "جامنی پلیٹڈ عبایا",
+    "category": "casual",
+    "gender": "women",
+    "occasion": [
+      "casual",
+      "office",
+      "ramadan",
+      "travel"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "plum",
+      "mauve"
+    ],
+    "fabric": "Nida Crepe",
+    "region": "Karachi / Lahore",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 7500,
+    "tags": [
+      "abaya",
+      "modest",
+      "ramadan",
+      "travel",
+      "pleated"
+    ],
+    "whereToShop": [
+      "Hijaab Store",
+      "Al-Nisa",
+      "Aab"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "velvet-shawl-formal-49",
+    "name": "Deep Burgundy Velvet Shawl Suit",
+    "nameUrdu": "برگنڈی مخمل شال سوٹ",
+    "category": "festive",
+    "gender": "women",
+    "occasion": [
+      "wedding",
+      "winter",
+      "formal"
+    ],
+    "season": [
+      "winter"
+    ],
+    "colors": [
+      "burgundy",
+      "antique gold"
+    ],
+    "fabric": "Micro Velvet & Raw Silk",
+    "region": "Lahore / Islamabad",
+    "budgetLevel": "luxury",
+    "estimatedCostRs": 32000,
+    "tags": [
+      "velvet",
+      "winter-wedding",
+      "shawl",
+      "formal"
+    ],
+    "whereToShop": [
+      "Bareezé",
+      "Asim Jofa",
+      "Sana Safinaz"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "printed-cambric-work-50",
+    "name": "Charcoal Printed Cambric Work Kurti",
+    "nameUrdu": "چارکول کیمبرک آفس کرتی",
+    "category": "office",
+    "gender": "women",
+    "occasion": [
+      "office",
+      "university",
+      "casual"
+    ],
+    "season": [
+      "spring",
+      "autumn",
+      "all-season"
+    ],
+    "colors": [
+      "charcoal",
+      "mustard"
+    ],
+    "fabric": "Cotton Cambric",
+    "region": "Karachi / Lahore",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 3600,
+    "tags": [
+      "cambric",
+      "office",
+      "kurti",
+      "breathable"
+    ],
+    "whereToShop": [
+      "Sapphire",
+      "Beechtree",
+      "Bonanza Satrangi"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "saree-chiffon-reception-51",
+    "name": "Teal Sequined Chiffon Saree",
+    "nameUrdu": "ٹیل شفون ساڑھی",
+    "category": "festive",
+    "gender": "women",
+    "occasion": [
+      "wedding",
+      "walima",
+      "formal"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "teal",
+      "silver"
+    ],
+    "fabric": "Pure Chiffon",
+    "region": "Karachi",
+    "budgetLevel": "luxury",
+    "estimatedCostRs": 28000,
+    "tags": [
+      "saree",
+      "chiffon",
+      "walima",
+      "party"
+    ],
+    "whereToShop": [
+      "Sana Safinaz",
+      "Zainab Chottani",
+      "Agha Noor"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "cotton-anarkali-eid-52",
+    "name": "Blush Pink Cotton Anarkali Frock",
+    "nameUrdu": "گلابی انارکلی فراک",
+    "category": "festive",
+    "gender": "women",
+    "occasion": [
+      "eid",
+      "mehndi",
+      "casual"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "blush pink",
+      "gold"
+    ],
+    "fabric": "Cotton Mulmul",
+    "region": "Lahore",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 8900,
+    "tags": [
+      "anarkali",
+      "frock",
+      "eid",
+      "summer"
+    ],
+    "whereToShop": [
+      "Generation",
+      "Ethnic",
+      "J."
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "peshwaz-bridal-walima-53",
+    "name": "Champagne Gold Embroidered Peshwaz",
+    "nameUrdu": "شیمپین گولڈ پیشواز",
+    "category": "bridal",
+    "gender": "women",
+    "occasion": [
+      "wedding",
+      "walima",
+      "baraat"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "champagne",
+      "gold"
+    ],
+    "fabric": "Tissue & Organza",
+    "region": "Lahore / Karachi",
+    "budgetLevel": "luxury",
+    "estimatedCostRs": 78000,
+    "tags": [
+      "peshwaz",
+      "bridal",
+      "walima",
+      "luxury"
+    ],
+    "whereToShop": [
+      "Faraz Manan",
+      "Sufyan",
+      "Elan"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "denim-fusion-kurti-54",
+    "name": "Indigo Asymmetric Fusion Tunic",
+    "nameUrdu": "انڈیگو فیوژن ٹیونک",
+    "category": "casual",
+    "gender": "women",
+    "occasion": [
+      "university",
+      "casual",
+      "travel"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "indigo",
+      "white"
+    ],
+    "fabric": "Chambray Cotton",
+    "region": "Karachi / Islamabad",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 3900,
+    "tags": [
+      "fusion",
+      "campus",
+      "tunic",
+      "casual"
+    ],
+    "whereToShop": [
+      "Outfitters",
+      "Generation",
+      "Ego"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "bridal-khussa-55",
+    "name": "Handcrafted Tilla Bridal Khussa",
+    "nameUrdu": "تلہ کڑھائی عروسی کھسہ",
+    "category": "footwear",
+    "gender": "women",
+    "occasion": [
+      "wedding",
+      "eid",
+      "mehndi"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "gold",
+      "maroon"
+    ],
+    "fabric": "Leather & Silk Thread",
+    "region": "Multan / Lahore",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 4200,
+    "tags": [
+      "khussa",
+      "footwear",
+      "tilla",
+      "bridal",
+      "eid"
+    ],
+    "whereToShop": [
+      "Chapter 13",
+      "Almas",
+      "Stylos"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "block-print-dupatta-56",
+    "name": "Multani Block-Print Cotton Dupatta",
+    "nameUrdu": "ملتانی بلاک پرنٹ دوپٹہ",
+    "category": "accessory",
+    "gender": "women",
+    "occasion": [
+      "casual",
+      "eid",
+      "office"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "mustard",
+      "rust",
+      "cream"
+    ],
+    "fabric": "Handloom Cotton",
+    "region": "Multan",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 2400,
+    "tags": [
+      "dupatta",
+      "block-print",
+      "multani",
+      "artisan"
+    ],
+    "whereToShop": [
+      "Polka",
+      "Khaadi",
+      "Generation"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "marin-summer-lawn-57",
+    "name": "Coral Floral 2-Piece Summer Lawn",
+    "nameUrdu": "کورل فلورل ٹو پیس لان",
+    "category": "casual",
+    "gender": "women",
+    "occasion": [
+      "casual",
+      "summer",
+      "ramadan"
+    ],
+    "season": [
+      "summer"
+    ],
+    "colors": [
+      "coral",
+      "white"
+    ],
+    "fabric": "100% Lawn",
+    "region": "Karachi / Lahore",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 3400,
+    "tags": [
+      "lawn",
+      "2-piece",
+      "summer",
+      "everyday"
+    ],
+    "whereToShop": [
+      "Alkaram Studio",
+      "Gul Ahmed",
+      "Nishat Linen"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "jamawar-cape-formal-58",
+    "name": "Black & Gold Jamawar Cape Set",
+    "nameUrdu": "بلیک جامہ وار کیپ سیٹ",
+    "category": "festive",
+    "gender": "women",
+    "occasion": [
+      "formal",
+      "dinner",
+      "wedding"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "black",
+      "gold"
+    ],
+    "fabric": "Banarasi Jamawar",
+    "region": "Karachi / Lahore",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 18500,
+    "tags": [
+      "jamawar",
+      "cape",
+      "formal",
+      "evening"
+    ],
+    "whereToShop": [
+      "Sana Safinaz",
+      "Crimson",
+      "Image"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "ivory-jamawar-sherwani-59",
+    "name": "Ivory Jamawar Groom Sherwani",
+    "nameUrdu": "آئیوری جامہ وار شیروانی",
+    "category": "bridal",
+    "gender": "men",
+    "occasion": [
+      "wedding",
+      "baraat"
+    ],
+    "season": [
+      "winter",
+      "all-season"
+    ],
+    "colors": [
+      "ivory",
+      "gold"
+    ],
+    "fabric": "Silk Jamawar",
+    "region": "Lahore / Karachi",
+    "budgetLevel": "luxury",
+    "estimatedCostRs": 75000,
+    "tags": [
+      "sherwani",
+      "groom",
+      "baraat",
+      "wedding",
+      "kulla"
+    ],
+    "whereToShop": [
+      "Republic Womenswear & Mens",
+      "Amir Adnan",
+      "HSY",
+      "J."
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "emerald-prince-coat-60",
+    "name": "Emerald Velvet Prince Coat Set",
+    "nameUrdu": "زمرد مخمل پرنس کوٹ",
+    "category": "festive",
+    "gender": "men",
+    "occasion": [
+      "wedding",
+      "walima",
+      "formal"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "emerald",
+      "black"
+    ],
+    "fabric": "Micro Velvet",
+    "region": "Islamabad / Lahore",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 26000,
+    "tags": [
+      "prince-coat",
+      "walima",
+      "velvet",
+      "formal"
+    ],
+    "whereToShop": [
+      "J.",
+      "Bonanza Satrangi",
+      "Diners",
+      "Amir Adnan"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "navy-boski-shalwar-kameez-61",
+    "name": "Classic Off-White Boski Shalwar Kameez",
+    "nameUrdu": "آف وائٹ بوسکی شلوار قمیض",
+    "category": "festive",
+    "gender": "men",
+    "occasion": [
+      "eid",
+      "formal",
+      "ramadan"
+    ],
+    "season": [
+      "summer",
+      "all-season"
+    ],
+    "colors": [
+      "off-white",
+      "cream"
+    ],
+    "fabric": "Pure Boski Silk",
+    "region": "Lahore / Karachi",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 14000,
+    "tags": [
+      "boski",
+      "shalwar-kameez",
+      "eid",
+      "jummah",
+      "classic"
+    ],
+    "whereToShop": [
+      "J.",
+      "Gul Ahmed",
+      "Alkaram",
+      "MTJ"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "black-tweed-waistcoat-62",
+    "name": "Charcoal Tweed Textured Waistcoat",
+    "nameUrdu": "چارکول ٹویڈ واسکٹ",
+    "category": "formal",
+    "gender": "men",
+    "occasion": [
+      "office",
+      "wedding",
+      "winter"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "charcoal",
+      "grey"
+    ],
+    "fabric": "Wool Blend Tweed",
+    "region": "Peshawar / Islamabad",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 8500,
+    "tags": [
+      "waistcoat",
+      "waskat",
+      "winter",
+      "formal",
+      "office"
+    ],
+    "whereToShop": [
+      "Charcoal",
+      "Uniworth",
+      "J.",
+      "Lawrencepur"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "cotton-kurta-pajama-eid-63",
+    "name": "Sage Green Cotton Kurta Pajama",
+    "nameUrdu": "سیج گرین کاٹن کرتا پاجامہ",
+    "category": "casual",
+    "gender": "men",
+    "occasion": [
+      "eid",
+      "casual",
+      "ramadan"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "sage green",
+      "white"
+    ],
+    "fabric": "Egyptian Cotton",
+    "region": "Karachi / Lahore",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 4800,
+    "tags": [
+      "kurta-pajama",
+      "eid",
+      "summer",
+      "breathable"
+    ],
+    "whereToShop": [
+      "J.",
+      "Khaadi",
+      "Almirah",
+      "MTJ"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "peshawari-kaptaan-chappal-64",
+    "name": "Hand-Stitched Brown Leather Peshawari Chappal",
+    "nameUrdu": "براؤن پشاوری چپل",
+    "category": "footwear",
+    "gender": "men",
+    "occasion": [
+      "eid",
+      "casual",
+      "wedding"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "brown",
+      "tan"
+    ],
+    "fabric": "Full-Grain Cowhide Leather",
+    "region": "Peshawar / Charsadda",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 4500,
+    "tags": [
+      "peshawari-chappal",
+      "leather",
+      "footwear",
+      "eid"
+    ],
+    "whereToShop": [
+      "Charsadda Chappal",
+      "J.",
+      "Borjan",
+      "Servis"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "mehndi-mustard-kurta-65",
+    "name": "Mustard Embroidered Neckline Mehndi Kurta",
+    "nameUrdu": "سرسوں مہندی کرتا",
+    "category": "festive",
+    "gender": "men",
+    "occasion": [
+      "mehndi",
+      "wedding"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "mustard",
+      "off-white"
+    ],
+    "fabric": "Cotton Karandi",
+    "region": "Lahore / Karachi",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 6800,
+    "tags": [
+      "mehndi",
+      "kurta",
+      "festive",
+      "embroidery"
+    ],
+    "whereToShop": [
+      "J.",
+      "Almirah",
+      "Amir Adnan"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "office-linen-kurta-66",
+    "name": "Slate Blue Tailored Office Kurta",
+    "nameUrdu": "سلیٹ بلیو آفس کرتا",
+    "category": "office",
+    "gender": "men",
+    "occasion": [
+      "office",
+      "casual",
+      "university"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "slate blue",
+      "white"
+    ],
+    "fabric": "Linen Cotton",
+    "region": "Islamabad / Karachi",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 4200,
+    "tags": [
+      "office",
+      "kurta",
+      "smart-casual",
+      "linen"
+    ],
+    "whereToShop": [
+      "Edenrobe",
+      "J.",
+      "Royal Tag"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "khaddar-winter-kameez-67",
+    "name": "Camel Khaddar Men Shalwar Kameez",
+    "nameUrdu": "کیمل کھدر شلوار قمیض",
+    "category": "casual",
+    "gender": "men",
+    "occasion": [
+      "casual",
+      "winter",
+      "jummah"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "camel",
+      "sand"
+    ],
+    "fabric": "Kamalia Khaddar",
+    "region": "Kamalia / Faisalabad",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 5200,
+    "tags": [
+      "khaddar",
+      "kamalia",
+      "winter",
+      "shalwar-kameez"
+    ],
+    "whereToShop": [
+      "Gul Ahmed",
+      "Grace Fabrics",
+      "Pasha"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "walima-charcoal-suit-68",
+    "name": "Charcoal Three-Piece Formal Suit",
+    "nameUrdu": "چارکول تھری پیس سوٹ",
+    "category": "formal",
+    "gender": "men",
+    "occasion": [
+      "walima",
+      "office",
+      "formal"
+    ],
+    "season": [
+      "winter",
+      "all-season"
+    ],
+    "colors": [
+      "charcoal",
+      "navy"
+    ],
+    "fabric": "Wool Suiting",
+    "region": "Lahore / Islamabad",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 28000,
+    "tags": [
+      "suit",
+      "walima",
+      "office",
+      "western-formal"
+    ],
+    "whereToShop": [
+      "Lawrencepur",
+      "Uniworth",
+      "Royal Tag"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "mens-embroidered-khussa-69",
+    "name": "Black & Gold Men Velvet Khussa",
+    "nameUrdu": "مردانہ بلیک اینڈ گولڈ کھسہ",
+    "category": "footwear",
+    "gender": "men",
+    "occasion": [
+      "wedding",
+      "baraat",
+      "eid"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "black",
+      "gold"
+    ],
+    "fabric": "Velvet & Leather Sole",
+    "region": "Lahore / Multan",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 3800,
+    "tags": [
+      "khussa",
+      "mens-footwear",
+      "wedding",
+      "sherwani"
+    ],
+    "whereToShop": [
+      "J.",
+      "Chapter 13",
+      "Ndure"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "chitrali-pakol-cap-70",
+    "name": "Handwoven Wool Chitrali Pakol Cap",
+    "nameUrdu": "چترالی پکول ٹوپی",
+    "category": "accessory",
+    "gender": "men",
+    "occasion": [
+      "winter",
+      "travel",
+      "casual"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "earth brown",
+      "cream"
+    ],
+    "fabric": "Pure Chitrali Wool",
+    "region": "Chitral / Gilgit",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 1800,
+    "tags": [
+      "pakol",
+      "chitrali",
+      "winter",
+      "northern-areas"
+    ],
+    "whereToShop": [
+      "Hunza Emporium",
+      "Local Artisan"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "kulla-turban-groom-71",
+    "name": "Gold Tissue Groom Kulla & Turban",
+    "nameUrdu": "دولہا کلا اور پگڑی",
+    "category": "accessory",
+    "gender": "men",
+    "occasion": [
+      "wedding",
+      "baraat"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "gold",
+      "maroon"
+    ],
+    "fabric": "Tissue Silk",
+    "region": "Lahore / Multan",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 6500,
+    "tags": [
+      "kulla",
+      "turban",
+      "baraat",
+      "groom"
+    ],
+    "whereToShop": [
+      "Amir Adnan",
+      "J."
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "wash-n-wear-daily-72",
+    "name": "Steel Grey Wash-n-Wear Shalwar Kameez",
+    "nameUrdu": "اسٹیل گرے واش اینڈ ویئر سوٹ",
+    "category": "casual",
+    "gender": "men",
+    "occasion": [
+      "casual",
+      "office",
+      "travel"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "steel grey"
+    ],
+    "fabric": "Premium Wash-n-Wear",
+    "region": "Pan-Pakistan",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 4400,
+    "tags": [
+      "wash-n-wear",
+      "daily",
+      "office",
+      "wrinkle-free"
+    ],
+    "whereToShop": [
+      "Gul Ahmed",
+      "Bonanza Satrangi",
+      "Diners"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "ajrak-mens-waistcoat-73",
+    "name": "Sindhi Ajrak Patterned Mens Waistcoat",
+    "nameUrdu": "سندھی اجرک واسکٹ",
+    "category": "festive",
+    "gender": "men",
+    "occasion": [
+      "eid",
+      "festive",
+      "cultural"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "crimson",
+      "indigo"
+    ],
+    "fabric": "Cotton Ajrak",
+    "region": "Hyderabad / Karachi",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 4500,
+    "tags": [
+      "ajrak",
+      "sindhi",
+      "waistcoat",
+      "cultural"
+    ],
+    "whereToShop": [
+      "Khaadi",
+      "J.",
+      "Sindh Craft"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "swat-woolen-waistcoat-74",
+    "name": "Swati Hand-Woven Wool Waistcoat",
+    "nameUrdu": "سواتی اونی واسکٹ",
+    "category": "casual",
+    "gender": "men",
+    "occasion": [
+      "winter",
+      "travel",
+      "casual"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "oatmeal",
+      "charcoal"
+    ],
+    "fabric": "Swati Patti Wool",
+    "region": "Swat / Islamabad",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 6500,
+    "tags": [
+      "swati",
+      "wool",
+      "winter",
+      "waistcoat"
+    ],
+    "whereToShop": [
+      "Swat Handicrafts",
+      "Lok Virsa"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "band-collar-white-kurta-75",
+    "name": "Crisp White Band-Collar Friday Kurta",
+    "nameUrdu": "سفید بین کالر جمعہ کرتا",
+    "category": "casual",
+    "gender": "men",
+    "occasion": [
+      "eid",
+      "ramadan",
+      "jummah"
+    ],
+    "season": [
+      "summer",
+      "all-season"
+    ],
+    "colors": [
+      "white"
+    ],
+    "fabric": "100% Cotton",
+    "region": "Karachi / Lahore",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 3500,
+    "tags": [
+      "white-kurta",
+      "jummah",
+      "ramadan",
+      "eid"
+    ],
+    "whereToShop": [
+      "J.",
+      "Almirah",
+      "MTJ"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "maroon-raw-silk-sherwani-76",
+    "name": "Maroon Raw Silk Embroidered Sherwani",
+    "nameUrdu": "میرون را سلک شیروانی",
+    "category": "bridal",
+    "gender": "men",
+    "occasion": [
+      "wedding",
+      "baraat"
+    ],
+    "season": [
+      "winter",
+      "all-season"
+    ],
+    "colors": [
+      "maroon",
+      "gold"
+    ],
+    "fabric": "Raw Silk",
+    "region": "Lahore",
+    "budgetLevel": "luxury",
+    "estimatedCostRs": 82000,
+    "tags": [
+      "sherwani",
+      "maroon",
+      "baraat",
+      "groom"
+    ],
+    "whereToShop": [
+      "HSY",
+      "Amir Adnan",
+      "Munib Nawaz"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "kashmiri-kani-shawl-77",
+    "name": "Kashmiri Kani Jamawar Winter Shawl",
+    "nameUrdu": "کشمیری کانی شال",
+    "category": "accessory",
+    "gender": "unisex",
+    "occasion": [
+      "winter",
+      "wedding",
+      "formal"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "ivory",
+      "burgundy",
+      "emerald"
+    ],
+    "fabric": "Pashmina Wool Blend",
+    "region": "Kashmir / Islamabad",
+    "budgetLevel": "luxury",
+    "estimatedCostRs": 18000,
+    "tags": [
+      "shawl",
+      "kashmiri",
+      "kani",
+      "winter",
+      "unisex"
+    ],
+    "whereToShop": [
+      "Bareezé",
+      "Shawls Pakistan",
+      "Lok Virsa"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "swati-patti-shawl-78",
+    "name": "Authentic Swati Patti Wool Shawl",
+    "nameUrdu": "سواتی پٹی اونی شال",
+    "category": "accessory",
+    "gender": "unisex",
+    "occasion": [
+      "winter",
+      "travel",
+      "casual"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "camel",
+      "black",
+      "ivory"
+    ],
+    "fabric": "Pure Sheep Wool",
+    "region": "Mingora, Swat",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 7500,
+    "tags": [
+      "swati-shawl",
+      "winter",
+      "northern-areas",
+      "unisex"
+    ],
+    "whereToShop": [
+      "Swat Artisans",
+      "J."
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "sindhi-ajrak-shawl-79",
+    "name": "Authentic Sindhi Ajrak Block-Print Shawl",
+    "nameUrdu": "سندھی اجرک شال",
+    "category": "accessory",
+    "gender": "unisex",
+    "occasion": [
+      "cultural",
+      "casual",
+      "eid"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "crimson",
+      "indigo",
+      "black"
+    ],
+    "fabric": "Hand-Dyed Cotton",
+    "region": "Bhit Shah / Hyderabad",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 2500,
+    "tags": [
+      "ajrak",
+      "shawl",
+      "sindhi",
+      "cultural",
+      "unisex"
+    ],
+    "whereToShop": [
+      "Sindh Handicrafts",
+      "Khaadi"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "chaman-hoodie-travel-80",
+    "name": "Olive Fleece Northern-Areas Travel Hoodie",
+    "nameUrdu": "زیتونی ٹریول ہڈی",
+    "category": "casual",
+    "gender": "unisex",
+    "occasion": [
+      "travel",
+      "winter",
+      "university"
+    ],
+    "season": [
+      "winter",
+      "autumn"
+    ],
+    "colors": [
+      "olive",
+      "charcoal"
+    ],
+    "fabric": "Cotton Fleece",
+    "region": "Islamabad / Lahore",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 3800,
+    "tags": [
+      "hoodie",
+      "travel",
+      "winter",
+      "campus",
+      "unisex"
+    ],
+    "whereToShop": [
+      "Outfitters",
+      "Breakout",
+      "Engine"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "leather-crossbody-satchel-81",
+    "name": "Tan Handcrafted Leather Crossbody Bag",
+    "nameUrdu": "چمڑے کا کراس باڈی بیگ",
+    "category": "accessory",
+    "gender": "unisex",
+    "occasion": [
+      "travel",
+      "office",
+      "university"
+    ],
+    "season": [
+      "all-season"
+    ],
+    "colors": [
+      "tan",
+      "brown"
+    ],
+    "fabric": "Full-Grain Leather",
+    "region": "Sialkot / Lahore",
+    "budgetLevel": "moderate",
+    "estimatedCostRs": 7800,
+    "tags": [
+      "leather-bag",
+      "travel",
+      "office",
+      "unisex"
+    ],
+    "whereToShop": [
+      "Jafferjees",
+      "Hub Leather"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "gilgit-woolen-muffler-82",
+    "name": "Hand-Knitted Gilgiti Wool Scarf",
+    "nameUrdu": "گلگتی اونی مفلر",
+    "category": "accessory",
+    "gender": "unisex",
+    "occasion": [
+      "winter",
+      "travel"
+    ],
+    "season": [
+      "winter"
+    ],
+    "colors": [
+      "rust",
+      "cream",
+      "navy"
+    ],
+    "fabric": "Mountain Wool",
+    "region": "Gilgit / Hunza",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 1900,
+    "tags": [
+      "scarf",
+      "muffler",
+      "winter",
+      "gilgit",
+      "unisex"
+    ],
+    "whereToShop": [
+      "Karakoram Looms"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "linen-travel-overshirt-83",
+    "name": "Sand Breathable Linen Travel Overshirt",
+    "nameUrdu": "سینڈ لینن اوور شرٹ",
+    "category": "casual",
+    "gender": "unisex",
+    "occasion": [
+      "travel",
+      "casual",
+      "summer"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "sand",
+      "beige"
+    ],
+    "fabric": "Linen Cotton",
+    "region": "Karachi / Islamabad",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 4100,
+    "tags": [
+      "overshirt",
+      "linen",
+      "summer",
+      "travel",
+      "unisex"
+    ],
+    "whereToShop": [
+      "Outfitters",
+      "Breakout"
+    ],
+    "images": [],
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "kohat-leather-travel-sandal-84",
+    "name": "Comfortable Leather Travel Sandal",
+    "nameUrdu": "آرام دہ چمڑے کی سینڈل",
+    "category": "footwear",
+    "gender": "unisex",
+    "occasion": [
+      "travel",
+      "casual",
+      "summer"
+    ],
+    "season": [
+      "summer",
+      "spring"
+    ],
+    "colors": [
+      "dark brown",
+      "tan"
+    ],
+    "fabric": "Soft Leather",
+    "region": "Lahore / Peshawar",
+    "budgetLevel": "budget",
+    "estimatedCostRs": 3900,
+    "tags": [
+      "sandal",
+      "travel",
+      "summer",
+      "footwear",
+      "unisex"
+    ],
+    "whereToShop": [
+      "Bata",
+      "Servis",
+      "Borjan"
+    ],
     "images": [],
     "imageStatus": "needs_review"
   }

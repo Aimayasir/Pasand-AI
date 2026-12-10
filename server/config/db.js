@@ -365,14 +365,23 @@ function runMigrations(db) {
   if (!prefCols.some((c) => c.name === 'fashion_gender')) {
     db.exec("ALTER TABLE preferences ADD COLUMN fashion_gender TEXT NOT NULL DEFAULT 'both'");
   }
+
+  // Safe migration for recipes.course and recipes.data_status
+  const recipeCols = db.prepare('PRAGMA table_info(recipes)').all();
+  if (!recipeCols.some((c) => c.name === 'course')) {
+    db.exec("ALTER TABLE recipes ADD COLUMN course TEXT NOT NULL DEFAULT 'main'");
+  }
+  if (!recipeCols.some((c) => c.name === 'data_status')) {
+    db.exec("ALTER TABLE recipes ADD COLUMN data_status TEXT NOT NULL DEFAULT 'verified'");
+  }
 }
 
 export function seedRecipesIfNeeded(db, recipesPath = RECIPES_PATH) {
-  const countRow = db.prepare('SELECT COUNT(*) AS cnt FROM recipes').get();
-  if (countRow && countRow.cnt > 0) return countRow.cnt;
-
   if (!fs.existsSync(recipesPath)) return 0;
   const raw = JSON.parse(fs.readFileSync(recipesPath, 'utf8'));
+  const countRow = db.prepare('SELECT COUNT(*) AS cnt FROM recipes').get();
+  if (countRow && countRow.cnt >= raw.length) return countRow.cnt;
+
   const enriched = enrichRecipes(raw);
 
   const insert = db.prepare(`
@@ -381,8 +390,8 @@ export function seedRecipesIfNeeded(db, recipesPath = RECIPES_PATH) {
       preparation_time, cooking_time, total_minutes, diet,
       spice_level, difficulty, main_protein, is_no_cook,
       allergens_json, ingredients_json, instructions_json,
-      serving_suggestions_json, tags_json, source
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      serving_suggestions_json, tags_json, source, course, data_status
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   db.exec('BEGIN');
@@ -408,7 +417,9 @@ export function seedRecipesIfNeeded(db, recipesPath = RECIPES_PATH) {
         JSON.stringify(r.instructions || []),
         JSON.stringify(r.serving_suggestions || []),
         JSON.stringify(r.tags || []),
-        r.source || null
+        r.source || null,
+        r.course || 'main',
+        r.dataStatus || 'verified'
       );
     }
     db.exec('COMMIT');

@@ -20,7 +20,7 @@ Personalized Pakistani recipes, fashion and travel recommendations — powered b
   - Interactive **Chart.js** visualizations (Doughnut category distribution & 7-day activity line chart).
   - Quick Generate panel and "Recommended for You Today" showcase.
 - **Grounded Recommendation Engine**:
-  - **Recipes**: Deterministic SQLite scorer filters and ranks 115 authentic Pakistani dishes against diet, spice, time, and allergens before sending ONLY top-10 candidates to Gemini (`responseSchema` JSON). Includes a dynamic **Serving Scaler**, **Shopping List** exporter, and mandatory **Allergy Disclaimer**.
+  - **Recipes**: Deterministic SQLite scorer filters and ranks 304 authentic Pakistani dishes against diet, spice, time, and allergens before sending ONLY top-10 candidates to Gemini (`responseSchema` JSON). Includes a dynamic **Serving Scaler**, **Shopping List** exporter, and mandatory **Allergy Disclaimer**.
   - **Fashion & Travel**: Context-aware Gemini styling and Pakistan expedition planning with structured outfits, color palettes, day-by-day itineraries, and packing checklists.
   - **Feedback Loop**: Like/Dislike buttons on every card to continuously refine future scoring.
 - **Favorites, History & Shopping List**:
@@ -64,10 +64,10 @@ Personalized Pakistani recipes, fashion and travel recommendations — powered b
 
 ## 📸 Travel Images and Licensing
 
-- **Verified Dataset (`data/travel_destinations.json`)**: Contains 50 Pakistani destinations (mountains, heritage, beaches, lakes, cities) with coordinates, best season, budget tier, Wikipedia title, and `imageStatus: "needs_review"`.
+- **Verified Dataset (`data/travel_destinations.json`)**: Contains 81 Pakistani destinations (mountains, heritage, beaches, lakes, cities) across all provinces with coordinates, best season, budget tier, Wikipedia title, and `imageStatus: "needs_review"`.
 - **Automated Fetcher (`npm run fetch:travel-images`)**: Fetches verified images from the Wikipedia REST summary API and author/license metadata from the Wikimedia Commons API, resizing and saving them locally to `public/images/travel/<id>.jpg` (served with `Cache-Control` headers under `/images/travel/`).
 - **Grounded RAG & Zero AI-Invented URLs**: The Travel recommendation flow retrieves matching Pakistani destinations first, requires Gemini to reference a valid `destinationId`, strips any model-output image URLs, and attaches `imageUrl`, `imageCredit`, `imageLicense`, and `imageSourceUrl` strictly from the verified dataset. Destinations without a local verified photo display a clean gradient placeholder labeled `"no verified photo"`.
-- **Dataset Validation (`npm run validate:travel`)**: Verifies 50+ unique IDs, valid coordinates, `wikipediaTitle`, and presence of every `imageFile` on disk.
+- **Dataset Validation (`npm run validate:travel`)**: Verifies 80+ unique IDs, valid coordinates, `wikipediaTitle`, and presence of every `imageFile` on disk.
 
 ---
 

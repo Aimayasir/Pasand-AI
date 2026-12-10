@@ -521,7 +521,7 @@ async function runTests() {
   assert(parseMinutes('1.5 hours') === 90, '1.5 hours failed');
 
   const allRecipes = JSON.parse(fs.readFileSync('./data/pakistani_recipes.json', 'utf8'));
-  assert(allRecipes.length >= 100 && allRecipes.length <= 125, `Expected 100-120+ recipes, got ${allRecipes.length}`);
+  assert(allRecipes.length >= 300, `Expected 300+ recipes, got ${allRecipes.length}`);
 
   const expectedTotals = {
     'Beef Nihari': 200,
@@ -893,7 +893,7 @@ async function runTests() {
 
   const upgradeDb = initDb(':memory:');
   const seededRecipes = listAllRecipesFromDb(upgradeDb);
-  assert(seededRecipes.length === 115, `Expected 115 seeded recipes in SQLite, got ${seededRecipes.length}`);
+  assert(seededRecipes.length >= 300, `Expected 300+ seeded recipes in SQLite, got ${seededRecipes.length}`);
 
   // Scorer unit tests: vegetarian + feedback boost/dislike penalty
   const vegTop10 = selectTopScoredRecipes(seededRecipes, {
@@ -1990,6 +1990,30 @@ async function runTests() {
   }
 
   console.log('✓ Phase 22 Free Beta Mode, Fair-Use Limits & Gemini 429 Circuit Breaker passed.');
+
+  // =========================================================
+  // TEST 23: Expanded Datasets (300+ Recipes, 80+ Travel, 80+ Fashion), Course Backfill & Travel Region Filter
+  // =========================================================
+  console.log('\n[Test 23] Verifying Expanded Datasets, Course Backfill & Travel Region Filter...');
+  const { deriveCourse } = await import('./server/rag/enrich.js');
+  assert(deriveCourse({ recipe_name: 'Imli Ki Chutney', category: 'Condiment' }) === 'sauce_chutney', 'Chutney must classify as sauce_chutney');
+  assert(deriveCourse({ recipe_name: 'Roghni Naan', category: 'Bread' }) === 'bread', 'Naan must classify as bread');
+  assert(deriveCourse({ recipe_name: 'Sindhi Biryani', category: 'Main Course' }) === 'rice', 'Biryani must classify as rice');
+
+  const { resetTravelCache } = await import('./server/rag/travel.js');
+  resetTravelCache();
+  const allTravel = loadTravelDestinations();
+  assert(allTravel.length >= 80, `Expected 80+ travel destinations, got ${allTravel.length}`);
+  const balochHits = retrieveTravelDestinations({ preferences: { region: 'Balochistan' }, limit: 6 }, allTravel);
+  assert(
+    balochHits.hits.length > 0 && balochHits.hits.every((d) => String(d.province).toLowerCase().includes('balochistan')),
+    'Travel region filter for Balochistan must return only Balochistan destinations'
+  );
+
+  const fashionList = JSON.parse(fs.readFileSync('data/fashion_catalog.json', 'utf8'));
+  assert(fashionList.length >= 80, `Expected 80+ fashion catalog items, got ${fashionList.length}`);
+
+  console.log('✓ Phase 23 Expanded Datasets, Course Backfill & Travel Region Filter passed.');
 
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }

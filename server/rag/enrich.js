@@ -7,16 +7,84 @@ export const VALID_REGIONS = [
   'Pashtun',
   'Balochi',
   'Kashmiri',
+  'Gilgit-Baltistan',
+  'Karachi',
+  'Mughlai',
   'Pan-Pakistani',
 ];
 
-const REGION_PATTERNS = [
-  ['Punjabi', /\b(punjabi|lahori|sarson ka saag|makki ki roti|amritsari|multani|chargha|murgh channay)\b/i],
-  ['Sindhi', /\b(sindhi|sai bhaji|palla|koki|bhugal)\b/i],
-  ['Pashtun', /\b(pashtun|peshawari|chapli|kabuli|namkeen rosh|rosh|charsi|shinwari|kahwa|mantu)\b/i],
-  ['Balochi', /\b(balochi|sajji|dampukht|khaddi|kaak)\b/i],
-  ['Kashmiri', /\b(kashmiri|rogan josh|gushtaba|haak|noon chai)\b/i],
+export const VALID_COURSES = [
+  'breakfast_main',
+  'main',
+  'side',
+  'bread',
+  'rice',
+  'soup',
+  'snack',
+  'beverage',
+  'dessert',
+  'sauce_chutney',
+  'salad',
 ];
+
+const REGION_PATTERNS = [
+  ['Punjabi', /\b(punjabi|lahori|sarson ka saag|makki ki roti|amritsari|multani|chargha|murgh channay|kunna|chiniot|sialkoti|gujranwala)\b/i],
+  ['Sindhi', /\b(sindhi|sai bhaji|palla|koki|bhugal|thadal|seyal|hyderabadi|shikarpuri)\b/i],
+  ['Pashtun', /\b(pashtun|peshawari|chapli|kabuli|namkeen rosh|rosh|charsi|shinwari|kahwa|mantu|dumpukht|landhi|patta tikka)\b/i],
+  ['Balochi', /\b(balochi|sajji|khaddi|kaak|khad|baloch|gwadar|makran)\b/i],
+  ['Kashmiri', /\b(kashmiri|rogan josh|gushtaba|haak|noon chai|shab deg|tabak maaz|yakhni pulao|rista)\b/i],
+  ['Gilgit-Baltistan', /\b(gilgit|baltistan|hunza|skardu|chapshuro|mamtu|diram|tumoro|harissa|shahi tukra|buckwheat|apricot)\b/i],
+  ['Karachi', /\b(karachi|bun kebab|burns road|katakat|nihari|student biryani|gol gappay|dahi puri|prawn karahi|memoni|khausa)\b/i],
+  ['Mughlai', /\b(mughlai|shahi|badami|malai|nawabi|murgh musallam|sheermal|rezala|korma|zafrani)\b/i],
+];
+
+export function deriveCourseWithConfidence(recipe) {
+  if (recipe?.course && VALID_COURSES.includes(recipe.course)) {
+    return { course: recipe.course, uncertain: false };
+  }
+  const name = String(recipe?.recipe_name || '').toLowerCase();
+  const cat = String(recipe?.category || '').toLowerCase();
+  const text = `${name} ${cat}`;
+
+  if (/\b(chutney|raita|pickle|achaar|achar|sauce|imli|tamarind|dip|mint sauce)\b/.test(name)) {
+    return { course: 'sauce_chutney', uncertain: false };
+  }
+  if (/\b(salad|kachumber|kachumar)\b/.test(name)) {
+    return { course: 'salad', uncertain: false };
+  }
+  if (/\b(chai|tea|kahwa|qahwa|lassi|sharbat|shake|juice|thadal|soda|drink|beverage|falooda|sattu|coffee|kashmiri chai)\b/.test(text)) {
+    return { course: 'beverage', uncertain: false };
+  }
+  if (/\b(kheer|halwa|gulab jamun|jalebi|barfi|burfi|rasmalai|zarda|firni|phirni|shahi tukray|tukda|sheer khurma|seviyan|gajar|mithai|ladoo|rasgulla|kulfi|dessert|sweet|petha|sohan|tukhm|lab-e-shireen)\b/.test(text)) {
+    return { course: 'dessert', uncertain: false };
+  }
+  if (/\b(soup|yakhni|shorba|broth)\b/.test(name)) {
+    return { course: 'soup', uncertain: false };
+  }
+  if (/\b(naan|roti|paratha|chapati|kulcha|sheermal|taftan|puri|bhatura|kaak|makki ki roti|besan ki roti|bread)\b/.test(name) && !/\b(halwa puri|aloo paratha|keema paratha|anda paratha|chana)\b/.test(name)) {
+    return { course: 'bread', uncertain: false };
+  }
+  if (/\b(biryani|pulao|pilaf|khichdi|tahari|tehri|chawal|rice|kabuli)\b/.test(name)) {
+    return { course: 'rice', uncertain: false };
+  }
+  if (/\b(omelette|omlet|anda|egg|halwa puri|nihari|paya|chana|channay|suji|paratha|breakfast|nashta|sehri|shakshuka|khagina)\b/.test(text)) {
+    return { course: 'breakfast_main', uncertain: false };
+  }
+  if (/\b(samosa|pakora|chaat|gol gappay|pani puri|dahi bhalla|dahi bara|roll|kebab|kabab|tikka|bun kebab|cutlet|fries|snack|nimko|kachori|patties|papri)\b/.test(text)) {
+    return { course: 'snack', uncertain: false };
+  }
+  if (/\b(side|bharta|bhartha|mixed vegetable|aloo jeera|jeera aloo|aloo zeera)\b/.test(text)) {
+    return { course: 'side', uncertain: false };
+  }
+  if (/\b(karahi|korma|qorma|handi|haleem|dal|daal|gosht|masala|curry|saag|palak|bhindi|gobi|keema|qeema|nihari|sajji|rosh|chargha|main course|lunch|dinner)\b/.test(text)) {
+    return { course: 'main', uncertain: false };
+  }
+  return { course: 'main', uncertain: true };
+}
+
+export function deriveCourse(recipe) {
+  return deriveCourseWithConfidence(recipe).course;
+}
 
 export function deriveRegion(recipe) {
   if (recipe?.region && VALID_REGIONS.includes(recipe.region)) {
@@ -117,6 +185,7 @@ export function enrichRecipe(recipe, index) {
   const isNoCook = parseMinutes(recipe.cooking_time) === 0;
   const difficulty = deriveDifficulty(recipe, totalMinutes);
   const mainProtein = deriveMainProtein(recipe.ingredients);
+  const { course, uncertain: courseUncertain } = deriveCourseWithConfidence(recipe);
   const tags = deriveTags(recipe);
 
   return {
@@ -128,9 +197,12 @@ export function enrichRecipe(recipe, index) {
     spiceLevel,
     difficulty,
     mainProtein,
+    course,
+    courseUncertain,
     isNoCook,
     totalMinutes,
     tags,
+    dataStatus: recipe.dataStatus || 'verified',
   };
 }
 

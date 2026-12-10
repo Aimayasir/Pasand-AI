@@ -15,7 +15,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Hunza_Valley_HDR.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "skardu",
@@ -33,7 +34,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Shangrila_resort_skardu.jpg/3840px-Shangrila_resort_skardu.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "fairy-meadows",
@@ -51,7 +53,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Nanga_Parbat_The_Killer_Mountain.jpg/3840px-Nanga_Parbat_The_Killer_Mountain.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "naran",
@@ -69,7 +72,8 @@
     "imageCredit": "",
     "imageLicense": "",
     "imageSourceUrl": "",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "kaghan-valley",
@@ -87,7 +91,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Siri_Paye%2C_Shogran%2C_Kaghan_Valley.jpg/3840px-Siri_Paye%2C_Shogran%2C_Kaghan_Valley.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "swat-valley",
@@ -105,7 +110,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Pakistan_-_Khyber_Pakhtunkhwa_-_Swat.svg/960px-Pakistan_-_Khyber_Pakhtunkhwa_-_Swat.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "murree",
@@ -123,7 +129,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Sunset_in_hills_-_Holy_Trinity_Church%2C_Murree.jpg/3840px-Sunset_in_hills_-_Holy_Trinity_Church%2C_Murree.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Punjab"
   },
   {
     "id": "neelum-valley",
@@ -141,7 +148,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Neelum_Valley%2C_Azad_Jammu_%26_Kashmir%2C_Pakistan.jpg/3840px-Neelum_Valley%2C_Azad_Jammu_%26_Kashmir%2C_Pakistan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Azad Kashmir"
   },
   {
     "id": "deosai-national-park",
@@ -159,7 +167,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Deosai_pic_hd.jpg/3840px-Deosai_pic_hd.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "badshahi-mosque",
@@ -177,7 +186,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Badshahi_Mosque_front_picture.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Punjab"
   },
   {
     "id": "lahore-fort",
@@ -195,7 +205,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Lahore_Fort_view_from_Baradari.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Punjab"
   },
   {
     "id": "faisal-mosque",
@@ -213,7 +224,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Ali_Mujtaba_WLM2017_FAISAL_MOSQUE_019.jpg/3840px-Ali_Mujtaba_WLM2017_FAISAL_MOSQUE_019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Islamabad"
   },
   {
     "id": "mohenjo-daro",
@@ -231,7 +243,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Mohenjodaro_-_view_of_the_stupa_mound.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Sindh"
   },
   {
     "id": "gwadar",
@@ -249,7 +262,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Gwadar_city%2C_the_doors_of_Air.jpg/3840px-Gwadar_city%2C_the_doors_of_Air.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Balochistan"
   },
   {
     "id": "hingol-national-park",
@@ -267,7 +281,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Hingool_Nationa_Park_and_Makran_Coastal_Highway.jpg/3840px-Hingool_Nationa_Park_and_Makran_Coastal_Highway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Balochistan"
   },
   {
     "id": "kund-malir",
@@ -285,7 +300,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Kund_Malir_Beach_Pakistan.jpg/3840px-Kund_Malir_Beach_Pakistan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Balochistan"
   },
   {
     "id": "attabad-lake",
@@ -303,7 +319,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Attabad.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "saiful-muluk",
@@ -321,7 +338,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Lake_SaifulMalook.jpeg/3840px-Lake_SaifulMalook.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "shangrila-resort",
@@ -339,7 +357,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Shangrila%2C_Lower_Kachura_Lake.jpg/3840px-Shangrila%2C_Lower_Kachura_Lake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "baltit-fort",
@@ -357,7 +376,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Baltit_fort%2C_Hunza_Valley.jpg/3840px-Baltit_fort%2C_Hunza_Valley.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "altit-fort",
@@ -375,7 +395,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Altit_fort-gb.jpg/3840px-Altit_fort-gb.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "passu-cones",
@@ -393,7 +414,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Pasu_cones.jpg/3840px-Pasu_cones.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "khunjerab-pass",
@@ -411,7 +433,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/China_Border%2C_Pakistan.jpg/3840px-China_Border%2C_Pakistan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "naltar-valley",
@@ -429,7 +452,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Naltar_lake_in_Autumn%2C_Gilgit.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "phander-valley",
@@ -447,7 +471,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Phander_Lake%2C_Ghizer%2C_Gilgit%E2%80%93Baltistan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "rama-meadows",
@@ -465,7 +490,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Rama_Lake.jpg/3840px-Rama_Lake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "shigar-fort",
@@ -483,7 +509,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Shigar_Fort_by_ZILL_NIAZI_22.jpg/3840px-Shigar_Fort_by_ZILL_NIAZI_22.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Gilgit-Baltistan"
   },
   {
     "id": "kalam-valley",
@@ -501,7 +528,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Kalam%2C_Swat_%28Pakistan%29.jpg/3840px-Kalam%2C_Swat_%28Pakistan%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "malam-jabba",
@@ -519,7 +547,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Malam_Jaba%2C_Swat%2C_Pakistan.JPG/3840px-Malam_Jaba%2C_Swat%2C_Pakistan.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "kumrat-valley",
@@ -537,7 +566,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Evening_shades.jpg/3840px-Evening_shades.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "kalash-valleys",
@@ -555,7 +585,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Kalash_of_Birir_Valley_%28Coniferous_Forest%29%3B_Tahsin_Shah_01.jpg/3840px-Kalash_of_Birir_Valley_%28Coniferous_Forest%29%3B_Tahsin_Shah_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "chitral-gol",
@@ -573,7 +604,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Meadows_of_Chitral_Gol_National_Park%3B_Tahsin_Shah_03.jpg/3840px-Meadows_of_Chitral_Gol_National_Park%3B_Tahsin_Shah_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "nathia-gali",
@@ -591,7 +623,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Church_near_Murree.JPG/1920px-Church_near_Murree.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "ayubia-national-park",
@@ -609,7 +642,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Ayubia%2C_Pakistan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "shogran-siri-paye",
@@ -627,7 +661,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Shogran%2CNaran_Valley.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "KPK"
   },
   {
     "id": "arang-kel",
@@ -645,7 +680,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Arang_Kel_Morning.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Azad Kashmir"
   },
   {
     "id": "ratti-gali-lake",
@@ -663,7 +699,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Ratti_Gali_Lake_.jpg/3840px-Ratti_Gali_Lake_.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Azad Kashmir"
   },
   {
     "id": "banjosa-lake",
@@ -681,7 +718,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Lake_of_Banjosa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Azad Kashmir"
   },
   {
     "id": "shalimar-gardens",
@@ -699,7 +737,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Reflection_of_Farah_Baksh_Terrace_%28Upper_Terrace%29_main_building.jpg/3840px-Reflection_of_Farah_Baksh_Terrace_%28Upper_Terrace%29_main_building.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Punjab"
   },
   {
     "id": "minar-e-pakistan",
@@ -717,7 +756,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Minar_e_Pakistan_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Punjab"
   },
   {
     "id": "rohtas-fort",
@@ -735,7 +775,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Kabuli_Gate_-_Rohtas_Fort_by_Usman_Ghani.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Punjab"
   },
   {
     "id": "derawar-fort",
@@ -753,7 +794,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Derawar_Fort%2C_Bahawalpur_I.jpg/3840px-Derawar_Fort%2C_Bahawalpur_I.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Punjab"
   },
   {
     "id": "taxila",
@@ -771,7 +813,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Dharmarajika_stupa%2CTaxila.jpg/3840px-Dharmarajika_stupa%2CTaxila.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Punjab"
   },
   {
     "id": "katas-raj",
@@ -789,7 +832,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Katas_Raj_Temples_2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Punjab"
   },
   {
     "id": "islamabad-margalla",
@@ -807,7 +851,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Margalla_Hills_Islamabad.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Islamabad"
   },
   {
     "id": "karachi-clifton",
@@ -825,7 +870,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Seaview_%28Clifton_Beach%29_Karachi.jpg/3840px-Seaview_%28Clifton_Beach%29_Karachi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Sindh"
   },
   {
     "id": "makli-necropolis",
@@ -843,7 +889,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Nizam_al-Din_Tomb%2C_Makli_Hill%2C_Sindh..jpg/3840px-Nizam_al-Din_Tomb%2C_Makli_Hill%2C_Sindh..jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Sindh"
   },
   {
     "id": "ranikot-fort",
@@ -861,7 +908,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ranikot_Wall_%26_Fort_View.jpg/3840px-Ranikot_Wall_%26_Fort_View.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Sindh"
   },
   {
     "id": "ziarat",
@@ -879,7 +927,8 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Quaid_e_Azam_Residency_Ziarat.jpg/3840px-Quaid_e_Azam_Residency_Ziarat.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "imageStatus": "needs_review"
+    "imageStatus": "needs_review",
+    "region": "Balochistan"
   },
   {
     "id": "astola-island",
@@ -897,6 +946,596 @@
     "imageCredit": "Wikimedia Commons",
     "imageLicense": "CC BY-SA",
     "imageSourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Astola_Island.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "imageStatus": "needs_review",
+    "region": "Balochistan"
+  },
+  {
+    "id": "noor-mahal",
+    "name": "Noor Mahal",
+    "nameUrdu": "نور محل",
+    "province": "Punjab",
+    "region": "Punjab",
+    "city": "Bahawalpur",
+    "latitude": 29.3781,
+    "longitude": 71.6694,
+    "bestSeason": "October to March",
+    "category": "heritage",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Noor_Mahal",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "katas-raj-temples",
+    "name": "Katas Raj Temples",
+    "nameUrdu": "کٹاس راج مندر",
+    "province": "Punjab",
+    "region": "Punjab",
+    "city": "Chakwal",
+    "latitude": 32.7244,
+    "longitude": 72.9519,
+    "bestSeason": "October to March",
+    "category": "heritage",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Katas_Raj_Temples",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "khewra-salt-mine",
+    "name": "Khewra Salt Mine",
+    "nameUrdu": "کھیوڑہ نمک کی کان",
+    "province": "Punjab",
+    "region": "Punjab",
+    "city": "Jhelum",
+    "latitude": 32.6481,
+    "longitude": 73.0086,
+    "bestSeason": "Year-round",
+    "category": "heritage",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Khewra_Salt_Mine",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "uch-sharif",
+    "name": "Uch Sharif Shrines",
+    "nameUrdu": "اوچ شریف",
+    "province": "Punjab",
+    "region": "Punjab",
+    "city": "Bahawalpur",
+    "latitude": 29.2389,
+    "longitude": 71.0611,
+    "bestSeason": "November to February",
+    "category": "heritage",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Uch_Sharif",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "kartarpur-corridor",
+    "name": "Gurdwara Darbar Sahib Kartarpur",
+    "nameUrdu": "گوردوارہ دربار صاحب کرتارپور",
+    "province": "Punjab",
+    "region": "Punjab",
+    "city": "Narowal",
+    "latitude": 32.1319,
+    "longitude": 75.0206,
+    "bestSeason": "October to March",
+    "category": "heritage",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Gurdwara_Darbar_Sahib_Kartarpur",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "lal-suhanra-park",
+    "name": "Lal Suhanra National Park",
+    "nameUrdu": "لال سہانرا نیشنل پارک",
+    "province": "Punjab",
+    "region": "Punjab",
+    "city": "Bahawalpur",
+    "latitude": 29.3489,
+    "longitude": 71.9189,
+    "bestSeason": "November to February",
+    "category": "lake",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Lal_Suhanra_National_Park",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "gorakh-hill-station",
+    "name": "Gorakh Hill Station",
+    "nameUrdu": "گورکھ ہل اسٹیشن",
+    "province": "Sindh",
+    "region": "Sindh",
+    "city": "Dadu",
+    "latitude": 26.8639,
+    "longitude": 67.1525,
+    "bestSeason": "October to March",
+    "category": "mountains",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Gorakh_Hill",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "keenjhar-lake",
+    "name": "Keenjhar Lake",
+    "nameUrdu": "کینجھر جھیل",
+    "province": "Sindh",
+    "region": "Sindh",
+    "city": "Thatta",
+    "latitude": 24.9469,
+    "longitude": 68.0467,
+    "bestSeason": "October to March",
+    "category": "lake",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Keenjhar_Lake",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "bhit-shah",
+    "name": "Shrine of Shah Abdul Latif Bhittai",
+    "nameUrdu": "بھٹ شاہ",
+    "province": "Sindh",
+    "region": "Sindh",
+    "city": "Matiari",
+    "latitude": 25.8061,
+    "longitude": 68.4914,
+    "bestSeason": "November to February",
+    "category": "heritage",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Bhit_Shah",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "french-beach-karachi",
+    "name": "French Beach Karachi",
+    "nameUrdu": "فرنچ بیچ کراچی",
+    "province": "Sindh",
+    "region": "Sindh",
+    "city": "Karachi",
+    "latitude": 24.8358,
+    "longitude": 66.8172,
+    "bestSeason": "October to April",
+    "category": "beach",
+    "budgetLevel": "moderate",
+    "wikipediaTitle": "French_Beach,_Karachi",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "chitral-gol-park",
+    "name": "Chitral Gol National Park",
+    "nameUrdu": "چترال گول نیشنل پارک",
+    "province": "Khyber Pakhtunkhwa",
+    "region": "KPK",
+    "city": "Chitral",
+    "latitude": 35.8975,
+    "longitude": 71.7161,
+    "bestSeason": "May to October",
+    "category": "mountains",
+    "budgetLevel": "moderate",
+    "wikipediaTitle": "Chitral_Gol_National_Park",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "mahodand-lake",
+    "name": "Mahodand Lake",
+    "nameUrdu": "مہوڈنڈ جھیل",
+    "province": "Khyber Pakhtunkhwa",
+    "region": "KPK",
+    "city": "Kalam, Swat",
+    "latitude": 35.7136,
+    "longitude": 72.6497,
+    "bestSeason": "June to September",
+    "category": "lake",
+    "budgetLevel": "moderate",
+    "wikipediaTitle": "Mahodand_Lake",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "shandur-pass",
+    "name": "Shandur Top & Polo Ground",
+    "nameUrdu": "شندور ٹاپ",
+    "province": "Khyber Pakhtunkhwa",
+    "region": "KPK",
+    "city": "Chitral",
+    "latitude": 36.0631,
+    "longitude": 72.5483,
+    "bestSeason": "June to August",
+    "category": "mountains",
+    "budgetLevel": "moderate",
+    "wikipediaTitle": "Shandur_Pass",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "takht-i-bahi",
+    "name": "Takht-i-Bahi Buddhist Monastery",
+    "nameUrdu": "تخت بھائی",
+    "province": "Khyber Pakhtunkhwa",
+    "region": "KPK",
+    "city": "Mardan",
+    "latitude": 34.2917,
+    "longitude": 71.9444,
+    "bestSeason": "October to April",
+    "category": "heritage",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Takht-i-Bahi",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "ziarat-residency",
+    "name": "Ziarat Juniper Forest & Residency",
+    "nameUrdu": "زیارت",
+    "province": "Balochistan",
+    "region": "Balochistan",
+    "city": "Ziarat",
+    "latitude": 30.3822,
+    "longitude": 67.7256,
+    "bestSeason": "April to October",
+    "category": "mountains",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Ziarat",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "pir-ghaib-waterfall",
+    "name": "Pir Ghaib Waterfalls",
+    "nameUrdu": "پیر غائب آبشار",
+    "province": "Balochistan",
+    "region": "Balochistan",
+    "city": "Bolan",
+    "latitude": 29.6694,
+    "longitude": 67.3358,
+    "bestSeason": "October to March",
+    "category": "lake",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Pir_Ghaib_Waterfall",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "hanna-lake",
+    "name": "Hanna Lake & Urak Valley",
+    "nameUrdu": "ہنہ جھیل",
+    "province": "Balochistan",
+    "region": "Balochistan",
+    "city": "Quetta",
+    "latitude": 30.2583,
+    "longitude": 67.0958,
+    "bestSeason": "April to October",
+    "category": "lake",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Hanna_Lake",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "moola-chotok",
+    "name": "Moola Chotok",
+    "nameUrdu": "مولہ چٹوک",
+    "province": "Balochistan",
+    "region": "Balochistan",
+    "city": "Khuzdar",
+    "latitude": 28.1289,
+    "longitude": 66.8542,
+    "bestSeason": "October to April",
+    "category": "lake",
+    "budgetLevel": "moderate",
+    "wikipediaTitle": "Moola_Chotok",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "ormara-beach",
+    "name": "Ormara Hammerhead Beach",
+    "nameUrdu": "اورماڑہ ساحل",
+    "province": "Balochistan",
+    "region": "Balochistan",
+    "city": "Ormara",
+    "latitude": 25.2094,
+    "longitude": 64.6361,
+    "bestSeason": "November to March",
+    "category": "beach",
+    "budgetLevel": "moderate",
+    "wikipediaTitle": "Ormara",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "khaplu-palace",
+    "name": "Khaplu Palace & Valley",
+    "nameUrdu": "خپلو محل",
+    "province": "Gilgit-Baltistan",
+    "region": "Gilgit-Baltistan",
+    "city": "Ghanche",
+    "latitude": 35.1619,
+    "longitude": 76.3369,
+    "bestSeason": "May to October",
+    "category": "heritage",
+    "budgetLevel": "luxury",
+    "wikipediaTitle": "Khaplu_Palace",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "toli-pir",
+    "name": "Toli Pir Hilltop",
+    "nameUrdu": "ٹولی پیر",
+    "province": "Azad Kashmir",
+    "region": "Azad Kashmir",
+    "city": "Poonch",
+    "latitude": 33.8939,
+    "longitude": 73.9033,
+    "bestSeason": "April to October",
+    "category": "mountains",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Toli_Pir",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "shah-allah-ditta",
+    "name": "Shah Allah Ditta Caves",
+    "nameUrdu": "شاہ اللہ دتہ غاریں",
+    "province": "Islamabad Capital Territory",
+    "region": "Islamabad",
+    "city": "Islamabad",
+    "latitude": 33.7192,
+    "longitude": 72.9158,
+    "bestSeason": "October to April",
+    "category": "heritage",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Shah_Allah_Ditta",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "margalla-hills-trail-5",
+    "name": "Margalla Hills National Park (Trail 5)",
+    "nameUrdu": "مارگلہ ہلز",
+    "province": "Islamabad Capital Territory",
+    "region": "Islamabad",
+    "city": "Islamabad",
+    "latitude": 33.7511,
+    "longitude": 73.0631,
+    "bestSeason": "October to April",
+    "category": "mountains",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Margalla_Hills",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "hiran-minar",
+    "name": "Hiran Minar",
+    "nameUrdu": "ہیرن مینار",
+    "province": "Punjab",
+    "region": "Punjab",
+    "city": "Sheikhupura",
+    "latitude": 31.7431,
+    "longitude": 73.9553,
+    "bestSeason": "October to March",
+    "category": "heritage",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Hiran_Minar",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "fort-munro",
+    "name": "Fort Munro Hill Station",
+    "nameUrdu": "فورٹ منرو",
+    "province": "Punjab",
+    "region": "Punjab",
+    "city": "Dera Ghazi Khan",
+    "latitude": 29.9258,
+    "longitude": 69.9828,
+    "bestSeason": "April to October",
+    "category": "mountains",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Fort_Munro",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "changa-manga",
+    "name": "Changa Manga Forest Park",
+    "nameUrdu": "چھانگا مانگا",
+    "province": "Punjab",
+    "region": "Punjab",
+    "city": "Kasur",
+    "latitude": 31.0847,
+    "longitude": 73.9625,
+    "bestSeason": "October to March",
+    "category": "lake",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Changa_Manga",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "kot-diji-fort",
+    "name": "Kot Diji Fort",
+    "nameUrdu": "قلعہ کوٹ ڈیجی",
+    "province": "Sindh",
+    "region": "Sindh",
+    "city": "Khairpur",
+    "latitude": 27.3414,
+    "longitude": 68.7097,
+    "bestSeason": "November to February",
+    "category": "heritage",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Kot_Diji_Fort",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "manchar-lake",
+    "name": "Manchar Lake",
+    "nameUrdu": "منچھر جھیل",
+    "province": "Sindh",
+    "region": "Sindh",
+    "city": "Jamshoro",
+    "latitude": 26.425,
+    "longitude": 67.65,
+    "bestSeason": "November to February",
+    "category": "lake",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Manchar_Lake",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "karkasa-gwadar-koh-e-batil",
+    "name": "Koh-e-Batil & Hammerhead Cliff",
+    "nameUrdu": "کوہ باطل گوادر",
+    "province": "Balochistan",
+    "region": "Balochistan",
+    "city": "Gwadar",
+    "latitude": 25.1069,
+    "longitude": 62.3239,
+    "bestSeason": "November to March",
+    "category": "beach",
+    "budgetLevel": "moderate",
+    "wikipediaTitle": "Gwadar",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "shimshal-valley",
+    "name": "Shimshal Valley",
+    "nameUrdu": "وادی شمشال",
+    "province": "Gilgit-Baltistan",
+    "region": "Gilgit-Baltistan",
+    "city": "Hunza",
+    "latitude": 36.4333,
+    "longitude": 75.3167,
+    "bestSeason": "May to September",
+    "category": "mountains",
+    "budgetLevel": "moderate",
+    "wikipediaTitle": "Shimshal",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
+    "imageStatus": "needs_review"
+  },
+  {
+    "id": "lepa-valley",
+    "name": "Lepa Valley",
+    "nameUrdu": "وادی لیپہ",
+    "province": "Azad Kashmir",
+    "region": "Azad Kashmir",
+    "city": "Hattian Bala",
+    "latitude": 34.3167,
+    "longitude": 73.85,
+    "bestSeason": "May to October",
+    "category": "mountains",
+    "budgetLevel": "budget",
+    "wikipediaTitle": "Lepa_Valley",
+    "imageFile": null,
+    "imageCredit": "",
+    "imageLicense": "",
+    "imageSourceUrl": "",
     "imageStatus": "needs_review"
   }
 ]

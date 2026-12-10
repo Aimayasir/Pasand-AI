@@ -1,0 +1,1395 @@
+[
+  {
+    "recipe_name": "Punjabi Sarson Ka Saag (Village Style)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "60 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Mustard Greens",
+        "quantity": "700 grams"
+      },
+      {
+        "name": "Spinach",
+        "quantity": "250 grams"
+      },
+      {
+        "name": "Cornmeal Flour",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "6 cloves"
+      },
+      {
+        "name": "Ginger",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "4"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "4 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Boil chopped mustard greens and spinach with ginger, garlic, green chilies, and salt until tender.",
+      "Blend coarsely, stir in cornmeal flour, and simmer 15 minutes.",
+      "Top with a sizzling ghee and garlic tarka."
+    ],
+    "serving_suggestions": [
+      "Makki Ki Roti",
+      "White Butter"
+    ]
+  },
+  {
+    "recipe_name": "Multani Sohan Halwa",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "40 minutes",
+    "region": "Punjabi",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Sprouted Wheat Flour",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Milk",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Simmer milk, sugar, and sprouted wheat flour while stirring continuously until thick and caramelized.",
+      "Add ghee and cardamom, cook until glossy and deep amber.",
+      "Press into greased moulds with almonds and pistachios."
+    ],
+    "serving_suggestions": [
+      "Peshawari Kahwa"
+    ]
+  },
+  {
+    "recipe_name": "Gujranwala Chargha Roast",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "40 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "1000 grams"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1.5 teaspoons"
+      }
+    ],
+    "instructions": [
+      "Score whole chicken and marinate with yogurt, lemon juice, ginger garlic, chili, chaat masala, and salt for 2 hours.",
+      "Steam 25 minutes until tender, then flash-fry until golden and crisp."
+    ],
+    "serving_suggestions": [
+      "Mint Chutney",
+      "Roghni Naan"
+    ]
+  },
+  {
+    "recipe_name": "Lahori Tawa Chicken",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "700 grams"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "5"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Butter",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Marinate chicken pieces in yogurt, ginger garlic, and spices.",
+      "Sear on a hot flat tawa with oil, chopped tomatoes, green chilies, and butter until smoky and saucy."
+    ],
+    "serving_suggestions": [
+      "Tandoori Roti",
+      "Sirka Pyaz"
+    ]
+  },
+  {
+    "recipe_name": "Sialkoti Butter Chicken Handi",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "30 minutes",
+    "region": "Punjabi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "600 grams"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "4 medium"
+      },
+      {
+        "name": "Butter",
+        "quantity": "4 tablespoons"
+      },
+      {
+        "name": "Cream",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "Kasuri Methi",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Grill marinated boneless chicken pieces.",
+      "Simmer blended tomato puree with butter, ginger garlic, chili, and salt.",
+      "Fold in chicken, cream, and crushed kasuri methi."
+    ],
+    "serving_suggestions": [
+      "Garlic Naan"
+    ]
+  },
+  {
+    "recipe_name": "Sindhi Matar Keema",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "30 minutes",
+    "region": "Sindhi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Minced Mutton",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Green Peas",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "Coriander Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Garam Masala",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Brown onions and ginger garlic in oil, add minced mutton and sear.",
+      "Add tomatoes, coriander, and salt; simmer 15 minutes, then add green peas and cook 10 minutes."
+    ],
+    "serving_suggestions": [
+      "Chapati",
+      "Kachumber Salad"
+    ]
+  },
+  {
+    "recipe_name": "Sindhi Bhindi Masala",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Sindhi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Okra",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Amchoor Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Coriander Powder",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Pan-fry okra until crisp.",
+      "Cook onion-tomato masala with coriander, turmeric, amchoor, and salt; fold in okra."
+    ],
+    "serving_suggestions": [
+      "Phulka Roti"
+    ]
+  },
+  {
+    "recipe_name": "Sindhi Khorak (Winter Almond Halwa)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Sindhi",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Whole Wheat Flour",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cashews",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Jaggery",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Milk",
+        "quantity": "1 cup"
+      }
+    ],
+    "instructions": [
+      "Roast wheat flour in ghee until golden.",
+      "Add crushed nuts, melted jaggery in warm milk, and cardamom; cook until thick and glossy."
+    ],
+    "serving_suggestions": [
+      "Warm Milk"
+    ]
+  },
+  {
+    "recipe_name": "Peshawari Namkeen Tikka Boti",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pashtun",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Mutton",
+        "quantity": "600 grams"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Marinate boneless mutton cubes with garlic, black pepper, lemon juice, oil, and salt.",
+      "Skewer and grill over hot coals until charred and juicy."
+    ],
+    "serving_suggestions": [
+      "Kandahari Naan",
+      "Lemon Wedges"
+    ]
+  },
+  {
+    "recipe_name": "Pashtun Kabuli Mantu Soup (Ashak)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Pashtun",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Leeks",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Minced Beef",
+        "quantity": "300 grams"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "3 cloves"
+      },
+      {
+        "name": "Tomato Paste",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Fill thin pasta squares with chopped leeks and salt; boil 8 minutes.",
+      "Top with garlic yogurt, spiced beef-tomato sauce, and dried mint."
+    ],
+    "serving_suggestions": [
+      "Fresh Bread"
+    ]
+  },
+  {
+    "recipe_name": "Balochi Khaddi Kebab",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "90 minutes",
+    "region": "Balochi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Mutton",
+        "quantity": "900 grams"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1.5 teaspoons"
+      }
+    ],
+    "instructions": [
+      "Rub mutton leg or shoulder with ginger garlic, cumin, pepper, lemon juice, oil, and salt.",
+      "Roast covered slowly in oven or heavy pot 90 minutes until tender and crisp outside."
+    ],
+    "serving_suggestions": [
+      "Balochi Kaak",
+      "Saffron Rice"
+    ]
+  },
+  {
+    "recipe_name": "Balochi Dates & Sesame Energy Balls",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Balochi",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Dates",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Sesame Seeds",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/4 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Toast sesame seeds and chop almonds.",
+      "Warm pitted dates in ghee until soft, mix with sesame, almonds, and cardamom, and roll into balls."
+    ],
+    "serving_suggestions": [
+      "Peshawari Kahwa"
+    ]
+  },
+  {
+    "recipe_name": "Kashmiri Rogan Josh (Pakistani Style)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "55 minutes",
+    "region": "Kashmiri",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Mutton",
+        "quantity": "700 grams"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Kashmiri Red Chili Powder",
+        "quantity": "2 teaspoons"
+      },
+      {
+        "name": "Fennel Powder",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Dry Ginger Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cardamom Pods",
+        "quantity": "4"
+      },
+      {
+        "name": "Mustard Oil",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Sear mutton in mustard oil with cardamom.",
+      "Whisk yogurt with Kashmiri chili, fennel, and ginger powder; add to pot and simmer 45 minutes until rich red gravy forms."
+    ],
+    "serving_suggestions": [
+      "Steamed Basmati Rice"
+    ]
+  },
+  {
+    "recipe_name": "Kashmiri Gushtaba (Velvet Meatballs)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "40 minutes",
+    "region": "Kashmiri",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Minced Mutton",
+        "quantity": "600 grams"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Fennel Powder",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Dry Ginger Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Pound minced mutton with cardamom and salt until smooth and shape large meatballs.",
+      "Simmer gently in whisked yogurt seasoned with fennel and ginger powder for 30 minutes."
+    ],
+    "serving_suggestions": [
+      "Steamed Rice"
+    ]
+  },
+  {
+    "recipe_name": "Kashmiri Bakarkhani (Flaky Layered Bread)",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Kashmiri",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Warm Milk",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Sesame Seeds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Knead flour with warm milk, sugar, cardamom, and salt.",
+      "Fold with ghee in layers, roll rounds, sprinkle sesame seeds, and bake until crisp and flaky."
+    ],
+    "serving_suggestions": [
+      "Kashmiri Noon Chai"
+    ]
+  },
+  {
+    "recipe_name": "Gilgiti Buckwheat Soup (Dawdo)",
+    "category": "Soup",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Gilgit-Baltistan",
+    "course": "soup",
+    "ingredients": [
+      {
+        "name": "Buckwheat Flour",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Mutton",
+        "quantity": "250 grams"
+      },
+      {
+        "name": "Carrots",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Make hand-cut buckwheat noodles from flour and water.",
+      "Simmer diced mutton, carrots, potatoes, garlic, and salt in 5 cups water; cook noodles in broth 8 minutes."
+    ],
+    "serving_suggestions": [
+      "Chili Vinegar"
+    ]
+  },
+  {
+    "recipe_name": "Skardu Apricot Kernel Chutney",
+    "category": "Condiment",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Gilgit-Baltistan",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Apricot Kernels",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Dried Apricots",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Soak dried apricots and apricot kernels 20 minutes.",
+      "Blend with green chilies, coriander, lemon juice, and salt into a smooth tangy chutney."
+    ],
+    "serving_suggestions": [
+      "Chapshuro",
+      "Mamtu"
+    ]
+  },
+  {
+    "recipe_name": "Karachi Bihari Kabab",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Karachi",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Beef",
+        "quantity": "600 grams"
+      },
+      {
+        "name": "Raw Papaya Paste",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Fried Onions",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Mustard Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Garam Masala",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Slice beef into thin strips and marinate 3 hours with raw papaya paste, yogurt, fried onions, mustard oil, and spices.",
+      "Skewer and grill over charcoal until tender and smoky."
+    ],
+    "serving_suggestions": [
+      "Paratha",
+      "Tamarind Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Karachi Chicken Resha Haleem",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "75 minutes",
+    "region": "Karachi",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "600 grams"
+      },
+      {
+        "name": "Cracked Wheat",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Chana Dal",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Yellow Moong Dal",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Red Lentils",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Haleem Masala",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 large"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1.5 teaspoons"
+      }
+    ],
+    "instructions": [
+      "Boil soaked wheat and lentils until soft and blend.",
+      "Cook chicken with haleem masala, shred finely, and beat together with lentils on low heat 25 minutes.",
+      "Top with fried onions, ginger, and lemon."
+    ],
+    "serving_suggestions": [
+      "Naan",
+      "Lemon Wedges"
+    ]
+  },
+  {
+    "recipe_name": "Mughlai Shahi Paneer",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Mughlai",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Paneer",
+        "quantity": "300 grams"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Cashews",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Cream",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Butter",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Simmer tomatoes, cashews, and ginger garlic, then blend silky smooth.",
+      "Cook in butter with cardamom and salt, fold in paneer cubes and cream."
+    ],
+    "serving_suggestions": [
+      "Sheermal",
+      "Butter Naan"
+    ]
+  },
+  {
+    "recipe_name": "Mughlai Reshmi Chicken Kabab",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Mughlai",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Cream",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Cashew Paste",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "White Pepper",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Butter",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Marinate boneless chicken cubes in cream, yogurt, cashew paste, ginger garlic, white pepper, and salt.",
+      "Grill on skewers brushing with butter until juicy and lightly charred."
+    ],
+    "serving_suggestions": [
+      "Mint Chutney",
+      "Laccha Onion"
+    ]
+  },
+  {
+    "recipe_name": "Mughlai Zafrani Kheer",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "40 minutes",
+    "region": "Mughlai",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Basmati Rice",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Milk",
+        "quantity": "5 cups"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Saffron",
+        "quantity": "A pinch"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Simmer soaked rice in milk on low heat 35 minutes until creamy.",
+      "Stir in saffron steeped in warm milk, sugar, and cardamom; chill with nuts."
+    ],
+    "serving_suggestions": [
+      "Silver Leaf Garnish"
+    ]
+  },
+  {
+    "recipe_name": "Pakistani Chicken Macaroni (Desi Style)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Macaroni",
+        "quantity": "300 grams"
+      },
+      {
+        "name": "Chicken",
+        "quantity": "300 grams"
+      },
+      {
+        "name": "Carrots",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Bell Peppers",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Tomato Ketchup",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Soy Sauce",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Boil macaroni and drain.",
+      "Stir-fry diced chicken with garlic, black pepper, and salt; add vegetables, soy sauce, and ketchup.",
+      "Toss with boiled macaroni and serve hot."
+    ],
+    "serving_suggestions": [
+      "Garlic Bread"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Palak (Spinach & Potato Curry)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "main",
+    "ingredients": [
+      {
+        "name": "Spinach",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute cumin, garlic, onions, and tomatoes in oil.",
+      "Add cubed potatoes, chopped spinach, chili, and salt; cook covered 15 minutes until potatoes are tender."
+    ],
+    "serving_suggestions": [
+      "Whole Wheat Roti"
+    ]
+  },
+  {
+    "recipe_name": "Chicken Malai Boti Roll",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Karachi",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "450 grams"
+      },
+      {
+        "name": "Cream",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "White Pepper",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Paratha",
+        "quantity": "4"
+      },
+      {
+        "name": "Mayonnaise",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Marinate chicken cubes in cream, yogurt, ginger garlic, white pepper, and salt; grill until tender.",
+      "Wrap in hot parathas with garlic mayo and onion rings."
+    ],
+    "serving_suggestions": [
+      "Tamarind Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Punjabi Chana Chaat with Yogurt",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Punjabi",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Chickpeas",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Tamarind Chutney",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Combine chickpeas, diced boiled potatoes, onions, and tomatoes.",
+      "Top with whisked yogurt, tamarind chutney, chaat masala, and salt."
+    ],
+    "serving_suggestions": [
+      "Crisp Papri"
+    ]
+  },
+  {
+    "recipe_name": "Tandoori Garlic Butter Roti",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Pan-Pakistani",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "Whole Wheat Flour",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Butter",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Knead soft wheat dough and rest 15 minutes.",
+      "Roll rotis, press minced garlic and coriander on top, cook on hot tawa, and brush with butter."
+    ],
+    "serving_suggestions": [
+      "Chicken Karahi",
+      "Dal Tadka"
+    ]
+  },
+  {
+    "recipe_name": "Kulfi Falooda",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Karachi",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Malai Kulfi",
+        "quantity": "4"
+      },
+      {
+        "name": "Falooda Sev",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Basil Seeds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Rose Syrup",
+        "quantity": "4 tablespoons"
+      },
+      {
+        "name": "Chilled Milk",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Boil falooda sev and chill; soak basil seeds.",
+      "Place sev, basil seeds, rose syrup, chilled milk, and sliced kulfi in bowls and top with pistachios."
+    ],
+    "serving_suggestions": [
+      "Wafer Biscuit"
+    ]
+  }
+]

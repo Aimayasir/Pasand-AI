@@ -18,12 +18,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const RECIPES_PATH = path.join(ROOT, 'data/pakistani_recipes.json');
 const INDEX_PATH = path.join(ROOT, 'data/recipes.index.json');
+const PARTIAL_INDEX_PATH = path.join(ROOT, 'data/recipes.index.partial.json');
 
 dotenv.config({ path: path.join(__dirname, '../.env') });
 dotenv.config({ path: path.join(ROOT, '.env') });
 
 const BATCH_SIZE = 5;
-const DELAY_BETWEEN_BATCHES_MS = 400;
+const DELAY_BETWEEN_BATCHES_MS = 1200;
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -69,14 +70,64 @@ async function main() {
     };
   });
 
-  console.log('-'.repeat(80));
-  console.log(`Embedding documents in batches of ${BATCH_SIZE}...\n`);
+  const existingEmbeddings = new Map();
+  for (const cacheFile of [INDEX_PATH, PARTIAL_INDEX_PATH]) {
+    if (fs.existsSync(cacheFile)) {
+      try {
+        const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+        if (cached?.model === modelName && Array.isArray(cached.items)) {
+          for (const it of cached.items) {
+            if (it?.id && Array.isArray(it.embedding) && it.embedding.length > 0) {
+              existingEmbeddings.set(it.id, it.embedding);
+            }
+          }
+        }
+      } catch {
+        // ignore corrupt partial cache
+      }
+    }
+  }
 
   const items = [];
-  for (let start = 0; start < prepared.length; start += BATCH_SIZE) {
-    const batch = prepared.slice(start, start + BATCH_SIZE);
+  const toEmbed = [];
+  for (const row of prepared) {
+    const cachedVec = existingEmbeddings.get(row.id);
+    if (cachedVec) {
+      items.push({
+        id: row.id,
+        recipe_name: row.recipe_name,
+        category: row.category,
+        cuisine: row.cuisine,
+        servings: row.servings,
+        diet: row.diet,
+        allergens: row.allergens,
+        region: row.region,
+        spiceLevel: row.spiceLevel,
+        difficulty: row.difficulty,
+        mainProtein: row.mainProtein,
+        course: row.course,
+        dataStatus: row.dataStatus || 'verified',
+        isNoCook: row.isNoCook,
+        source: row.source || null,
+        tags: row.tags,
+        totalMinutes: row.totalMinutes,
+        preparation_time: row.preparation_time,
+        cooking_time: row.cooking_time,
+        ingredientNames: (row.ingredients || []).map((ing) => String(ing?.name || '').toLowerCase()).filter(Boolean),
+        embedding: cachedVec,
+      });
+    } else {
+      toEmbed.push(row);
+    }
+  }
+
+  console.log('-'.repeat(80));
+  console.log(`Reused ${items.length} cached embeddings; embedding ${toEmbed.length} new recipes in batches of ${BATCH_SIZE}...\n`);
+
+  for (let start = 0; start < toEmbed.length; start += BATCH_SIZE) {
+    const batch = toEmbed.slice(start, start + BATCH_SIZE);
     const batchNo = Math.floor(start / BATCH_SIZE) + 1;
-    const totalBatches = Math.ceil(prepared.length / BATCH_SIZE);
+    const totalBatches = Math.ceil(toEmbed.length / BATCH_SIZE);
     console.log(`Batch ${batchNo}/${totalBatches}: ${batch.map((b) => b.recipe_name).join(', ')}`);
 
     const vectors = await embedTexts(
@@ -99,6 +150,8 @@ async function main() {
         spiceLevel: row.spiceLevel,
         difficulty: row.difficulty,
         mainProtein: row.mainProtein,
+        course: row.course,
+        dataStatus: row.dataStatus || 'verified',
         isNoCook: row.isNoCook,
         source: row.source || null,
         tags: row.tags,
@@ -111,10 +164,16 @@ async function main() {
       console.log(`  ok ${row.recipe_name} (${embedding.length}d, text ${row.embeddingText.length} chars)`);
     }
 
-    if (start + BATCH_SIZE < prepared.length) {
+    fs.writeFileSync(PARTIAL_INDEX_PATH, JSON.stringify({ model: modelName, items }));
+
+    if (start + BATCH_SIZE < toEmbed.length) {
       await sleep(DELAY_BETWEEN_BATCHES_MS);
     }
   }
+
+  // Keep original recipe order
+  const orderMap = new Map(prepared.map((r, idx) => [r.id, idx]));
+  items.sort((a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0));
 
   const datasetHash = computeDatasetHash(RECIPES_PATH);
   const payload = {
@@ -126,6 +185,9 @@ async function main() {
   };
 
   fs.writeFileSync(INDEX_PATH, JSON.stringify(payload));
+  if (fs.existsSync(PARTIAL_INDEX_PATH)) {
+    fs.unlinkSync(PARTIAL_INDEX_PATH);
+  }
   const elapsedSec = ((Date.now() - started) / 1000).toFixed(1);
   console.log(`\nWrote ${INDEX_PATH}`);
   console.log(`Saved model="${modelName}" for ${items.length} recipes`);

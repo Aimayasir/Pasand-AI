@@ -1,3 +1,9 @@
+export const DATASET_COUNTS = {
+  recipes: 304,
+  travelDestinations: 81,
+  fashionItems: 84,
+};
+
 export const DEFAULT_PREFERENCES = {
   recipes: {
     diet: 'Any Diet',

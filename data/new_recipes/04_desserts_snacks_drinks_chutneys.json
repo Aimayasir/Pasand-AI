@@ -1,0 +1,2433 @@
+[
+  {
+    "recipe_name": "Rasmalai (Soft Cheese Dumplings in Milk)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "30 minutes",
+    "region": "Pan-Pakistani",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Milk",
+        "quantity": "6 cups"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Saffron",
+        "quantity": "A pinch"
+      }
+    ],
+    "instructions": [
+      "Curdle 4 cups milk with lemon juice, drain chenna, and knead 8 minutes until smooth.",
+      "Shape flat discs and boil in thin sugar syrup 12 minutes until doubled.",
+      "Simmer 2 cups milk with sugar, cardamom, and saffron; soak discs and chill with nuts."
+    ],
+    "serving_suggestions": [
+      "Chilled Pistachios"
+    ]
+  },
+  {
+    "recipe_name": "Shahi Tukray (Royal Bread Pudding)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Mughlai",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Bread Slices",
+        "quantity": "6"
+      },
+      {
+        "name": "Milk",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Saffron",
+        "quantity": "A pinch"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Trim crusts, halve bread slices, and fry in ghee until crisp and golden.",
+      "Reduce milk with cardamom and saffron into thick rabri; make a light sugar syrup.",
+      "Dip fried bread in warm syrup, arrange on platter, pour rabri over, and top with nuts."
+    ],
+    "serving_suggestions": [
+      "Rose Petals"
+    ]
+  },
+  {
+    "recipe_name": "Sheer Khurma (Eid Vermicelli Pudding)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Pan-Pakistani",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Vermicelli",
+        "quantity": "100 grams"
+      },
+      {
+        "name": "Milk",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "Dates",
+        "quantity": "8"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Roast nuts, chopped dates, and crushed vermicelli in ghee until golden.",
+      "Add milk and simmer 15 minutes until creamy; stir in sugar and cardamom."
+    ],
+    "serving_suggestions": [
+      "Eid Breakfast"
+    ]
+  },
+  {
+    "recipe_name": "Phirni (Ground Rice Custard)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Mughlai",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Basmati Rice",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Milk",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Rose Water",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Soak rice 30 minutes and grind coarsely.",
+      "Simmer milk, whisk in rice paste, and cook stirring 15 minutes until thick.",
+      "Add sugar, cardamom, and rose water; chill in earthen bowls."
+    ],
+    "serving_suggestions": [
+      "Crushed Pistachios"
+    ]
+  },
+  {
+    "recipe_name": "Moong Dal Halwa",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "40 minutes",
+    "region": "Punjabi",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Yellow Moong Dal",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Milk",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Soak moong dal 2 hours and grind coarsely.",
+      "Roast in ghee on low heat 25 minutes until golden and aromatic.",
+      "Add warm milk, sugar, and cardamom; cook until ghee separates."
+    ],
+    "serving_suggestions": [
+      "Warm Almonds"
+    ]
+  },
+  {
+    "recipe_name": "Badam Barfi (Almond Fudge)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Almonds",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Milk",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Blanch, peel, and grind almonds into a fine meal.",
+      "Cook sugar with 1/3 cup water to 1-string consistency, stir in almond meal, milk, ghee, and cardamom.",
+      "Spread in greased tray, cool, and cut diamonds."
+    ],
+    "serving_suggestions": [
+      "Chai"
+    ]
+  },
+  {
+    "recipe_name": "Besan Ladoo (Roasted Gram Flour Balls)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Pan-Pakistani",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Gram Flour",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Powdered Sugar",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Roast gram flour in ghee on low heat 20 minutes until golden and nutty.",
+      "Cool slightly, mix in powdered sugar, cardamom, and chopped almonds.",
+      "Roll into smooth round ladoos."
+    ],
+    "serving_suggestions": [
+      "Festive Platter"
+    ]
+  },
+  {
+    "recipe_name": "Crispy Jalebi",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Saffron",
+        "quantity": "A pinch"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1 cup"
+      }
+    ],
+    "instructions": [
+      "Ferment flour and yogurt batter with warm water for 2 hours (or add 1/2 tsp baking powder).",
+      "Boil sugar, 1 cup water, saffron, and cardamom into sticky syrup.",
+      "Pipe spirals into hot oil until crisp, then soak 30 seconds in warm syrup."
+    ],
+    "serving_suggestions": [
+      "Warm Milk",
+      "Rabri"
+    ]
+  },
+  {
+    "recipe_name": "Malai Kulfi (Traditional Pistachio Ice Cream)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "30 minutes",
+    "region": "Pan-Pakistani",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Milk",
+        "quantity": "5 cups"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Saffron",
+        "quantity": "A pinch"
+      }
+    ],
+    "instructions": [
+      "Simmer milk on medium-low heat until reduced to half.",
+      "Stir in sugar, cardamom, saffron, and chopped nuts; cool completely.",
+      "Pour into kulfi moulds and freeze 6 hours."
+    ],
+    "serving_suggestions": [
+      "Falooda Sev"
+    ]
+  },
+  {
+    "recipe_name": "Lab-e-Shireen (Fruit & Vermicelli Custard)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Karachi",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Milk",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "Custard Powder",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Vermicelli",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cream",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Bananas",
+        "quantity": "2"
+      },
+      {
+        "name": "Apples",
+        "quantity": "1"
+      }
+    ],
+    "instructions": [
+      "Boil vermicelli in milk until soft, then whisk in custard powder and sugar until thick.",
+      "Chill completely, fold in whipped cream and diced fresh fruits."
+    ],
+    "serving_suggestions": [
+      "Strawberry Jelly"
+    ]
+  },
+  {
+    "recipe_name": "Doodh Dulari",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Karachi",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Milk",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "Vermicelli",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Condensed Milk",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cream",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Rasgulla",
+        "quantity": "4"
+      }
+    ],
+    "instructions": [
+      "Simmer vermicelli in milk with condensed milk until thick; chill.",
+      "Fold in cream, chopped nuts, and mini rasgullas before serving."
+    ],
+    "serving_suggestions": [
+      "Chilled"
+    ]
+  },
+  {
+    "recipe_name": "Khoya Kheer",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "45 minutes",
+    "region": "Punjabi",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Basmati Rice",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Milk",
+        "quantity": "5 cups"
+      },
+      {
+        "name": "Khoya",
+        "quantity": "150 grams"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Simmer soaked crushed rice in milk 35 minutes until creamy.",
+      "Crumble in khoya, sugar, and cardamom; cook 10 minutes and chill with almonds."
+    ],
+    "serving_suggestions": [
+      "Clay Bowls"
+    ]
+  },
+  {
+    "recipe_name": "Gajar Barfi (Carrot Milk Fudge)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "35 minutes",
+    "region": "Punjabi",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Carrots",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Khoya",
+        "quantity": "200 grams"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Cook grated carrots in ghee until dry.",
+      "Add sugar and khoya; cook until mixture leaves pan sides.",
+      "Press into tray with pistachios and cut squares."
+    ],
+    "serving_suggestions": [
+      "Tea"
+    ]
+  },
+  {
+    "recipe_name": "Motichoor Ladoo",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Pan-Pakistani",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Gram Flour",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1.25 cups"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Melon Seeds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Yellow Food Color",
+        "quantity": "A pinch"
+      }
+    ],
+    "instructions": [
+      "Fry tiny boondi droplets from thin besan batter in ghee.",
+      "Simmer in saffron-cardamom sugar syrup until absorbed, mix melon seeds, and shape round ladoos."
+    ],
+    "serving_suggestions": [
+      "Eid Gift Box"
+    ]
+  },
+  {
+    "recipe_name": "Atte Ka Halwa (Whole Wheat Halwa)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Punjabi",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Whole Wheat Flour",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Water",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/4 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Roast whole wheat flour in ghee on low heat until deep golden and fragrant.",
+      "Pour in hot sugar water, stir vigorously until smooth and glossy."
+    ],
+    "serving_suggestions": [
+      "Chopped Almonds"
+    ]
+  },
+  {
+    "recipe_name": "Double Ka Meetha",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Mughlai",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Bread Slices",
+        "quantity": "6"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Milk",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Khoya",
+        "quantity": "100 grams"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cashews",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Fry bread triangles in ghee until crisp.",
+      "Soak in warm cardamom sugar syrup, layer with milk and crumbled khoya, and simmer 5 minutes."
+    ],
+    "serving_suggestions": [
+      "Fried Cashews"
+    ]
+  },
+  {
+    "recipe_name": "Coconut Barfi (Nariyal Mithai)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Desiccated Coconut",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Condensed Milk",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Cook coconut, condensed milk, ghee, and cardamom on low heat 8 minutes until thick.",
+      "Press into greased tray, top with pistachios, cool, and cut squares."
+    ],
+    "serving_suggestions": [
+      "Festive Platter"
+    ]
+  },
+  {
+    "recipe_name": "Meethi Seviyan (Dry Roasted Vermicelli)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "dessert",
+    "ingredients": [
+      {
+        "name": "Vermicelli",
+        "quantity": "150 grams"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Cardamom Pods",
+        "quantity": "4"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Water",
+        "quantity": "1 cup"
+      }
+    ],
+    "instructions": [
+      "Roast broken vermicelli and cardamom in ghee until browned.",
+      "Add hot water and sugar; cover and cook on low heat 6 minutes until fluffy."
+    ],
+    "serving_suggestions": [
+      "Khoya"
+    ]
+  },
+  {
+    "recipe_name": "Ramadan Fruit Chaat (Creamy & Tangy)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Pan-Pakistani",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Apples",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Bananas",
+        "quantity": "3"
+      },
+      {
+        "name": "Guava",
+        "quantity": "2"
+      },
+      {
+        "name": "Oranges",
+        "quantity": "2"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "2 tablespoons"
+      }
+    ],
+    "instructions": [
+      "Dice fresh seasonal fruits into bite-sized pieces.",
+      "Toss gently with lemon juice, sugar, and chaat masala; chill before iftar."
+    ],
+    "serving_suggestions": [
+      "Rooh Afza"
+    ]
+  },
+  {
+    "recipe_name": "Dahi Baray (Lentil Fritters in Yogurt)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Karachi",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Split White Urad Dal",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Tamarind Chutney",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Soak urad dal, grind fluffy, and fry small dumplings; soak in warm water and squeeze gently.",
+      "Arrange in whisked sweet-salted yogurt and drizzle with tamarind chutney, cumin, and chaat masala."
+    ],
+    "serving_suggestions": [
+      "Papri"
+    ]
+  },
+  {
+    "recipe_name": "Keema Samosa (Crisp Mince Triangles)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Pan-Pakistani",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Minced Beef",
+        "quantity": "300 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Coriander Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Cook dry spiced beef mince with onion and green chilies.",
+      "Fill pastry sheets or dough pockets, seal edges, and deep-fry until crisp and golden."
+    ],
+    "serving_suggestions": [
+      "Mint Chutney",
+      "Tamarind Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Chicken Spring Rolls (Iftar Rolls)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Karachi",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "250 grams"
+      },
+      {
+        "name": "Cabbage",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Carrots",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Spring Roll Sheets",
+        "quantity": "12"
+      },
+      {
+        "name": "Soy Sauce",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Stir-fry shredded boiled chicken with julienned cabbage, carrots, soy sauce, pepper, and salt.",
+      "Roll tightly in pastry sheets and fry until crisp."
+    ],
+    "serving_suggestions": [
+      "Chili Garlic Sauce"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Pakora (Crisp Potato Fritters)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Gram Flour",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Red Chili Flakes",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Coriander Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Baking Soda",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Whisk gram flour, spices, baking soda, salt, and water into a smooth batter.",
+      "Dip thin potato slices in batter and fry until crisp and golden."
+    ],
+    "serving_suggestions": [
+      "Mint Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Mirchi Pakora (Stuffed Green Chili Fritters)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Karachi",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Large Green Chilies",
+        "quantity": "10"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Gram Flour",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Tamarind Pulp",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Slit mild large green chilies and stuff with tangy spiced mashed potato.",
+      "Dip in besan batter and deep-fry until crisp."
+    ],
+    "serving_suggestions": [
+      "Tamarind Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Chana Chaat (Karachi Style)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Karachi",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Chickpeas",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tamarind Chutney",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Papri",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Combine boiled chickpeas, diced boiled potatoes, onions, and tomatoes.",
+      "Toss with tamarind chutney, chaat masala, salt, and top with crisp papri."
+    ],
+    "serving_suggestions": [
+      "Green Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Chicken Nuggets (Kids-Friendly Homemade)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "12 minutes",
+    "region": "Pan-Pakistani",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "450 grams"
+      },
+      {
+        "name": "Bread Slices",
+        "quantity": "2"
+      },
+      {
+        "name": "Garlic Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Eggs",
+        "quantity": "1"
+      },
+      {
+        "name": "Breadcrumbs",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Pulse chicken mince, soaked bread, garlic powder, pepper, and salt until smooth.",
+      "Shape nuggets, dip in egg, coat in breadcrumbs, and pan-fry or bake until golden."
+    ],
+    "serving_suggestions": [
+      "Tomato Ketchup",
+      "Masala Fries"
+    ]
+  },
+  {
+    "recipe_name": "Masala French Fries",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Karachi",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": "4 large"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cornflour",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Cut potatoes into batons, toss with cornflour, and fry twice until crisp.",
+      "Sprinkle immediately with chaat masala, chili powder, and salt."
+    ],
+    "serving_suggestions": [
+      "Garlic Mayo"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Cutlets (Potato & Herb Patties)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "12 minutes",
+    "region": "Pan-Pakistani",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Potatoes",
+        "quantity": "4 medium"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Eggs",
+        "quantity": "1"
+      },
+      {
+        "name": "Breadcrumbs",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Mash boiled potatoes with coriander, chilies, cumin, and salt.",
+      "Shape patties, dip in beaten egg and breadcrumbs, and shallow-fry until golden."
+    ],
+    "serving_suggestions": [
+      "Ketchup",
+      "Mint Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Bread Pakora (Stuffed Bread Fritters)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Bread Slices",
+        "quantity": "8"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Gram Flour",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Sandwich spiced mashed potatoes between bread slices and cut into triangles.",
+      "Dip in seasoned besan batter and fry until crisp."
+    ],
+    "serving_suggestions": [
+      "Mint Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Kachori (Crisp Lentil Stuffed Pastry)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Karachi",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Yellow Moong Dal",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Fennel Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Coriander Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Make flaky dough with flour, ghee, salt, and water.",
+      "Stuff with spiced roasted moong dal filling, flatten gently, and fry on medium-low heat until puffed and crisp."
+    ],
+    "serving_suggestions": [
+      "Aloo Tarkari"
+    ]
+  },
+  {
+    "recipe_name": "Palak Pakora (Crispy Spinach Fritters)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "12 minutes",
+    "region": "Pan-Pakistani",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Spinach",
+        "quantity": "200 grams"
+      },
+      {
+        "name": "Gram Flour",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Red Chili Flakes",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Coriander Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Mix chopped spinach and sliced onion with gram flour, spices, salt, and minimal water.",
+      "Drop spoonfuls into hot oil and fry until crisp."
+    ],
+    "serving_suggestions": [
+      "Iftar Platter"
+    ]
+  },
+  {
+    "recipe_name": "Gol Gappay (Pani Puri)",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Karachi",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Semolina",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Tamarind Pulp",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Chickpeas",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Knead stiff semolina-flour dough, roll thin, cut small discs, and fry until crisp puffs.",
+      "Blend tamarind, mint, chaat masala, and chilled water for khatta pani.",
+      "Fill puris with chickpeas and potatoes and dip in pani."
+    ],
+    "serving_suggestions": [
+      "Sweet Tamarind Chutney"
+    ]
+  },
+  {
+    "recipe_name": "Chicken Tikka Sandwich",
+    "category": "Snack",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "snack",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "300 grams"
+      },
+      {
+        "name": "Bread Slices",
+        "quantity": "8"
+      },
+      {
+        "name": "Tikka Masala",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Mayonnaise",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Cucumber",
+        "quantity": "1"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1 tablespoon"
+      }
+    ],
+    "instructions": [
+      "Cook tikka-marinated chicken strips until tender and shred.",
+      "Mix with mayonnaise and layer on toasted bread with cucumber slices."
+    ],
+    "serving_suggestions": [
+      "Masala Fries"
+    ]
+  },
+  {
+    "recipe_name": "Doodh Patti Chai",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "2 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Punjabi",
+    "course": "beverage",
+    "ingredients": [
+      {
+        "name": "Milk",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "Black Tea Leaves",
+        "quantity": "3 teaspoons"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "4 teaspoons"
+      },
+      {
+        "name": "Cardamom Pods",
+        "quantity": "3"
+      }
+    ],
+    "instructions": [
+      "Bring milk and crushed cardamom pods to a gentle simmer.",
+      "Add tea leaves and sugar; simmer 5 minutes until rich caramel color.",
+      "Strain into cups and serve hot."
+    ],
+    "serving_suggestions": [
+      "Crisp Biscuits",
+      "Paratha"
+    ]
+  },
+  {
+    "recipe_name": "Karak Chai (Strong Cardamom Tea)",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "2 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Karachi",
+    "course": "beverage",
+    "ingredients": [
+      {
+        "name": "Water",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Evaporated Milk",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Milk",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Black Tea Leaves",
+        "quantity": "4 teaspoons"
+      },
+      {
+        "name": "Cardamom Pods",
+        "quantity": "4"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "4 teaspoons"
+      }
+    ],
+    "instructions": [
+      "Boil water with tea leaves and crushed cardamom for 3 minutes.",
+      "Add milk, evaporated milk, and sugar; simmer and aerate with ladle 4 minutes."
+    ],
+    "serving_suggestions": [
+      "Bun Kebab",
+      "Samosa"
+    ]
+  },
+  {
+    "recipe_name": "Khajoor Badam Milkshake (Iftar Special)",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Pan-Pakistani",
+    "course": "beverage",
+    "ingredients": [
+      {
+        "name": "Dates",
+        "quantity": "10"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "15"
+      },
+      {
+        "name": "Chilled Milk",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/4 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Soak pitted dates and peeled almonds in 1 cup warm milk for 15 minutes.",
+      "Blend smooth with remaining chilled milk and cardamom."
+    ],
+    "serving_suggestions": [
+      "Ice Cubes"
+    ]
+  },
+  {
+    "recipe_name": "Falsa Sharbat (Grewia Cooler)",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Punjabi",
+    "course": "beverage",
+    "ingredients": [
+      {
+        "name": "Falsa Berries",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "4 tablespoons"
+      },
+      {
+        "name": "Black Salt",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Chilled Water",
+        "quantity": "4 cups"
+      }
+    ],
+    "instructions": [
+      "Blend falsa berries with 1 cup water and strain out seeds.",
+      "Stir in remaining chilled water, sugar, and black salt; serve over ice."
+    ],
+    "serving_suggestions": [
+      "Fresh Mint"
+    ]
+  },
+  {
+    "recipe_name": "Imli Aloo Bukhara Sharbat",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Pan-Pakistani",
+    "course": "beverage",
+    "ingredients": [
+      {
+        "name": "Dried Plums",
+        "quantity": "10"
+      },
+      {
+        "name": "Tamarind Pulp",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Black Salt",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Chilled Water",
+        "quantity": "4 cups"
+      }
+    ],
+    "instructions": [
+      "Soak dried plums in warm water, mash, and simmer with tamarind and sugar 8 minutes.",
+      "Strain, chill, and dilute with cold water and black salt."
+    ],
+    "serving_suggestions": [
+      "Ice Cubes"
+    ]
+  },
+  {
+    "recipe_name": "Badam Ka Doodh (Warm Saffron Almond Milk)",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Pan-Pakistani",
+    "course": "beverage",
+    "ingredients": [
+      {
+        "name": "Milk",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Saffron",
+        "quantity": "A pinch"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Blanch, peel, and blend almonds with 1/2 cup milk.",
+      "Simmer milk with almond paste, sugar, saffron, and cardamom for 8 minutes."
+    ],
+    "serving_suggestions": [
+      "Pistachios"
+    ]
+  },
+  {
+    "recipe_name": "Mint Margarita (Pakistani Lime Cooler)",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Pan-Pakistani",
+    "course": "beverage",
+    "ingredients": [
+      {
+        "name": "Mint Leaves",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Black Salt",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Soda Water",
+        "quantity": "3 cups"
+      }
+    ],
+    "instructions": [
+      "Blend mint leaves, lemon juice, sugar, black salt, and ice until slushy.",
+      "Top up with chilled soda water and serve immediately."
+    ],
+    "serving_suggestions": [
+      "Lemon Slices"
+    ]
+  },
+  {
+    "recipe_name": "Sweet Lassi (Meethi Lassi)",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Punjabi",
+    "course": "beverage",
+    "ingredients": [
+      {
+        "name": "Yogurt",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Chilled Milk",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Chilled Water",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "4 tablespoons"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/4 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Blend yogurt, milk, water, sugar, and cardamom until frothy.",
+      "Pour into tall glasses with ice."
+    ],
+    "serving_suggestions": [
+      "Halwa Puri"
+    ]
+  },
+  {
+    "recipe_name": "Peshawari Falooda Drink",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Pashtun",
+    "course": "beverage",
+    "ingredients": [
+      {
+        "name": "Milk",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "Basil Seeds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Vermicelli",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Rose Syrup",
+        "quantity": "4 tablespoons"
+      },
+      {
+        "name": "Kulfi",
+        "quantity": "2 scoops"
+      }
+    ],
+    "instructions": [
+      "Soak basil seeds and boil vermicelli.",
+      "Layer chilled milk, rose syrup, basil seeds, vermicelli, and kulfi in tall glasses."
+    ],
+    "serving_suggestions": [
+      "Crushed Nuts"
+    ]
+  },
+  {
+    "recipe_name": "Gur Wali Chai (Jaggery Tea)",
+    "category": "Beverage",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "3 minutes",
+    "cooking_time": "10 minutes",
+    "region": "Punjabi",
+    "course": "beverage",
+    "ingredients": [
+      {
+        "name": "Water",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Milk",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Black Tea Leaves",
+        "quantity": "3 teaspoons"
+      },
+      {
+        "name": "Jaggery",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Ginger",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cardamom Pods",
+        "quantity": "2"
+      }
+    ],
+    "instructions": [
+      "Boil water with grated ginger, cardamom, and tea leaves.",
+      "Add milk and jaggery; simmer 3 minutes and strain."
+    ],
+    "serving_suggestions": [
+      "Makki Ki Roti"
+    ]
+  },
+  {
+    "recipe_name": "Imli Ki Chutney (Sweet Tamarind Sauce)",
+    "category": "Condiment",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Tamarind Pulp",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Jaggery",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Dry Ginger Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Simmer tamarind pulp with 1 cup water and jaggery for 10 minutes.",
+      "Stir in cumin, chili, ginger powder, and salt until glossy; cool and bottle."
+    ],
+    "serving_suggestions": [
+      "Samosa",
+      "Chana Chaat"
+    ]
+  },
+  {
+    "recipe_name": "Khajoor Imli Chutney (Date Tamarind Sauce)",
+    "category": "Condiment",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Dates",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Tamarind Pulp",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Simmer pitted dates and tamarind with 1.5 cups water 12 minutes.",
+      "Blend smooth, season with cumin, chili, and salt."
+    ],
+    "serving_suggestions": [
+      "Dahi Baray",
+      "Pakora"
+    ]
+  },
+  {
+    "recipe_name": "Boondi Raita",
+    "category": "Side Dish",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Pan-Pakistani",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Yogurt",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Crispy Boondi",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Soak boondi in warm water 5 minutes and squeeze dry.",
+      "Whisk yogurt with cumin, chili, salt, and coriander; fold in boondi."
+    ],
+    "serving_suggestions": [
+      "Biryani",
+      "Pulao"
+    ]
+  },
+  {
+    "recipe_name": "Zeera Raita (Roasted Cumin Yogurt)",
+    "category": "Side Dish",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Pan-Pakistani",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Yogurt",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1.5 teaspoons"
+      },
+      {
+        "name": "Black Pepper",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Dry-roast and crush cumin seeds.",
+      "Whisk into chilled yogurt with salt and black pepper."
+    ],
+    "serving_suggestions": [
+      "Chicken Pulao",
+      "Aloo Paratha"
+    ]
+  },
+  {
+    "recipe_name": "Burani Raita (Garlic Yogurt Dip)",
+    "category": "Side Dish",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "5 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Karachi",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Yogurt",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "4 cloves"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Crush garlic smoothly and whisk into chilled yogurt with cumin, chili, and salt."
+    ],
+    "serving_suggestions": [
+      "Bombay Biryani",
+      "Tahari"
+    ]
+  },
+  {
+    "recipe_name": "Kachumber Salad (Crisp Pakistani Salad)",
+    "category": "Salad",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Pan-Pakistani",
+    "course": "salad",
+    "ingredients": [
+      {
+        "name": "Cucumber",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "1"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Finely dice cucumber, tomatoes, and onion.",
+      "Toss with chopped coriander, green chili, lemon juice, and salt right before serving."
+    ],
+    "serving_suggestions": [
+      "Biryani",
+      "Dal Chawal"
+    ]
+  },
+  {
+    "recipe_name": "Pudina Dhaniya Green Chutney",
+    "category": "Condiment",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Pan-Pakistani",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Fresh Coriander",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "3"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "2 cloves"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Blend coriander, mint, green chilies, garlic, cumin, lemon juice, and salt with 2 tbsp water until smooth."
+    ],
+    "serving_suggestions": [
+      "Bun Kebab",
+      "Pakora"
+    ]
+  },
+  {
+    "recipe_name": "Lehsun Ki Lal Chutney (Spicy Garlic Chutney)",
+    "category": "Condiment",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "5 minutes",
+    "region": "Sindhi",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Garlic",
+        "quantity": "12 cloves"
+      },
+      {
+        "name": "Dried Red Chilies",
+        "quantity": "6"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Soak dried red chilies 15 minutes, then grind with garlic, cumin, and salt.",
+      "Lightly saute in 1 tbsp oil 3 minutes and finish with lemon juice."
+    ],
+    "serving_suggestions": [
+      "Dal Pakwan",
+      "Koki"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Raita (Spiced Potato Yogurt)",
+    "category": "Side Dish",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Pan-Pakistani",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Yogurt",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Cumin Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Flakes",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Dice boiled potato small.",
+      "Fold into whisked yogurt with cumin, chili flakes, coriander, and salt."
+    ],
+    "serving_suggestions": [
+      "Matar Pulao"
+    ]
+  },
+  {
+    "recipe_name": "Mooli & Carrot Winter Salad",
+    "category": "Salad",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Punjabi",
+    "course": "salad",
+    "ingredients": [
+      {
+        "name": "White Radish",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Carrots",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Lemon Juice",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Black Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Cut radish and carrots into thin batons or rounds.",
+      "Toss with lemon juice, chaat masala, and black salt."
+    ],
+    "serving_suggestions": [
+      "Sarson Ka Saag",
+      "Dal"
+    ]
+  },
+  {
+    "recipe_name": "Walnut & Mint Kashmiri Chutney (Doon Chetin)",
+    "category": "Condiment",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Kashmiri",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Walnuts",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "2 cloves"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Grind walnuts, mint, green chilies, and garlic into a paste.",
+      "Whisk smoothly into yogurt with salt."
+    ],
+    "serving_suggestions": [
+      "Kashmiri Yakhni Pulao",
+      "Tabak Maaz"
+    ]
+  },
+  {
+    "recipe_name": "Sirka Pyaz (Pickled Red Onions)",
+    "category": "Condiment",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "0 minutes",
+    "region": "Punjabi",
+    "course": "sauce_chutney",
+    "ingredients": [
+      {
+        "name": "Red Onions",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "White Vinegar",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Water",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Slice or quarter small red onions.",
+      "Submerge in vinegar, water, sugar, and salt for at least 30 minutes before serving."
+    ],
+    "serving_suggestions": [
+      "Chicken Karahi",
+      "Tikka"
+    ]
+  }
+]

@@ -1,0 +1,1353 @@
+[
+  {
+    "recipe_name": "Sindhi Biryani",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "45 minutes",
+    "region": "Sindhi",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "600 grams"
+      },
+      {
+        "name": "Basmati Rice",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Dried Plums",
+        "quantity": "6"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 large"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1.5 teaspoons"
+      }
+    ],
+    "instructions": [
+      "Cook spiced chicken masala with fried onions, tomatoes, yogurt, potatoes, and dried plums.",
+      "Parboil basmati rice to 70 percent.",
+      "Layer rice over masala with mint and saffron water; steam 18 minutes."
+    ],
+    "serving_suggestions": [
+      "Mint Raita",
+      "Kachumber Salad"
+    ]
+  },
+  {
+    "recipe_name": "Karachi Bombay Biryani",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "45 minutes",
+    "region": "Karachi",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "600 grams"
+      },
+      {
+        "name": "Basmati Rice",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Biryani Masala",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Kewra Water",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1.5 teaspoons"
+      }
+    ],
+    "instructions": [
+      "Fry potatoes until golden and cook spicy chicken-tomato masala.",
+      "Parboil rice with whole spices.",
+      "Layer chicken, potatoes, and rice with kewra water; dum cook 20 minutes."
+    ],
+    "serving_suggestions": [
+      "Burani Raita"
+    ]
+  },
+  {
+    "recipe_name": "Memoni Mutton Biryani",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "60 minutes",
+    "region": "Karachi",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Mutton",
+        "quantity": "600 grams"
+      },
+      {
+        "name": "Basmati Rice",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "6"
+      },
+      {
+        "name": "Mint Leaves",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1.5 teaspoons"
+      }
+    ],
+    "instructions": [
+      "Cook tender mutton in yogurt, fried onions, green chilies, and whole spices without tomatoes.",
+      "Layer with parboiled rice, potatoes, and mint; dum cook 20 minutes."
+    ],
+    "serving_suggestions": [
+      "Onion Raita"
+    ]
+  },
+  {
+    "recipe_name": "Chicken Tikka Biryani",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "30 minutes",
+    "cooking_time": "40 minutes",
+    "region": "Pan-Pakistani",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "600 grams"
+      },
+      {
+        "name": "Basmati Rice",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Tikka Masala",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1.5 teaspoons"
+      }
+    ],
+    "instructions": [
+      "Grill or pan-sear tikka-marinated chicken pieces and give light charcoal smoke.",
+      "Prepare spiced onion-tomato base, layer with parboiled rice and chicken tikka, and steam 15 minutes."
+    ],
+    "serving_suggestions": [
+      "Mint Raita"
+    ]
+  },
+  {
+    "recipe_name": "Beef Yakhni Pulao",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "60 minutes",
+    "region": "Punjabi",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Beef",
+        "quantity": "600 grams"
+      },
+      {
+        "name": "Basmati Rice",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Fennel Seeds",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Coriander Seeds",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1.5 teaspoons"
+      }
+    ],
+    "instructions": [
+      "Simmer beef with fennel, coriander, onion, and salt to make rich yakhni.",
+      "Fry sliced onions in oil, add boiled beef and soaked rice, pour strained yakhni, and cook covered."
+    ],
+    "serving_suggestions": [
+      "Kachumber Salad",
+      "Zeera Raita"
+    ]
+  },
+  {
+    "recipe_name": "Matar Pulao (Green Pea Rice)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "10 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Pan-Pakistani",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Basmati Rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Green Peas",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Whole Spices",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute onions, cumin, and whole spices in oil.",
+      "Add green peas and stir 3 minutes; add soaked rice, 3.5 cups water, and salt.",
+      "Cook covered on low heat 15 minutes."
+    ],
+    "serving_suggestions": [
+      "Aloo Raita",
+      "Mango Pickle"
+    ]
+  },
+  {
+    "recipe_name": "Chana Pulao (Chickpea Rice)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Punjabi",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Basmati Rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Chickpeas",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Brown onions in oil, add ginger garlic, tomatoes, and cumin.",
+      "Fold in boiled chickpeas and soaked rice with 3.5 cups water; cook covered until fluffy."
+    ],
+    "serving_suggestions": [
+      "Mint Chutney",
+      "Plain Yogurt"
+    ]
+  },
+  {
+    "recipe_name": "Masoor Pulao (Whole Lentil Rice)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "30 minutes",
+    "region": "Pan-Pakistani",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Basmati Rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Whole Brown Lentils",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Garam Masala",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Boil brown lentils until just tender and drain.",
+      "Fry onions until golden, add ginger garlic, garam masala, lentils, and soaked rice.",
+      "Add water and steam 15 minutes."
+    ],
+    "serving_suggestions": [
+      "Boondi Raita"
+    ]
+  },
+  {
+    "recipe_name": "Moong Dal Khichdi",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Pan-Pakistani",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Basmati Rice",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Yellow Moong Dal",
+        "quantity": "3/4 cup"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Wash rice and moong dal together and soak 15 minutes.",
+      "Temper cumin in ghee, add rice, dal, turmeric, salt, and 5 cups water.",
+      "Simmer gently until soft and comforting."
+    ],
+    "serving_suggestions": [
+      "Plain Yogurt",
+      "Mango Pickle"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Tahari (Spiced Potato Rice)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "25 minutes",
+    "region": "Karachi",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Basmati Rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "3 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute onions, tomatoes, turmeric, chili, and diced potatoes in oil.",
+      "Add soaked rice and 3.5 cups water; cook covered until fluffy and golden."
+    ],
+    "serving_suggestions": [
+      "Cucumber Raita"
+    ]
+  },
+  {
+    "recipe_name": "Egg Biryani (Anday Ki Biryani)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "30 minutes",
+    "region": "Pan-Pakistani",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "quantity": "6"
+      },
+      {
+        "name": "Basmati Rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Biryani Masala",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/4 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Hard-boil and lightly pan-fry peeled eggs with turmeric.",
+      "Cook spiced onion-tomato-yogurt masala, layer with eggs and parboiled rice, and steam 15 minutes."
+    ],
+    "serving_suggestions": [
+      "Mint Raita"
+    ]
+  },
+  {
+    "recipe_name": "Veg Biryani (Subzi Biryani)",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "35 minutes",
+    "region": "Pan-Pakistani",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Basmati Rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Carrots",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Green Peas",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Cauliflower",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Biryani Masala",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute mixed vegetables in biryani masala and yogurt until crisp-tender.",
+      "Layer with parboiled rice and mint; steam 15 minutes."
+    ],
+    "serving_suggestions": [
+      "Zeera Raita"
+    ]
+  },
+  {
+    "recipe_name": "Zafrani Zarda (Sweet Saffron Rice)",
+    "category": "Dessert",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "30 minutes",
+    "region": "Mughlai",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Basmati Rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Saffron",
+        "quantity": "A pinch"
+      },
+      {
+        "name": "Cardamom Pods",
+        "quantity": "5"
+      },
+      {
+        "name": "Almonds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Pistachios",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Khoya",
+        "quantity": "1/2 cup"
+      }
+    ],
+    "instructions": [
+      "Boil soaked rice with saffron until 85 percent done and drain.",
+      "Melt ghee with cardamom, layer rice and sugar, and cook covered on low heat 15 minutes.",
+      "Garnish with khoya and nuts."
+    ],
+    "serving_suggestions": [
+      "Dry Fruits"
+    ]
+  },
+  {
+    "recipe_name": "Chicken Pulao",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "35 minutes",
+    "region": "Pan-Pakistani",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Chicken",
+        "quantity": "500 grams"
+      },
+      {
+        "name": "Basmati Rice",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Onions",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Ginger Garlic Paste",
+        "quantity": "1.5 tablespoons"
+      },
+      {
+        "name": "Whole Spices",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Cooking Oil",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Fry onions in oil until golden, add ginger garlic, whole spices, and chicken.",
+      "Cook 10 minutes, add 3.5 cups water and simmer 10 minutes.",
+      "Add soaked rice and cook covered 15 minutes."
+    ],
+    "serving_suggestions": [
+      "Kachumber Salad",
+      "Mint Raita"
+    ]
+  },
+  {
+    "recipe_name": "Tawa Pulao",
+    "category": "Main Course",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Karachi",
+    "course": "rice",
+    "ingredients": [
+      {
+        "name": "Cooked Basmati Rice",
+        "quantity": "4 cups"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "1 medium"
+      },
+      {
+        "name": "Green Peas",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Tomatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Butter",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Chaat Masala",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Saute diced boiled potatoes, peas, tomatoes, and spices in butter on a hot tawa.",
+      "Toss in cooked rice until sizzling and fragrant."
+    ],
+    "serving_suggestions": [
+      "Plain Yogurt"
+    ]
+  },
+  {
+    "recipe_name": "Roghni Naan",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Punjabi",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Warm Milk",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Active Dry Yeast",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Sesame Seeds",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Butter",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Knead flour with yeast, yogurt, warm milk, sugar, salt, and 1 tbsp butter; rest 1 hour.",
+      "Shape ovals, dimple with fingers, brush with milk and sesame seeds.",
+      "Bake or tawa-cook until puffed and golden; brush with melted butter."
+    ],
+    "serving_suggestions": [
+      "Chicken Karahi",
+      "Nihari"
+    ]
+  },
+  {
+    "recipe_name": "Garlic Naan",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Garlic",
+        "quantity": "6 cloves"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Butter",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Baking Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Knead flour with yogurt, baking powder, salt, and warm water; rest 30 minutes.",
+      "Roll ovals, press minced garlic and coriander onto top, and cook on hot tawa.",
+      "Brush generously with butter."
+    ],
+    "serving_suggestions": [
+      "Dal Makhani",
+      "Butter Chicken"
+    ]
+  },
+  {
+    "recipe_name": "Keema Naan (Stuffed Mince Bread)",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Punjabi",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "Minced Mutton",
+        "quantity": "300 grams"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Coriander Powder",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Butter",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Cook minced mutton dry with onion, green chilies, coriander, and salt; cool.",
+      "Stuff into rested naan dough balls, roll gently, and bake on hot tawa or oven.",
+      "Brush with butter."
+    ],
+    "serving_suggestions": [
+      "Mint Raita"
+    ]
+  },
+  {
+    "recipe_name": "Aloo Naan",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Punjabi",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/3 cup"
+      },
+      {
+        "name": "Butter",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Mash boiled potatoes with green chilies, coriander, cumin, and salt.",
+      "Stuff into naan dough, roll gently, and cook until blistered and golden; brush with butter."
+    ],
+    "serving_suggestions": [
+      "Mango Pickle",
+      "Plain Yogurt"
+    ]
+  },
+  {
+    "recipe_name": "Lachha Paratha",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "Whole Wheat Flour",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "4 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Water",
+        "quantity": "1 cup"
+      }
+    ],
+    "instructions": [
+      "Knead flour, salt, and water into a soft dough.",
+      "Roll thin, brush with ghee, pleat into a fan, coil into a spiral, and roll again.",
+      "Pan-fry on tawa with ghee until flaky and crisp."
+    ],
+    "serving_suggestions": [
+      "Fried Egg",
+      "Doodh Patti Chai"
+    ]
+  },
+  {
+    "recipe_name": "Makki Ki Roti (Cornmeal Flatbread)",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Punjabi",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "Cornmeal Flour",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Warm Water",
+        "quantity": "1.25 cups"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Knead cornmeal flour with warm water and salt until pliable.",
+      "Pat into thick rounds between parchment sheets.",
+      "Cook on hot tawa with ghee until golden spots appear."
+    ],
+    "serving_suggestions": [
+      "Sarson Ka Saag",
+      "White Butter"
+    ]
+  },
+  {
+    "recipe_name": "Besan Ki Roti (Missi Roti)",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Punjabi",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "Gram Flour",
+        "quantity": "1.5 cups"
+      },
+      {
+        "name": "Whole Wheat Flour",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Mix gram flour, wheat flour, finely chopped onion, green chili, cumin, and salt.",
+      "Knead soft dough, roll rotis, and cook on hot tawa with ghee."
+    ],
+    "serving_suggestions": [
+      "Plain Yogurt",
+      "Pickle"
+    ]
+  },
+  {
+    "recipe_name": "Sheermal (Sweet Saffron Bread)",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Mughlai",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "Warm Milk",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Sugar",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "4 tablespoons"
+      },
+      {
+        "name": "Saffron",
+        "quantity": "A pinch"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Steep saffron in warm milk and knead with flour, sugar, cardamom, ghee, and salt.",
+      "Roll medium-thick rounds, prick with fork, and bake until golden.",
+      "Brush with ghee and saffron milk."
+    ],
+    "serving_suggestions": [
+      "Nihari",
+      "Badami Korma"
+    ]
+  },
+  {
+    "recipe_name": "Taftan (Spiced Mughlai Bread)",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "20 minutes",
+    "region": "Mughlai",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Warm Milk",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Butter",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Cardamom Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Poppy Seeds",
+        "quantity": "1 tablespoon"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1/2 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Knead flour with yogurt, milk, butter, cardamom, and salt; rest 45 minutes.",
+      "Shape rounds, sprinkle poppy seeds, and bake until lightly browned."
+    ],
+    "serving_suggestions": [
+      "Shahi Haleem",
+      "Korma"
+    ]
+  },
+  {
+    "recipe_name": "Amritsari Kulcha",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "25 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Punjabi",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "All-Purpose Flour",
+        "quantity": "3 cups"
+      },
+      {
+        "name": "Potatoes",
+        "quantity": "2 medium"
+      },
+      {
+        "name": "Onions",
+        "quantity": "1 small"
+      },
+      {
+        "name": "Coriander Seeds",
+        "quantity": "1 teaspoon"
+      },
+      {
+        "name": "Red Chili Flakes",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Yogurt",
+        "quantity": "1/2 cup"
+      },
+      {
+        "name": "Butter",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Knead soft kulcha dough with yogurt and rest 45 minutes.",
+      "Stuff with spiced mashed potatoes, onion, and crushed coriander seeds.",
+      "Cook on hot tawa and brush with melted butter."
+    ],
+    "serving_suggestions": [
+      "Chana Masala"
+    ]
+  },
+  {
+    "recipe_name": "Mooli Paratha (Radish Flatbread)",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "20 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Punjabi",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "Whole Wheat Flour",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "White Radish",
+        "quantity": "2 cups"
+      },
+      {
+        "name": "Green Chilies",
+        "quantity": "2"
+      },
+      {
+        "name": "Fresh Coriander",
+        "quantity": "2 tablespoons"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Grate radish, squeeze out excess water, and mix with chilies, coriander, spice, and salt.",
+      "Stuff between rolled chapatis and cook on tawa with ghee until crisp."
+    ],
+    "serving_suggestions": [
+      "Fresh Yogurt",
+      "Butter"
+    ]
+  },
+  {
+    "recipe_name": "Methi Paratha (Fenugreek Flatbread)",
+    "category": "Bread",
+    "cuisine": "Pakistani",
+    "servings": 4,
+    "preparation_time": "15 minutes",
+    "cooking_time": "15 minutes",
+    "region": "Pan-Pakistani",
+    "course": "bread",
+    "ingredients": [
+      {
+        "name": "Whole Wheat Flour",
+        "quantity": "2.5 cups"
+      },
+      {
+        "name": "Fresh Fenugreek Leaves",
+        "quantity": "1 cup"
+      },
+      {
+        "name": "Turmeric Powder",
+        "quantity": "1/4 teaspoon"
+      },
+      {
+        "name": "Red Chili Powder",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Cumin Seeds",
+        "quantity": "1/2 teaspoon"
+      },
+      {
+        "name": "Ghee",
+        "quantity": "3 tablespoons"
+      },
+      {
+        "name": "Salt",
+        "quantity": "1 teaspoon"
+      }
+    ],
+    "instructions": [
+      "Knead flour with finely chopped fenugreek leaves, spices, salt, and water.",
+      "Roll thin parathas and cook on tawa with ghee until golden."
+    ],
+    "serving_suggestions": [
+      "Pickle",
+      "Plain Yogurt"
+    ]
+  }
+]
