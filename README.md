@@ -243,3 +243,14 @@ Pasand AI never lets Gemini invent YouTube URLs or video IDs. All verified video
 4. **Review & Apply**: Open `docs/video_review.html`, choose candidates, export `data/recipe_video_choices.json`, and run `npm run apply:recipe-videos`.
 5. **Health Check**: Run `npm run check:recipe-videos` to re-verify approved videos (`videos.list`, 1 quota unit per 50 IDs) and flag removed/non-embeddable videos as `needs_review`.
 6. **Quota Note**: YouTube Data API v3 projects start with a default daily quota (check Google's current YouTube Data API quota documentation; `search.list` costs 100 units per call while `videos.list` costs 1 unit per call). Always use `--limit` and `--offset` to stay within your daily allowance.
+
+---
+
+## 👗 Fashion brand links
+
+Pasand AI connects outfit recommendations to Pakistani fashion brands without letting Gemini invent shopping URLs:
+
+- **Brand Config (`data/fashion_brands.json`)**: Contains 18 Pakistani clothing and footwear brands (Khaadi, Sapphire, Gul Ahmed, Alkaram Studio, Nishat Linen, Sana Safinaz, Maria B., Bonanza Satrangi, J., Outfitters, Breakout, Limelight, Edenrobe, Cross Stitch, Zellbury, Stylo, Borjan, Service). Run `npm run validate:brands` to verify HTTPS `{query}` templates and list unverified brands.
+- **Unverified Link Gate (`ALLOW_UNVERIFIED_BRAND_LINKS`)**: Defaults to `true` in development and `false` in production so unverified brand URLs are never shown in production until manually checked and marked `verified: true`.
+- **Exact Product Support (`data/brand_products.json`)**: When an approved product entry exists for a `catalogItemId` and `brandId`, cards show `"View this item at <Brand>"`; otherwise they show `"Find at <Brand>"` linking to the brand's search page.
+- **Preferences, Tracking & Admin**: Users can select preferred brands in Profile & Settings, outbound clicks are logged in `outbound_clicks` (respecting opt-out), and super-admins can edit/verify brands, test links, and manage exact product links in `/admin`.

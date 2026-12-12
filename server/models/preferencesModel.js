@@ -28,6 +28,7 @@ export function formatPreferencesRow(row) {
       size: row.fashion_size,
       budget: row.fashion_budget,
       fashionGender: normalizeFashionGender(row.fashion_gender || 'both'),
+      preferredBrands: safeJsonParse(row.fashion_preferred_brands, []),
     },
     travel: {
       budget: row.travel_budget,
@@ -70,6 +71,12 @@ export function updatePreferencesByUserId(db, userId, payload = {}) {
     ? travel.interests.map((i) => String(i).trim()).filter(Boolean).slice(0, 10)
     : current.travel.interests;
 
+  const preferredBrands = Array.isArray(fashion.preferredBrands)
+    ? fashion.preferredBrands.map((b) => String(b).trim()).filter(Boolean).slice(0, 30)
+    : Array.isArray(current.fashion?.preferredBrands)
+      ? current.fashion.preferredBrands
+      : [];
+
   db.prepare(`
     UPDATE preferences SET
       food_diet = ?,
@@ -81,6 +88,7 @@ export function updatePreferencesByUserId(db, userId, payload = {}) {
       fashion_size = ?,
       fashion_budget = ?,
       fashion_gender = ?,
+      fashion_preferred_brands = ?,
       travel_budget = ?,
       travel_days = ?,
       travel_interests = ?,
@@ -96,6 +104,7 @@ export function updatePreferencesByUserId(db, userId, payload = {}) {
     String(fashion.size || 'M'),
     String(fashion.budget || 'Mid-range (Rs)'),
     normalizeFashionGender(fashion.fashionGender || fashion.audience || current.fashion?.fashionGender || 'both'),
+    JSON.stringify(preferredBrands),
     String(travel.budget || 'Mid-range (Rs)'),
     travelDaysVal,
     JSON.stringify(interests),

@@ -24,6 +24,8 @@ export default function ProfilePage() {
   const [fashionStyle, setFashionStyle] = useState('Traditional / Fusion');
   const [fashionSize, setFashionSize] = useState('M');
   const [fashionBudget, setFashionBudget] = useState('Mid-range');
+  const [preferredBrands, setPreferredBrands] = useState([]);
+  const [availableBrands, setAvailableBrands] = useState([]);
 
   const [travelBudget, setTravelBudget] = useState('Moderate');
   const [travelTripLength, setTravelTripLength] = useState('4-7 days');
@@ -67,6 +69,7 @@ export default function ProfilePage() {
         setFashionStyle(preferences.fashion.style || 'Traditional / Fusion');
         setFashionSize(preferences.fashion.size || 'M');
         setFashionBudget(preferences.fashion.budget || 'Mid-range');
+        setPreferredBrands(preferences.fashion.preferredBrands || []);
       }
       if (preferences.travel) {
         setTravelBudget(preferences.travel.budget || 'Moderate');
@@ -83,6 +86,11 @@ export default function ProfilePage() {
           setKiryanaWhatsapp(res.settings.kiryanaWhatsapp || '');
           setAnalyticsOptOut(Boolean(res.settings.analyticsOptOut));
         }
+      })
+      .catch(() => {});
+    apiRequest('/api/fashion/brands')
+      .then((res) => {
+        if (Array.isArray(res?.brands)) setAvailableBrands(res.brands);
       })
       .catch(() => {});
   }, [preferences]);
@@ -109,6 +117,7 @@ export default function ProfilePage() {
           style: fashionStyle,
           size: fashionSize,
           budget: fashionBudget,
+          preferredBrands,
         },
         travel: {
           budget: travelBudget,
@@ -407,6 +416,37 @@ export default function ProfilePage() {
                 </select>
               </div>
             </div>
+
+            {availableBrands.length > 0 && (
+              <div>
+                <label className="block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300 mb-2">
+                  My Preferred Brands
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {availableBrands.map((b) => {
+                    const active = preferredBrands.includes(b.id);
+                    return (
+                      <button
+                        key={b.id}
+                        type="button"
+                        onClick={() =>
+                          setPreferredBrands((prev) =>
+                            prev.includes(b.id) ? prev.filter((id) => id !== b.id) : [...prev, b.id]
+                          )
+                        }
+                        className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-all ${
+                          active
+                            ? 'bg-fashion text-white border-fashion'
+                            : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-fashion/50'
+                        }`}
+                      >
+                        {b.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Travel preferences */}

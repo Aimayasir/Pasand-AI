@@ -365,6 +365,9 @@ function runMigrations(db) {
   if (!prefCols.some((c) => c.name === 'fashion_gender')) {
     db.exec("ALTER TABLE preferences ADD COLUMN fashion_gender TEXT NOT NULL DEFAULT 'both'");
   }
+  if (!prefCols.some((c) => c.name === 'fashion_preferred_brands')) {
+    db.exec("ALTER TABLE preferences ADD COLUMN fashion_preferred_brands TEXT NOT NULL DEFAULT '[]'");
+  }
 
   // Safe migration for recipes.course and recipes.data_status
   const recipeCols = db.prepare('PRAGMA table_info(recipes)').all();

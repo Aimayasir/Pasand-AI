@@ -37,6 +37,12 @@ import {
   retrieveFashionCandidates,
 } from './rag/fashion.js';
 import {
+  allowUnverifiedBrandLinks,
+  attachVerifiedBrandLinks,
+  loadFashionBrands,
+} from './services/fashionBrandService.js';
+import { recordOutboundClick } from './services/groceryService.js';
+import {
   attachVerifiedTravelPhotos,
   loadTravelDestinations,
   retrieveTravelDestinations,
@@ -494,7 +500,7 @@ export async function generateValidatedRecommendations(
         }
       }
       return {
-        recommendations: hydrated,
+        recommendations: attachVerifiedBrandLinks(hydrated, normalizedPrefs),
         retrievalFallback: false,
         retrievalCount: candidates.length,
         retrievalFallbackReason: null,
@@ -503,8 +509,9 @@ export async function generateValidatedRecommendations(
       };
     } catch (llmError) {
       const fallbackRecs = candidates.slice(0, 3).map(buildFashionCardFromCatalogItem);
+      const hydratedFallback = attachVerifiedFashionPhotos(fallbackRecs, fashionGender);
       return {
-        recommendations: attachVerifiedFashionPhotos(fallbackRecs, fashionGender),
+        recommendations: attachVerifiedBrandLinks(hydratedFallback, normalizedPrefs),
         retrievalFallback: false,
         retrievalCount: candidates.length,
         retrievalFallbackReason: null,
@@ -898,6 +905,25 @@ export function createApp(deps = {}) {
 
   app.get('/api/config', (_req, res) => {
     res.json(getPublicAppConfig());
+  });
+
+  app.get('/api/fashion/brands', (_req, res) => {
+    const allowUnverified = allowUnverifiedBrandLinks();
+    const brands = loadFashionBrands().filter((b) => b.enabled && (b.verified || allowUnverified));
+    res.json({ brands });
+  });
+
+  app.post('/api/fashion/outbound', requireAuth, (req, res) => {
+    const brandId = String(req.body?.brandId || '').trim();
+    const category = String(req.body?.category || 'fashion').trim();
+    if (!brandId) {
+      return res.status(400).json({ error: 'brandId is required.' });
+    }
+    const result = recordOutboundClick(getDb(), req.user.id, {
+      storeId: `brand:${brandId}`,
+      itemName: category,
+    });
+    return res.json(result);
   });
 
   // Auth & User management

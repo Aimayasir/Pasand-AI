@@ -103,16 +103,38 @@ function ExpandedContent({ item, category }) {
             Palette: {item.colorPalette.join(', ')}
           </p>
         )}
-        {hasShop && (
+        {(Array.isArray(item.brandLinks) && item.brandLinks.length > 0 || hasShop) && (
           <div className="mt-4">
             <p className="text-xs tracking-[0.14em] uppercase text-mute mb-2">Where to shop</p>
-            <ul className="space-y-1.5">
-              {item.whereToShop.map((place, idx) => (
-                <li key={idx} className="text-sm text-mute leading-relaxed">
-                  {place}
-                </li>
-              ))}
-            </ul>
+            {Array.isArray(item.brandLinks) && item.brandLinks.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {item.brandLinks.map((bl, idx) => (
+                  <a
+                    key={idx}
+                    href={bl.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-fashion-soft/50 text-fashion border border-fashion/30 hover:bg-fashion-soft"
+                  >
+                    <span>{bl.label}</span>
+                    {bl.priceTier && (
+                      <span className="text-[10px] uppercase opacity-80">({bl.priceTier})</span>
+                    )}
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <ul className="space-y-1.5">
+                {item.whereToShop.map((place, idx) => (
+                  <li key={idx} className="text-sm text-mute leading-relaxed">
+                    {place}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="text-[11px] text-mute mt-1.5">
+              Availability and prices are on the brand&apos;s website.
+            </p>
           </div>
         )}
       </>

@@ -6,17 +6,27 @@ import { useToast } from '../context/ToastContext';
 export default function AdminPage() {
   const [orgs, setOrgs] = useState([]);
   const [stores, setStores] = useState([]);
+  const [brands, setBrands] = useState([]);
+  const [brandProducts, setBrandProducts] = useState([]);
+  const [newProdBrandId, setNewProdBrandId] = useState('khaadi');
+  const [newProdCatalogId, setNewProdCatalogId] = useState('');
+  const [newProdTitle, setNewProdTitle] = useState('');
+  const [newProdUrl, setNewProdUrl] = useState('');
+  const [newProdPrice, setNewProdPrice] = useState('');
   const [loading, setLoading] = useState(true);
   const { success, error } = useToast();
 
   const loadOrgs = async () => {
     try {
-      const [orgsRes, storesRes] = await Promise.all([
+      const [orgsRes, storesRes, brandsRes] = await Promise.all([
         apiRequest('/api/admin/orgs'),
         apiRequest('/api/admin/stores').catch(() => ({ stores: [] })),
+        apiRequest('/api/admin/brands').catch(() => ({ brands: [], products: [] })),
       ]);
       setOrgs(orgsRes?.orgs || []);
       setStores(storesRes?.stores || []);
+      setBrands(brandsRes?.brands || []);
+      setBrandProducts(brandsRes?.products || []);
     } catch (err) {
       error(err.message || 'Could not load super-admin data.');
     } finally {
@@ -233,6 +243,211 @@ export default function AdminPage() {
                 />
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Fashion Brands & Exact Product Links Config */}
+      {brands.length > 0 && (
+        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+              Pakistani Fashion Brands ({brands.length})
+            </h3>
+            <p className="text-xs text-slate-500">
+              Enable, verify, edit search URL templates, and test outbound links.
+            </p>
+          </div>
+          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            {brands.map((b) => (
+              <div key={b.id} className="px-6 py-3 flex flex-col gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="font-semibold text-sm">{b.name}</span>
+                    <span className="ml-2 text-xs text-slate-500">
+                      ({b.priceTier} • {(b.gendersServed || []).join(', ')})
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const testUrl = String(b.searchUrlTemplate || b.websiteUrl || '').replace(
+                          /\{query\}/g,
+                          encodeURIComponent('kurta')
+                        );
+                        if (testUrl) window.open(testUrl, '_blank', 'noopener,noreferrer');
+                      }}
+                      className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+                    >
+                      Test link
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          const res = await apiRequest(`/api/admin/brands/${b.id}`, {
+                            method: 'PATCH',
+                            body: JSON.stringify({ verified: !b.verified }),
+                          });
+                          setBrands(res?.brands || brands);
+                          success(`${b.name} marked ${!b.verified ? 'verified' : 'unverified'}.`);
+                        } catch (err) {
+                          error(err.message || 'Update failed.');
+                        }
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${
+                        b.verified
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                      }`}
+                    >
+                      {b.verified ? 'Verified' : 'Unverified'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          const res = await apiRequest(`/api/admin/brands/${b.id}`, {
+                            method: 'PATCH',
+                            body: JSON.stringify({ enabled: !b.enabled }),
+                          });
+                          setBrands(res?.brands || brands);
+                          success(`${b.name} ${!b.enabled ? 'enabled' : 'disabled'}.`);
+                        } catch (err) {
+                          error(err.message || 'Update failed.');
+                        }
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${
+                        b.enabled
+                          ? 'bg-primary-soft text-primary-dark dark:bg-primary-soft dark:text-primary'
+                          : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                      }`}
+                    >
+                      {b.enabled ? 'Enabled' : 'Disabled'}
+                    </button>
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  defaultValue={b.searchUrlTemplate}
+                  onBlur={async (e) => {
+                    const nextTpl = e.target.value.trim();
+                    if (!nextTpl || nextTpl === b.searchUrlTemplate) return;
+                    try {
+                      const res = await apiRequest(`/api/admin/brands/${b.id}`, {
+                        method: 'PATCH',
+                        body: JSON.stringify({ searchUrlTemplate: nextTpl }),
+                      });
+                      setBrands(res?.brands || brands);
+                      success(`Updated search URL for ${b.name}.`);
+                    } catch (err) {
+                      error(err.message || 'Invalid URL template.');
+                    }
+                  }}
+                  aria-label={`${b.name} search URL template`}
+                  className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Approved Exact Products */}
+          <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <h4 className="font-bold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+              Approved Exact Products ({brandProducts.length})
+            </h4>
+            <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+              <select
+                value={newProdBrandId}
+                onChange={(e) => setNewProdBrandId(e.target.value)}
+                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+              >
+                {brands.map((b) => (
+                  <option key={b.id} value={b.id}>{b.name}</option>
+                ))}
+              </select>
+              <input
+                type="text"
+                value={newProdCatalogId}
+                onChange={(e) => setNewProdCatalogId(e.target.value)}
+                placeholder="catalogItemId"
+                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+              />
+              <input
+                type="text"
+                value={newProdTitle}
+                onChange={(e) => setNewProdTitle(e.target.value)}
+                placeholder="Product title"
+                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+              />
+              <input
+                type="url"
+                value={newProdUrl}
+                onChange={(e) => setNewProdUrl(e.target.value)}
+                placeholder="https://brand.pk/item"
+                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+              />
+              <div className="flex gap-1.5">
+                <input
+                  type="text"
+                  value={newProdPrice}
+                  onChange={(e) => setNewProdPrice(e.target.value)}
+                  placeholder="Rs. 4,500"
+                  className="w-24 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const res = await apiRequest('/api/admin/brand-products', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                          brandId: newProdBrandId,
+                          catalogItemId: newProdCatalogId,
+                          title: newProdTitle,
+                          productUrl: newProdUrl,
+                          priceRange: newProdPrice,
+                          status: 'approved',
+                        }),
+                      });
+                      setBrandProducts(res?.products || []);
+                      setNewProdCatalogId('');
+                      setNewProdTitle('');
+                      setNewProdUrl('');
+                      setNewProdPrice('');
+                      success('Approved product link saved.');
+                    } catch (err) {
+                      error(err.message || 'Could not save product.');
+                    }
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold"
+                >
+                  Add
+                </button>
+              </div>
+            </div>
+            {brandProducts.length > 0 && (
+              <div className="space-y-1.5">
+                {brandProducts.map((p) => (
+                  <div key={p.id} className="flex items-center justify-between text-xs p-2 rounded-lg bg-slate-50 dark:bg-slate-800">
+                    <span className="truncate">
+                      <strong>{p.brandId}</strong> • {p.catalogItemId} — {p.title} ({p.priceRange || 'N/A'})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const res = await apiRequest(`/api/admin/brand-products/${p.id}`, { method: 'DELETE' });
+                        setBrandProducts(res?.products || []);
+                      }}
+                      className="text-danger font-semibold ml-2"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

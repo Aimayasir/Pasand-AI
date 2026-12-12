@@ -2015,6 +2015,101 @@ async function runTests() {
 
   console.log('✓ Phase 23 Expanded Datasets, Course Backfill & Travel Region Filter passed.');
 
+  // =========================================================
+  // TEST 24: Pakistani Fashion Brand Links, Query Encoding, Gender Selection & Unverified Gate
+  // =========================================================
+  console.log('\n[Test 24] Verifying Fashion Brand Links, Query Encoding, Gender Filter & Production Gate...');
+  const {
+    buildBrandUrl,
+    getBrandLinksForOutfit,
+    attachVerifiedBrandLinks,
+    loadFashionBrands,
+  } = await import('./server/services/fashionBrandService.js');
+
+  const allBrands = loadFashionBrands();
+  assert(allBrands.length >= 15, `Expected 15+ fashion brands, got ${allBrands.length}`);
+
+  const sampleBrand = allBrands.find((b) => b.id === 'khaadi');
+  const encodedBrandUrl = buildBrandUrl(sampleBrand, 'کڑھائی & lawn kurta');
+  assert(
+    encodedBrandUrl.url.includes(encodeURIComponent('کڑھائی & lawn kurta')) &&
+      encodedBrandUrl.url.startsWith('https://'),
+    `Brand URL must safely encode Urdu & special characters: ${encodedBrandUrl.url}`
+  );
+
+  // Male outfit must NOT include women-only brands like sana-safinaz or maria-b
+  const maleLinks = getBrandLinksForOutfit(
+    { title: 'Ivory Jamawar Groom Sherwani', gender: 'male', catalogItemIds: ['ivory-jamawar-sherwani-59'] },
+    { preferences: { budget: 'Mid-range' }, brands: allBrands, allowUnverified: true, limit: 5 }
+  );
+  assert(
+    maleLinks.length >= 3 &&
+      maleLinks.every((l) => l.brandId !== 'sana-safinaz' && l.brandId !== 'maria-b' && l.label.startsWith('Find at ')),
+    `Male brand links should exclude women-only brands: ${JSON.stringify(maleLinks)}`
+  );
+
+  // Unverified brands hidden when allowUnverified=false (production default)
+  const prodHidden = getBrandLinksForOutfit(
+    { title: 'Lawn Suit', gender: 'female' },
+    { brands: allBrands, allowUnverified: false, limit: 5 }
+  );
+  assert(prodHidden.length === 0, 'Unverified brands must be hidden when allowUnverified=false');
+
+  // Approved exact product overrides search label & URL
+  const exactLinks = getBrandLinksForOutfit(
+    { title: 'Embroidered Lawn 3-Piece Suit', gender: 'female', catalogItemIds: ['embroidered-lawn-3piece-01'] },
+    {
+      brands: allBrands,
+      allowUnverified: true,
+      products: [
+        {
+          id: 'p1',
+          brandId: 'khaadi',
+          catalogItemId: 'embroidered-lawn-3piece-01',
+          title: 'Khaadi Lawn 3pc',
+          productUrl: 'https://pk.khaadi.com/product/lawn-3pc',
+          priceRange: 'Rs. 4,500',
+          status: 'approved',
+        },
+      ],
+      limit: 5,
+    }
+  );
+  const khaadiExact = exactLinks.find((l) => l.brandId === 'khaadi');
+  assert(
+    khaadiExact &&
+      khaadiExact.isExactProduct === true &&
+      khaadiExact.label === 'View this item at Khaadi' &&
+      khaadiExact.url === 'https://pk.khaadi.com/product/lawn-3pc',
+    `Expected exact product link for Khaadi, got ${JSON.stringify(khaadiExact)}`
+  );
+
+  // AI-invented URLs must always be stripped by attachVerifiedBrandLinks
+  const sanitizedOutfits = attachVerifiedBrandLinks(
+    [
+      {
+        title: 'AI Outfit',
+        gender: 'female',
+        url: 'https://evil-ai-shop.example/buy',
+        productUrl: 'https://evil-ai-shop.example/item',
+        shoppingLinks: ['https://evil-ai-shop.example'],
+        pieces: [{ item: 'Kurta', notes: 'Cotton', url: 'https://evil-ai-shop.example/p' }],
+      },
+    ],
+    {},
+    { brands: allBrands, allowUnverified: true }
+  );
+  assert(
+    !sanitizedOutfits[0].url &&
+      !sanitizedOutfits[0].productUrl &&
+      !sanitizedOutfits[0].shoppingLinks &&
+      !sanitizedOutfits[0].pieces[0].url &&
+      sanitizedOutfits[0].brandLinks.length >= 3,
+    'attachVerifiedBrandLinks must strip AI-invented URLs and attach verified brandLinks'
+  );
+
+  console.log('✓ Phase 24 Fashion Brand Links, Query Encoding, Gender Filter & Production Gate passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   Wallet,
   Share2,
+  ExternalLink,
 } from 'lucide-react';
 import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
@@ -146,6 +147,14 @@ export default function FashionPage() {
     } catch (err) {
       error(err.message || 'Could not update favorites.');
     }
+  };
+
+  const trackBrandOutbound = (brandId, categoryLabel) => {
+    if (!brandId) return;
+    apiRequest('/api/fashion/outbound', {
+      method: 'POST',
+      body: JSON.stringify({ brandId, category: categoryLabel || 'fashion' }),
+    }).catch(() => {});
   };
 
   const handleFeedback = async (rec, sentiment) => {
@@ -434,6 +443,23 @@ export default function FashionPage() {
                           <p className="text-xs font-medium text-slate-800 dark:text-slate-200">
                             {typeof piece === 'string' ? piece : piece.notes || piece.details || piece.description || ''}
                           </p>
+                          {typeof piece === 'object' && Array.isArray(piece.brandLinks) && piece.brandLinks.length > 0 && (
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {piece.brandLinks.map((bl, bIdx) => (
+                                <a
+                                  key={bIdx}
+                                  href={bl.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={() => trackBrandOutbound(bl.brandId, piece.item || title)}
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-fashion/30 text-fashion hover:bg-fashion-soft/60"
+                                >
+                                  <span>{bl.label}</span>
+                                  <ExternalLink className="w-2.5 h-2.5" />
+                                </a>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>
@@ -461,22 +487,53 @@ export default function FashionPage() {
                     </div>
                   )}
 
-                  {shops.length > 0 && (
-                    <div className="p-3.5 rounded-2xl bg-fashion-soft/50 dark:bg-fashion/30 border border-fashion-soft dark:border-fashion/40">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-fashion dark:text-fashion mb-2">
-                        <ShoppingBag className="w-3.5 h-3.5 text-fashion" />
-                        Where to Shop
+                  {(Array.isArray(outfit.brandLinks) && outfit.brandLinks.length > 0 || shops.length > 0) && (
+                    <div className="p-3.5 rounded-2xl bg-fashion-soft/50 dark:bg-fashion/30 border border-fashion-soft dark:border-fashion/40 space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-fashion dark:text-fashion">
+                          <ShoppingBag className="w-3.5 h-3.5 text-fashion" />
+                          Where to Shop
+                        </div>
+                        {Array.isArray(outfit.brandLinks) && outfit.brandLinks.some((b) => b.isAffiliate) && (
+                          <span className="text-[10px] font-medium text-slate-500">Affiliate link</span>
+                        )}
                       </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {shops.map((shop, sIdx) => (
-                          <span
-                            key={sIdx}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/80 dark:bg-slate-800 text-fashion dark:text-fashion border border-fashion/50 dark:border-fashion/50"
-                          >
-                            {shop}
-                          </span>
-                        ))}
-                      </div>
+                      {Array.isArray(outfit.brandLinks) && outfit.brandLinks.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5">
+                          {outfit.brandLinks.map((bl, sIdx) => (
+                            <a
+                              key={sIdx}
+                              href={bl.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => trackBrandOutbound(bl.brandId, title)}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/90 dark:bg-slate-800 text-fashion border border-fashion/40 hover:bg-fashion-soft transition-colors"
+                            >
+                              <span>{bl.label}</span>
+                              {bl.priceTier && (
+                                <span className="px-1.5 py-0.2 rounded bg-fashion-soft/70 text-[10px] uppercase">
+                                  {bl.priceTier}
+                                </span>
+                              )}
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="flex flex-wrap gap-1.5">
+                          {shops.map((shop, sIdx) => (
+                            <span
+                              key={sIdx}
+                              className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/80 dark:bg-slate-800 text-fashion dark:text-fashion border border-fashion/50 dark:border-fashion/50"
+                            >
+                              {shop}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Availability and prices are on the brand&apos;s website.
+                      </p>
                     </div>
                   )}
                 </div>
