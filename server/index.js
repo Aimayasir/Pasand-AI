@@ -41,6 +41,8 @@ import {
   attachVerifiedBrandLinks,
   loadFashionBrands,
 } from './services/fashionBrandService.js';
+import { attachVerifiedAgencies } from './services/travelAgencyService.js';
+import { createTravelRouter } from './routes/travelRoutes.js';
 import { recordOutboundClick } from './services/groceryService.js';
 import {
   attachVerifiedTravelPhotos,
@@ -388,7 +390,10 @@ export async function generateValidatedRecommendations(
         });
         if (hydrated.length > 0) {
           return {
-            recommendations: hydrated,
+            recommendations: attachVerifiedAgencies(hydrated, preferences, {
+              agencies: deps.travelAgencies,
+              includeExamples: deps.includeExampleAgencies,
+            }),
             retrievalFallback: false,
             retrievalCount: retrieval.hits.length,
             retrievalFallbackReason: null,
@@ -417,7 +422,10 @@ export async function generateValidatedRecommendations(
           { allowGenericFallback: false }
         );
         return {
-          recommendations: localCards,
+          recommendations: attachVerifiedAgencies(localCards, preferences, {
+            agencies: deps.travelAgencies,
+            includeExamples: deps.includeExampleAgencies,
+          }),
           retrievalFallback: true,
           retrievalCount: localCards.length,
           retrievalFallbackReason: 'llm_fallback',
@@ -942,6 +950,7 @@ export function createApp(deps = {}) {
     generateChatReply: deps.generateChatReply,
   }));
   app.use('/api/planner', createPlannerRouter({ getDb, requireAuth }));
+  app.use('/api/travel', createTravelRouter({ getDb, requireAuth, mailer: deps.mailer }));
   app.use('/api/billing', createBillingRouter({ getDb, requireAuth }));
   app.use('/api/b2b', createB2bRouter({ getDb, requireAuth, deps }));
   app.use('/api/admin', createAdminRouter({ getDb, requireAuth }));

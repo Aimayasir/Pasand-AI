@@ -13,20 +13,29 @@ export default function AdminPage() {
   const [newProdTitle, setNewProdTitle] = useState('');
   const [newProdUrl, setNewProdUrl] = useState('');
   const [newProdPrice, setNewProdPrice] = useState('');
+  const [agencies, setAgencies] = useState([]);
+  const [agencyStats, setAgencyStats] = useState({});
+  const [newAgencyId, setNewAgencyId] = useState('');
+  const [newAgencyName, setNewAgencyName] = useState('');
+  const [newAgencyWa, setNewAgencyWa] = useState('');
+  const [newAgencyRegions, setNewAgencyRegions] = useState('Hunza, Skardu');
   const [loading, setLoading] = useState(true);
   const { success, error } = useToast();
 
   const loadOrgs = async () => {
     try {
-      const [orgsRes, storesRes, brandsRes] = await Promise.all([
+      const [orgsRes, storesRes, brandsRes, agenciesRes] = await Promise.all([
         apiRequest('/api/admin/orgs'),
         apiRequest('/api/admin/stores').catch(() => ({ stores: [] })),
         apiRequest('/api/admin/brands').catch(() => ({ brands: [], products: [] })),
+        apiRequest('/api/admin/agencies').catch(() => ({ agencies: [], analytics: {} })),
       ]);
       setOrgs(orgsRes?.orgs || []);
       setStores(storesRes?.stores || []);
       setBrands(brandsRes?.brands || []);
       setBrandProducts(brandsRes?.products || []);
+      setAgencies(agenciesRes?.agencies || []);
+      setAgencyStats(agenciesRes?.analytics || {});
     } catch (err) {
       error(err.message || 'Could not load super-admin data.');
     } finally {
@@ -451,6 +460,156 @@ export default function AdminPage() {
           </div>
         </div>
       )}
+
+      {/* Travel Agencies & Lead Analytics */}
+      <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white">
+              Travel Agencies &amp; Lead Analytics ({agencies.length})
+            </h3>
+            <p className="text-xs text-slate-500">
+              Verify, enable/disable, mark sponsored, track views/clicks/inquiries, and export leads.
+            </p>
+          </div>
+          <a
+            href="/api/admin/agencies/leads/export"
+            className="px-3 py-1.5 rounded-xl bg-travel text-white text-xs font-semibold inline-flex items-center gap-1.5"
+          >
+            <Download className="w-3.5 h-3.5" /> Export Leads CSV
+          </a>
+        </div>
+
+        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          {agencies.map((ag) => {
+            const st = agencyStats[ag.id] || { views: 0, clicks: 0, inquiries: 0 };
+            return (
+              <div key={ag.id} className="px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div>
+                  <div className="font-semibold text-sm text-slate-900 dark:text-white">
+                    {ag.name}
+                    {ag.exampleOnly && (
+                      <span className="ml-2 px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px]">exampleOnly</span>
+                    )}
+                  </div>
+                  <div className="text-slate-500">
+                    {(ag.regionsServed || []).join(', ')} • Views: {st.views} • Clicks: {st.clicks} • Inquiries: {st.inquiries}
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const next = ag.verificationStatus === 'verified' ? 'unverified' : 'verified';
+                      const res = await apiRequest(`/api/admin/agencies/${ag.id}`, {
+                        method: 'PATCH',
+                        body: JSON.stringify({ verificationStatus: next }),
+                      });
+                      setAgencies(res?.agencies || agencies);
+                      success(`${ag.name} marked ${next}.`);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg font-semibold ${
+                      ag.verificationStatus === 'verified'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-amber-100 text-amber-800'
+                    }`}
+                  >
+                    {ag.verificationStatus === 'verified' ? 'Verified' : 'Unverified'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const res = await apiRequest(`/api/admin/agencies/${ag.id}`, {
+                        method: 'PATCH',
+                        body: JSON.stringify({ sponsored: !ag.sponsored }),
+                      });
+                      setAgencies(res?.agencies || agencies);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg font-semibold ${
+                      ag.sponsored ? 'bg-amber-200 text-amber-900' : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    {ag.sponsored ? 'Sponsored' : 'Standard'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const res = await apiRequest(`/api/admin/agencies/${ag.id}`, {
+                        method: 'PATCH',
+                        body: JSON.stringify({ enabled: !ag.enabled }),
+                      });
+                      setAgencies(res?.agencies || agencies);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg font-semibold ${
+                      ag.enabled ? 'bg-primary-soft text-primary-dark' : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
+                    {ag.enabled ? 'Enabled' : 'Disabled'}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-5 gap-2">
+          <input
+            type="text"
+            value={newAgencyId}
+            onChange={(e) => setNewAgencyId(e.target.value)}
+            placeholder="agency-id"
+            className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+          />
+          <input
+            type="text"
+            value={newAgencyName}
+            onChange={(e) => setNewAgencyName(e.target.value)}
+            placeholder="Agency Name"
+            className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+          />
+          <input
+            type="text"
+            value={newAgencyWa}
+            onChange={(e) => setNewAgencyWa(e.target.value)}
+            placeholder="+923001234567"
+            className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+          />
+          <input
+            type="text"
+            value={newAgencyRegions}
+            onChange={(e) => setNewAgencyRegions(e.target.value)}
+            placeholder="Hunza, Skardu"
+            className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+          />
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                const res = await apiRequest('/api/admin/agencies', {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    id: newAgencyId,
+                    name: newAgencyName,
+                    whatsappNumber: newAgencyWa,
+                    regionsServed: newAgencyRegions.split(',').map((s) => s.trim()).filter(Boolean),
+                    specialties: ['family', 'adventure'],
+                  }),
+                });
+                setAgencies(res?.agencies || agencies);
+                setNewAgencyId('');
+                setNewAgencyName('');
+                setNewAgencyWa('');
+                success('Travel agency added.');
+              } catch (err) {
+                error(err.message || 'Could not add agency.');
+              }
+            }}
+            className="px-3 py-1.5 rounded-lg bg-travel text-white text-xs font-semibold"
+          >
+            Add Agency
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

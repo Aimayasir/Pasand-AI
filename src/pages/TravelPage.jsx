@@ -18,6 +18,7 @@ import { apiRequest } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { ShareCardModal } from '../components/ShareCardModal';
+import { TravelAgenciesSection } from '../components/TravelAgenciesSection';
 
 function TravelHeroImage({ plan, title }) {
   const [loaded, setLoaded] = useState(false);
@@ -451,6 +452,8 @@ export default function TravelPage() {
                     </div>
                   </div>
                 )}
+
+                <TravelAgenciesSection plan={plan} region={region} />
               </div>
             );
           })}

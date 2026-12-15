@@ -346,6 +346,26 @@ function runMigrations(db) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
     CREATE INDEX IF NOT EXISTS idx_outbound_clicks_user ON outbound_clicks(user_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS travel_leads (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      agency_id TEXT NOT NULL,
+      itinerary_id TEXT NOT NULL DEFAULT '',
+      details_json TEXT NOT NULL,
+      consent INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'new',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_travel_leads_user ON travel_leads(user_id, created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_travel_leads_agency ON travel_leads(agency_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS travel_notify_requests (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      region TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
 
   // Safe migration for existing DBs that created shopping_list without category

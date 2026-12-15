@@ -43,6 +43,7 @@ export default function B2BPortalPage() {
   const [plans, setPlans] = useState([]);
   const [selectedOrgId, setSelectedOrgId] = useState(null);
   const [overview, setOverview] = useState(null);
+  const [agencyPortal, setAgencyPortal] = useState({ agencies: [], leads: [] });
   const [activeTab, setActiveTab] = useState('overview');
   const [loading, setLoading] = useState(true);
 
@@ -126,6 +127,11 @@ export default function B2BPortalPage() {
         setWidgetTitle(org.widgetConfig?.title || `${org.name} AI`);
         setAllowedDomainsText((org.allowedDomains || []).join(', '));
         setFallbackToPublic(org.fallbackToPublic !== false);
+        if (org.industry === 'travel') {
+          apiRequest('/api/travel/agency-portal')
+            .then((res) => setAgencyPortal({ agencies: res?.agencies || [], leads: res?.leads || [] }))
+            .catch(() => {});
+        }
       }
     } catch (err) {
       error(err.message || 'Could not load organization overview.');
@@ -492,6 +498,59 @@ export default function B2BPortalPage() {
                   <canvas ref={chartRef} />
                 </div>
               </div>
+
+              {org.industry === 'travel' && (
+                <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-bold text-sm">Travel Agency Leads ({agencyPortal.leads.length})</h3>
+                    <span className="text-xs text-slate-500">
+                      Linked Agencies: {agencyPortal.agencies.map((a) => a.name).join(', ') || 'None'}
+                    </span>
+                  </div>
+                  {agencyPortal.leads.length === 0 ? (
+                    <p className="text-xs text-slate-500">No quote inquiries received for your travel agency yet.</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {agencyPortal.leads.map((lead) => (
+                        <div key={lead.id} className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                          <div>
+                            <div className="font-semibold">
+                              {lead.details?.name} ({lead.details?.phone}) — {lead.details?.destination || lead.itineraryId}
+                            </div>
+                            <div className="text-slate-500">
+                              {lead.details?.travelers || 2} travelers • {lead.details?.preferredDates || 'Flexible'} • {lead.details?.notes || 'No notes'}
+                            </div>
+                          </div>
+                          <select
+                            value={lead.status}
+                            onChange={async (e) => {
+                              const nextStatus = e.target.value;
+                              try {
+                                await apiRequest(`/api/travel/agency-portal/leads/${lead.id}/status`, {
+                                  method: 'PATCH',
+                                  body: JSON.stringify({ status: nextStatus }),
+                                });
+                                setAgencyPortal((prev) => ({
+                                  ...prev,
+                                  leads: prev.leads.map((l) => (l.id === lead.id ? { ...l, status: nextStatus } : l)),
+                                }));
+                                success(`Lead marked ${nextStatus}.`);
+                              } catch (err) {
+                                error(err.message || 'Could not update lead status.');
+                              }
+                            }}
+                            className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold"
+                          >
+                            <option value="new">New</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="closed">Closed</option>
+                          </select>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           )}
 

@@ -2110,6 +2110,163 @@ async function runTests() {
 
   console.log('✓ Phase 24 Fashion Brand Links, Query Encoding, Gender Filter & Production Gate passed.');
 
+  // =========================================================
+  // TEST 25: Travel Agency Links, Matching, Consent, Rate Limit, Lead Deletion & AI Stripping
+  // =========================================================
+  console.log('\n[Test 25] Verifying Travel Agencies, Matching, Consent, Rate Limit & Lead Deletion...');
+  const {
+    loadTravelAgencies,
+    matchAgenciesForItinerary,
+    attachVerifiedAgencies,
+  } = await import('./server/services/travelAgencyService.js');
+
+  const exampleAgencies = loadTravelAgencies({ includeExamples: true });
+  assert(exampleAgencies.length >= 2, 'Expected example agencies in travel_agencies.json');
+
+  // Production mode hides exampleOnly entries
+  const prevNodeEnv = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'production';
+  const prodAgencies = loadTravelAgencies();
+  process.env.NODE_ENV = prevNodeEnv;
+  assert(prodAgencies.every((a) => !a.exampleOnly), 'exampleOnly agencies must be hidden in production');
+
+  // Matching ranks verified first and returns [] on unmatched region
+  const customAgencies = [
+    { ...exampleAgencies[0], id: 'unverified-hunza', verificationStatus: 'unverified', sponsored: true },
+    { ...exampleAgencies[0], id: 'verified-hunza', verificationStatus: 'verified', sponsored: false },
+  ];
+  const hunzaMatches = matchAgenciesForItinerary(
+    { destination: 'Hunza Valley, Gilgit-Baltistan', days: [{ day: '1', plan: 'Arrive' }] },
+    { budget: 'Moderate' },
+    { agencies: customAgencies, limit: 3 }
+  );
+  assert(hunzaMatches.length === 2 && hunzaMatches[0].id === 'verified-hunza', 'Verified agency must rank first');
+
+  const noMatch = matchAgenciesForItinerary(
+    { destination: 'Ziarat Juniper Forest, Balochistan' },
+    {},
+    { agencies: customAgencies, limit: 3 }
+  );
+  assert(noMatch.length === 0, 'Unmatched region must return empty agencies array (no random agencies)');
+
+  // AI-invented agency fields must be stripped
+  const strippedItineraries = attachVerifiedAgencies(
+    [
+      {
+        title: 'Hunza Trip',
+        destination: 'Hunza Valley',
+        agencyName: 'Fake AI Tours',
+        agencyPhone: '+923009999999',
+        agencyUrl: 'https://fake-ai.example',
+        agencies: [{ name: 'Fake AI Agency' }],
+      },
+    ],
+    {},
+    { agencies: customAgencies }
+  );
+  assert(
+    !strippedItineraries[0].agencyName &&
+      !strippedItineraries[0].agencyPhone &&
+      !strippedItineraries[0].agencyUrl &&
+      strippedItineraries[0].agencies.every((a) => a.id === 'verified-hunza' || a.id === 'unverified-hunza'),
+    'AI-invented agency data must be stripped'
+  );
+
+  // HTTP tests: consent required, honeypot blocked, max 3 leads/day, lead deletion
+  const leadDb = initDb(':memory:');
+  let mailedCount = 0;
+  const leadApp = createApp({
+    getDb: () => leadDb,
+    mailer: () => { mailedCount += 1; },
+  });
+  const leadUser = await invokeApp(leadApp, {
+    url: '/api/auth/register',
+    body: {
+      name: 'Traveler One',
+      email: 'traveler@pasand.ai',
+      password: 'Password123!',
+      confirmPassword: 'Password123!',
+    },
+  });
+  const leadHeaders = { authorization: `Bearer ${leadUser.body.token}` };
+
+  // Consent=false rejected with 400
+  const noConsentRes = await invokeApp(leadApp, {
+    url: '/api/travel/leads',
+    headers: leadHeaders,
+    body: {
+      agencyId: 'example-karakoram-expeditions',
+      name: 'Traveler One',
+      phone: '+923001234567',
+      travelers: 2,
+      consent: false,
+    },
+  });
+  assert(noConsentRes.status === 400, `Consent=false must be rejected with 400, got ${noConsentRes.status}`);
+
+  // Honeypot filled rejected with 400
+  const hpRes = await invokeApp(leadApp, {
+    url: '/api/travel/leads',
+    headers: leadHeaders,
+    body: {
+      agencyId: 'example-karakoram-expeditions',
+      name: 'Bot',
+      phone: '+923001234567',
+      consent: true,
+      website_hp: 'http://spam.example',
+    },
+  });
+  assert(hpRes.status === 400, `Honeypot non-empty must be rejected, got ${hpRes.status}`);
+
+  // Create 3 valid leads -> 4th hits daily rate limit 429
+  let createdLeadId = null;
+  for (let i = 0; i < 3; i++) {
+    const okLead = await invokeApp(leadApp, {
+      url: '/api/travel/leads',
+      headers: leadHeaders,
+      body: {
+        agencyId: 'example-karakoram-expeditions',
+        destination: 'Hunza Valley',
+        name: 'Traveler One',
+        phone: '+923001234567',
+        travelers: 3,
+        consent: true,
+      },
+    });
+    assert(okLead.status === 201 && okLead.body.lead?.id, `Lead #${i + 1} should succeed`);
+    createdLeadId = okLead.body.lead.id;
+  }
+  assert(mailedCount === 3, `Expected 3 agency lead emails mocked, got ${mailedCount}`);
+
+  const rateLimitedLead = await invokeApp(leadApp, {
+    url: '/api/travel/leads',
+    headers: leadHeaders,
+    body: {
+      agencyId: 'example-karakoram-expeditions',
+      destination: 'Skardu',
+      name: 'Traveler One',
+      phone: '+923001234567',
+      consent: true,
+    },
+  });
+  assert(rateLimitedLead.status === 429, `4th lead same day must return 429, got ${rateLimitedLead.status}`);
+
+  // List & Delete lead
+  const listLeads = await invokeApp(leadApp, { method: 'GET', url: '/api/travel/leads', headers: leadHeaders });
+  assert(listLeads.status === 200 && listLeads.body.leads.length === 3, 'Expected 3 saved leads');
+
+  const delLead = await invokeApp(leadApp, {
+    method: 'DELETE',
+    url: `/api/travel/leads/${createdLeadId}`,
+    headers: leadHeaders,
+  });
+  assert(delLead.status === 200 && delLead.body.deleted === true, 'Lead deletion failed');
+
+  const listAfterDel = await invokeApp(leadApp, { method: 'GET', url: '/api/travel/leads', headers: leadHeaders });
+  assert(listAfterDel.body.leads.length === 2, 'Expected 2 leads after deletion');
+
+  console.log('✓ Phase 25 Travel Agencies, Matching, Consent, Rate Limit & Lead Deletion passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

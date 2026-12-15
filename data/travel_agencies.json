@@ -1,0 +1,47 @@
+{
+  "_todo": "TODO: Replace exampleOnly entries with real, manually verified Pakistani travel agencies before production launch.",
+  "agencies": [
+    {
+      "id": "example-karakoram-expeditions",
+      "name": "Karakoram Crest Tours (Example)",
+      "logoFile": "",
+      "websiteUrl": "https://example.com/karakoram-crest",
+      "whatsappNumber": "+923001234567",
+      "phone": "+923001234567",
+      "email": "bookings@example.com",
+      "citiesServed": ["Islamabad", "Lahore", "Karachi"],
+      "regionsServed": ["Hunza", "Skardu", "Gilgit-Baltistan", "Fairy Meadows", "Deosai", "Swat", "Naran-Kaghan"],
+      "specialties": ["family", "adventure", "trekking", "honeymoon"],
+      "languages": ["English", "Urdu"],
+      "priceTier": "moderate",
+      "tourismLicenseInfo": "DTS License #EXAMPLE-001 (Example placeholder)",
+      "verificationStatus": "unverified",
+      "verifiedAt": null,
+      "notes": "Example agency entry — hidden when NODE_ENV=production.",
+      "sponsored": false,
+      "enabled": true,
+      "exampleOnly": true
+    },
+    {
+      "id": "example-indus-heritage-travels",
+      "name": "Indus Heritage & Coastline Travels (Example)",
+      "logoFile": "",
+      "websiteUrl": "https://example.com/indus-heritage",
+      "whatsappNumber": "+923219876543",
+      "phone": "+923219876543",
+      "email": "hello@example.com",
+      "citiesServed": ["Karachi", "Lahore", "Multan"],
+      "regionsServed": ["Makran Coast", "Gwadar", "Kund Malir", "Hingol", "Sindh heritage", "Mohenjo-daro", "Lahore", "Punjab"],
+      "specialties": ["family", "religious", "budget", "luxury"],
+      "languages": ["English", "Urdu", "Sindhi"],
+      "priceTier": "budget",
+      "tourismLicenseInfo": "DTS License #EXAMPLE-002 (Example placeholder)",
+      "verificationStatus": "unverified",
+      "verifiedAt": null,
+      "notes": "Example agency entry — hidden when NODE_ENV=production.",
+      "sponsored": true,
+      "enabled": true,
+      "exampleOnly": true
+    }
+  ]
+}

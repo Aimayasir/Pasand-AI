@@ -254,3 +254,14 @@ Pasand AI connects outfit recommendations to Pakistani fashion brands without le
 - **Unverified Link Gate (`ALLOW_UNVERIFIED_BRAND_LINKS`)**: Defaults to `true` in development and `false` in production so unverified brand URLs are never shown in production until manually checked and marked `verified: true`.
 - **Exact Product Support (`data/brand_products.json`)**: When an approved product entry exists for a `catalogItemId` and `brandId`, cards show `"View this item at <Brand>"`; otherwise they show `"Find at <Brand>"` linking to the brand's search page.
 - **Preferences, Tracking & Admin**: Users can select preferred brands in Profile & Settings, outbound clicks are logged in `outbound_clicks` (respecting opt-out), and super-admins can edit/verify brands, test links, and manage exact product links in `/admin`.
+
+---
+
+## 🧭 Travel agencies
+
+Pasand AI connects travelers with manually curated Pakistani tour agencies without inventing agency data:
+
+- **Agency Config (`data/travel_agencies.json`)**: Stores agencies with `regionsServed`, `specialties`, `priceTier`, `tourismLicenseInfo`, `verificationStatus` (`verified` | `unverified`), `sponsored`, `enabled`, and `exampleOnly` (hidden automatically when `NODE_ENV=production`). Run `npm run validate:agencies` to validate URLs, phone formats, and production readiness.
+- **Matching & Disclaimer**: Selects up to 3 region-matching agencies (verified ranked first, sponsored labeled `"Sponsored"`). When no agency covers a region, cards offer `"Notify me when agencies are available"`. Every card shows: *"Pasand AI only connects you with listed agencies. Please verify the agency's license, reviews and terms before paying."*
+- **Quote Inquiries & Privacy (`travel_leads`)**: Requires explicit user consent, validates with Zod + honeypot spam protection, rate-limits to 3 inquiries/day per user, sends email alerts via the mail abstraction, and lets users view/delete their inquiries in **Profile & Settings**.
+- **Agency Portal, Analytics & Admin**: Travel B2B organization owners can manage leads in `/b2b`; super-admins can verify/enable/add agencies, inspect views/clicks/inquiries (`outbound_clicks` + `travel_leads`), and export leads CSV in `/admin`.
