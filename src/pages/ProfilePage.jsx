@@ -733,66 +733,6 @@ export default function ProfilePage() {
             </button>
           </div>
         </form>
-
-          {/* My Travel Inquiries */}
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
-              <Compass className="w-4 h-4 text-travel" />
-              My Travel Inquiries ({travelLeads.length})
-            </div>
-            {travelLeads.length === 0 ? (
-              <p className="text-xs text-slate-500">
-                No travel quote inquiries yet. Use &quot;Request a quote&quot; on any Travel itinerary.
-              </p>
-            ) : (
-              <div className="space-y-2">
-                {travelLeads.map((lead) => (
-                  <div
-                    key={lead.id}
-                    className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
-                  >
-                    <div>
-                      <div className="font-semibold text-slate-900 dark:text-white">
-                        {lead.agencyName} — {lead.details?.destination || lead.itineraryId || 'Pakistan Trip'}
-                      </div>
-                      <div className="text-slate-500">
-                        {lead.details?.travelers || 2} travelers • {lead.details?.preferredDates || 'Flexible'}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                          lead.status === 'closed'
-                            ? 'bg-slate-200 text-slate-700'
-                            : lead.status === 'contacted'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-amber-100 text-amber-800'
-                        }`}
-                      >
-                        {lead.status}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          try {
-                            await apiRequest(`/api/travel/leads/${lead.id}`, { method: 'DELETE' });
-                            setTravelLeads((prev) => prev.filter((l) => l.id !== lead.id));
-                            success('Inquiry deleted.');
-                          } catch (err) {
-                            error(err.message || 'Could not delete inquiry.');
-                          }
-                        }}
-                        className="text-danger font-semibold hover:underline"
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </>
       )}
 
       {/* TAB 3: DANGER ZONE */}
@@ -852,66 +792,6 @@ export default function ProfilePage() {
             </button>
           </div>
         </form>
-
-          {/* My Travel Inquiries */}
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">
-              <Compass className="w-4 h-4 text-travel" />
-              My Travel Inquiries ({travelLeads.length})
-            </div>
-            {travelLeads.length === 0 ? (
-              <p className="text-xs text-slate-500">
-                No travel quote inquiries yet. Use &quot;Request a quote&quot; on any Travel itinerary.
-              </p>
-            ) : (
-              <div className="space-y-2">
-                {travelLeads.map((lead) => (
-                  <div
-                    key={lead.id}
-                    className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
-                  >
-                    <div>
-                      <div className="font-semibold text-slate-900 dark:text-white">
-                        {lead.agencyName} — {lead.details?.destination || lead.itineraryId || 'Pakistan Trip'}
-                      </div>
-                      <div className="text-slate-500">
-                        {lead.details?.travelers || 2} travelers • {lead.details?.preferredDates || 'Flexible'}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                          lead.status === 'closed'
-                            ? 'bg-slate-200 text-slate-700'
-                            : lead.status === 'contacted'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-amber-100 text-amber-800'
-                        }`}
-                      >
-                        {lead.status}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          try {
-                            await apiRequest(`/api/travel/leads/${lead.id}`, { method: 'DELETE' });
-                            setTravelLeads((prev) => prev.filter((l) => l.id !== lead.id));
-                            success('Inquiry deleted.');
-                          } catch (err) {
-                            error(err.message || 'Could not delete inquiry.');
-                          }
-                        }}
-                        className="text-danger font-semibold hover:underline"
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </>
       )}
     </div>
   );
