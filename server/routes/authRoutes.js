@@ -6,16 +6,22 @@ import {
   clearAuthCookie,
   setAuthCookie,
   signJwt,
+  verifyJwt,
 } from '../middleware/auth.js';
 import { setCsrfCookie } from '../middleware/csrf.js';
 import {
   createPasswordReset,
   createUser,
   findUserByEmail,
+  findUserById,
   findValidPasswordReset,
   markPasswordResetUsed,
   updateUserPassword,
 } from '../models/userModel.js';
+
+function isMobileClient(req) {
+  return String(req.headers?.['x-client'] || '').toLowerCase() === 'mobile';
+}
 import { getPreferencesByUserId } from '../models/preferencesModel.js';
 import { registerReferral } from '../services/referralService.js';
 
@@ -86,7 +92,10 @@ export function createAuthRouter({ getDb, requireAuth, authRateLimiter }) {
     }
     const preferences = getPreferencesByUserId(db, userRow.id);
 
-    const token = signJwt({ sub: userRow.id, email: userRow.email }, 86400);
+    const token = signJwt({ sub: userRow.id, email: userRow.email, typ: 'access' }, 86400);
+    const refreshToken = isMobileClient(req)
+      ? signJwt({ sub: userRow.id, email: userRow.email, typ: 'refresh' }, 30 * 24 * 60 * 60)
+      : undefined;
     setAuthCookie(res, token, false);
     const csrfToken = setCsrfCookie(res);
 
@@ -100,6 +109,7 @@ export function createAuthRouter({ getDb, requireAuth, authRateLimiter }) {
       },
       preferences,
       token,
+      ...(refreshToken ? { accessToken: token, refreshToken } : {}),
       csrfToken,
     });
   });
@@ -125,7 +135,10 @@ export function createAuthRouter({ getDb, requireAuth, authRateLimiter }) {
     }
 
     const ttlSeconds = rememberMe ? 30 * 24 * 60 * 60 : 24 * 60 * 60;
-    const token = signJwt({ sub: userRow.id, email: userRow.email }, ttlSeconds);
+    const token = signJwt({ sub: userRow.id, email: userRow.email, typ: 'access' }, ttlSeconds);
+    const refreshToken = isMobileClient(req)
+      ? signJwt({ sub: userRow.id, email: userRow.email, typ: 'refresh' }, 30 * 24 * 60 * 60)
+      : undefined;
     setAuthCookie(res, token, rememberMe);
     const csrfToken = setCsrfCookie(res);
     const preferences = getPreferencesByUserId(db, userRow.id);
@@ -140,7 +153,39 @@ export function createAuthRouter({ getDb, requireAuth, authRateLimiter }) {
       },
       preferences,
       token,
+      ...(refreshToken ? { accessToken: token, refreshToken } : {}),
       csrfToken,
+    });
+  });
+
+  router.post('/refresh', authRateLimiter, (req, res) => {
+    const refreshToken = String(req.body?.refreshToken || '').trim();
+    if (!refreshToken) {
+      return res.status(400).json({ error: 'refreshToken is required.' });
+    }
+    const payload = verifyJwt(refreshToken);
+    if (!payload || !payload.sub || payload.typ !== 'refresh') {
+      return res.status(401).json({ error: 'Invalid or expired refresh token.' });
+    }
+    const db = getDb();
+    const userRow = findUserById(db, payload.sub);
+    if (!userRow) {
+      return res.status(401).json({ error: 'User account not found.' });
+    }
+    const token = signJwt({ sub: userRow.id, email: userRow.email, typ: 'access' }, 86400);
+    const nextRefreshToken = signJwt({ sub: userRow.id, email: userRow.email, typ: 'refresh' }, 30 * 24 * 60 * 60);
+    return res.json({
+      token,
+      accessToken: token,
+      refreshToken: nextRefreshToken,
+      user: {
+        id: userRow.id,
+        name: userRow.name,
+        email: userRow.email,
+        role: userRow.role || 'user',
+        onboardingCompleted: Boolean(userRow.onboarding_completed),
+        theme: userRow.theme || 'light',
+      },
     });
   });
 

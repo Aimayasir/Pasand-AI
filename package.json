@@ -9,6 +9,8 @@
     "dev:server": "npm run dev --prefix server",
     "dev:client": "vite",
     "build": "vite build",
+    "cap:sync": "npm run build && npx cap sync",
+    "cap:android": "npx cap open android",
     "build:index": "node server/scripts/build-index.js",
     "validate:data": "node server/scripts/validate-data.js",
     "import:recipes": "node scripts/import-recipes.js",
@@ -35,6 +37,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/keyboard": "^9.0.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
     "@tailwindcss/vite": "^4.3.3",
     "chart.js": "^4.6.2",
     "lucide-react": "^1.61.0",
@@ -44,6 +54,8 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",

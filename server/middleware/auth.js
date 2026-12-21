@@ -136,7 +136,7 @@ export function createRequireAuth(getDb) {
       return res.status(401).json({ error: 'Authentication required. Please log in.' });
     }
     const payload = verifyJwt(token);
-    if (!payload || !payload.sub) {
+    if (!payload || !payload.sub || payload.typ === 'refresh') {
       return res.status(401).json({ error: 'Session expired or invalid. Please log in again.' });
     }
     const db = getDb();

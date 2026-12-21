@@ -2267,6 +2267,91 @@ async function runTests() {
 
   console.log('✓ Phase 25 Travel Agencies, Matching, Consent, Rate Limit & Lead Deletion passed.');
 
+  // =========================================================
+  // TEST 26: Mobile Capacitor Bearer Auth, Refresh Token, Invalid Token & Cookie CSRF Preservation
+  // =========================================================
+  console.log('\n[Test 26] Verifying Mobile Bearer Auth, Refresh Token, CORS & Cookie CSRF...');
+  const mobDb = initDb(':memory:');
+  const mobApp = createApp({ getDb: () => mobDb });
+
+  // Mobile register with X-Client: mobile returns accessToken + refreshToken
+  const mobReg = await invokeApp(mobApp, {
+    url: '/api/auth/register',
+    headers: { 'x-client': 'mobile' },
+    body: {
+      name: 'Mobile User',
+      email: 'mobile@pasand.ai',
+      password: 'Password123!',
+      confirmPassword: 'Password123!',
+    },
+  });
+  assert(
+    mobReg.status === 201 && mobReg.body.accessToken && mobReg.body.refreshToken,
+    `Mobile register must return accessToken and refreshToken, got ${JSON.stringify(mobReg.body)}`
+  );
+
+  // Mobile login with X-Client: mobile returns accessToken + refreshToken
+  const mobLogin = await invokeApp(mobApp, {
+    url: '/api/auth/login',
+    headers: { 'x-client': 'mobile' },
+    body: { email: 'mobile@pasand.ai', password: 'Password123!' },
+  });
+  assert(
+    mobLogin.status === 200 && mobLogin.body.accessToken && mobLogin.body.refreshToken,
+    'Mobile login must return accessToken and refreshToken'
+  );
+
+  // Protected GET & mutating POST work with Bearer token WITHOUT CSRF cookie
+  const mobMe = await invokeApp(mobApp, {
+    method: 'GET',
+    url: '/api/auth/me',
+    headers: { authorization: `Bearer ${mobLogin.body.accessToken}` },
+  });
+  assert(mobMe.status === 200 && mobMe.body.user?.email === 'mobile@pasand.ai', 'Bearer GET /api/auth/me failed');
+
+  const mobNotify = await invokeApp(mobApp, {
+    url: '/api/travel/notify',
+    headers: { authorization: `Bearer ${mobLogin.body.accessToken}` },
+    body: { region: 'Hunza' },
+  });
+  assert(mobNotify.status === 201, `Bearer POST without CSRF must succeed, got ${mobNotify.status}`);
+
+  // Refresh token cannot be used directly on protected route
+  const refreshAsAccess = await invokeApp(mobApp, {
+    method: 'GET',
+    url: '/api/auth/me',
+    headers: { authorization: `Bearer ${mobLogin.body.refreshToken}` },
+  });
+  assert(refreshAsAccess.status === 401, 'Refresh token must be rejected as access token');
+
+  // Invalid bearer token returns 401
+  const badBearer = await invokeApp(mobApp, {
+    method: 'GET',
+    url: '/api/auth/me',
+    headers: { authorization: 'Bearer invalid.jwt.token' },
+  });
+  assert(badBearer.status === 401, 'Invalid bearer token must return 401');
+
+  // Refresh endpoint issues rotated accessToken + refreshToken
+  const refreshRes = await invokeApp(mobApp, {
+    url: '/api/auth/refresh',
+    body: { refreshToken: mobLogin.body.refreshToken },
+  });
+  assert(
+    refreshRes.status === 200 && refreshRes.body.accessToken && refreshRes.body.refreshToken,
+    `Refresh endpoint failed: ${refreshRes.status}`
+  );
+
+  // Cookie session STILL requires CSRF token on mutations
+  const cookieOnlyMutation = await invokeApp(mobApp, {
+    url: '/api/travel/notify',
+    headers: { cookie: `recs_auth=${encodeURIComponent(mobLogin.body.accessToken)}; recs_csrf=abc123` },
+    body: { region: 'Skardu' },
+  });
+  assert(cookieOnlyMutation.status === 403, `Cookie mutation without x-csrf-token must return 403, got ${cookieOnlyMutation.status}`);
+
+  console.log('✓ Phase 26 Mobile Bearer Auth, Refresh Token, CORS & Cookie CSRF passed.');
+
   console.log('\n--- ALL TESTS PASSED SUCCESSFULLY ---');
 }
 

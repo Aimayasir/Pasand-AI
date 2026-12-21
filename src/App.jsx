@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { initNativeShell } from './services/nativeService';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
@@ -35,6 +36,14 @@ function PremiumGateRoute({ children }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    let cleanup = () => {};
+    initNativeShell().then((fn) => {
+      if (typeof fn === 'function') cleanup = fn;
+    });
+    return () => cleanup();
+  }, []);
+
   return (
     <ThemeProvider>
       <ToastProvider>

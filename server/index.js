@@ -894,6 +894,39 @@ export function createApp(deps = {}) {
     message: 'Rate limit reached on chat. Please wait a moment before sending another message.',
   });
 
+  const allowedOrigins = new Set([
+    'https://localhost',
+    'capacitor://localhost',
+    'http://localhost',
+    'http://localhost:5173',
+    'http://localhost:3001',
+    ...String(process.env.CORS_ORIGINS || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
+  ]);
+
+  app.use((req, res, next) => {
+    if (req.path.startsWith('/api/v1') || req.path.startsWith('/api/widget')) {
+      return next();
+    }
+    const origin = req.headers.origin;
+    if (origin && allowedOrigins.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader(
+        'Access-Control-Allow-Headers',
+        'Content-Type, Authorization, X-CSRF-Token, X-Client, X-Request-Id'
+      );
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+      if (req.method === 'OPTIONS') {
+        return res.status(204).end();
+      }
+    }
+    return next();
+  });
+
   app.use(express.json({ limit: '1mb' }));
   app.use(
     '/images',

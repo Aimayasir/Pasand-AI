@@ -3,6 +3,7 @@ import { X, Download, Copy, Share2, MessageCircle, Trash2, Loader2 } from 'lucid
 import { apiRequest } from '../services/apiClient';
 import { useToast } from '../context/ToastContext';
 import { generateShareCardPng } from '../utils/shareCardCanvas';
+import { isNativeApp, shareContent } from '../services/nativeService';
 
 export function ShareCardModal({ open, onClose, category, title, item, facts = [] }) {
   const { success, error } = useToast();
@@ -77,6 +78,14 @@ export function ShareCardModal({ open, onClose, category, title, item, facts = [
   };
 
   const handleNativeShare = async () => {
+    if (isNativeApp()) {
+      await shareContent({
+        title: `${title} — Pasand AI`,
+        text: `Check out "${title}" on Pasand AI!`,
+        url: shareUrl || window.location.origin,
+      });
+      return;
+    }
     if (!navigator.share || !pngBlob) return;
     try {
       const file = new File([pngBlob], `pasand-ai-${category}.png`, { type: 'image/png' });

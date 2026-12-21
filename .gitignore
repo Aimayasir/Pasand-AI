@@ -35,3 +35,11 @@ data/recipes.index.json
 data/app.db
 data/app.db-shm
 data/app.db-wal
+
+# Android / Capacitor build & signing secrets (never commit keystores)
+*.jks
+*.keystore
+keystore.properties
+android/.gradle/
+android/app/build/
+android/build/

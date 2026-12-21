@@ -265,3 +265,37 @@ Pasand AI connects travelers with manually curated Pakistani tour agencies witho
 - **Matching & Disclaimer**: Selects up to 3 region-matching agencies (verified ranked first, sponsored labeled `"Sponsored"`). When no agency covers a region, cards offer `"Notify me when agencies are available"`. Every card shows: *"Pasand AI only connects you with listed agencies. Please verify the agency's license, reviews and terms before paying."*
 - **Quote Inquiries & Privacy (`travel_leads`)**: Requires explicit user consent, validates with Zod + honeypot spam protection, rate-limits to 3 inquiries/day per user, sends email alerts via the mail abstraction, and lets users view/delete their inquiries in **Profile & Settings**.
 - **Agency Portal, Analytics & Admin**: Travel B2B organization owners can manage leads in `/b2b`; super-admins can verify/enable/add agencies, inspect views/clicks/inquiries (`outbound_clicks` + `travel_leads`), and export leads CSV in `/admin`.
+
+---
+
+## 📱 Mobile app (Capacitor Android)
+
+Pasand AI wraps the React + Vite frontend in **Capacitor** (`appId: com.aimayasir.pasandai`, `appName: "Pasand AI"`, `webDir: dist`):
+
+### Prerequisites
+- **Node.js 22+** and **Android Studio** (with Android SDK & Platform Tools)
+- **JDK 17+** (included with Android Studio)
+
+### Build & Sync
+1. Set your Render backend URL at build time (leave unset for web relative URLs):
+   ```bash
+   VITE_API_URL=https://pasand-ai.onrender.com npm run cap:sync
+   ```
+2. Open the native project in Android Studio:
+   ```bash
+   npm run cap:android
+   ```
+
+### Generating Debug APK & Release AAB
+- **Debug APK**: In Android Studio choose **Build → Build Bundle(s) / APK(s) → Build APK(s)** (or run `./gradlew assembleDebug` inside `android/`).
+- **Release AAB (Google Play)**:
+  1. Generate a signing keystore outside the repo (`keytool -genkey -v -keystore pasand-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias pasand`).
+  2. Never commit `*.jks`, `*.keystore`, or `keystore.properties` (already listed in `.gitignore`).
+  3. In Android Studio choose **Build → Generate Signed Bundle / APK → Android App Bundle**, select your keystore, and build `app-release.aab`.
+
+### Google Play Privacy Policy Checklist
+- Disclose account data collected (`name`, `email`, lifestyle preferences, optional travel quote inquiries).
+- State that travel quote inquiries are shared with an agency **only** when the user ticks the explicit consent checkbox.
+- Disclose optional hashed outbound store/brand/agency click analytics (`outbound_clicks`) and the Settings opt-out toggle.
+- Provide account deletion instructions (available in-app via **Profile & Settings → Danger Zone → Permanently Delete My Account**).
+- Note that mobile auth tokens are stored securely on-device via `@capacitor/preferences` and sent over HTTPS.

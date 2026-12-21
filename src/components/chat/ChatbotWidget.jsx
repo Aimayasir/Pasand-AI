@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { MessageCircle, X, Send, Trash2, Sparkles, Mic, Square } from 'lucide-react';
 import { apiRequest } from '../../services/apiClient';
 import { useToast } from '../../context/ToastContext';
+import { isNativeApp } from '../../services/nativeService';
 
 const QUICK_REPLIES = [
   'Quick chicken dinner',
@@ -335,19 +336,23 @@ export default function ChatbotWidget() {
               }}
               className="p-3 pt-2 flex items-center gap-2"
             >
-              <button
-                type="button"
-                onClick={toggleVoiceInput}
-                aria-label={listening ? 'Stop voice input' : 'Start voice input'}
-                className={`p-2.5 rounded-xl border transition-colors shrink-0 ${
-                  listening
-                    ? 'bg-danger border-danger text-white animate-pulse'
-                    : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-                title={listening ? 'Stop listening' : 'Speak your message'}
-              >
-                {listening ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-              </button>
+              {!isNativeApp() &&
+                typeof window !== 'undefined' &&
+                Boolean(window.SpeechRecognition || window.webkitSpeechRecognition) && (
+                  <button
+                    type="button"
+                    onClick={toggleVoiceInput}
+                    aria-label={listening ? 'Stop voice input' : 'Start voice input'}
+                    className={`p-2.5 rounded-xl border transition-colors shrink-0 ${
+                      listening
+                        ? 'bg-danger border-danger text-white animate-pulse'
+                        : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                    title={listening ? 'Stop listening' : 'Speak your message'}
+                  >
+                    {listening ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                  </button>
+                )}
               <input
                 type="text"
                 dir="auto"

@@ -1,4 +1,5 @@
 import { apiRequest, clearCsrfCache } from './apiClient';
+import { clearMobileTokens, saveMobileTokens } from './nativeService';
 
 export const authService = {
   async getMe() {
@@ -7,18 +8,28 @@ export const authService = {
 
   async login(credentials) {
     clearCsrfCache();
-    return apiRequest('/api/auth/login', {
+    const res = await apiRequest('/api/auth/login', {
       method: 'POST',
       body: JSON.stringify(credentials),
     });
+    await saveMobileTokens({
+      accessToken: res?.accessToken || res?.token,
+      refreshToken: res?.refreshToken,
+    });
+    return res;
   },
 
   async register(userData) {
     clearCsrfCache();
-    return apiRequest('/api/auth/register', {
+    const res = await apiRequest('/api/auth/register', {
       method: 'POST',
       body: JSON.stringify(userData),
     });
+    await saveMobileTokens({
+      accessToken: res?.accessToken || res?.token,
+      refreshToken: res?.refreshToken,
+    });
+    return res;
   },
 
   async logout() {
@@ -26,6 +37,7 @@ export const authService = {
       await apiRequest('/api/auth/logout', { method: 'POST' });
     } finally {
       clearCsrfCache();
+      await clearMobileTokens();
     }
   },
 

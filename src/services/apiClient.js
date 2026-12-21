@@ -1,6 +1,14 @@
 /**
- * API Client with automatic CSRF token management (reading recs_csrf cookie) and JSON handling.
+ * API Client with automatic CSRF token management (reading recs_csrf cookie) and mobile Bearer/Refresh support.
  */
+import {
+  clearMobileTokens,
+  getMobileAccessToken,
+  getMobileRefreshToken,
+  isNativeApp,
+  resolveApiUrl,
+  saveMobileTokens,
+} from './nativeService';
 
 let cachedCsrfToken = null;
 let firstApiCompleted = false;
@@ -28,7 +36,7 @@ export async function getCsrfToken() {
   }
   if (cachedCsrfToken) return cachedCsrfToken;
   try {
-    const res = await fetch('/api/auth/csrf', { credentials: 'include' });
+    const res = await fetch(resolveApiUrl('/api/auth/csrf'), { credentials: 'include' });
     if (res.ok) {
       const data = await res.json();
       cachedCsrfToken = data.csrfToken;
@@ -40,15 +48,48 @@ export async function getCsrfToken() {
   return '';
 }
 
+async function tryRefreshMobileToken() {
+  const refreshToken = await getMobileRefreshToken();
+  if (!refreshToken) return '';
+  try {
+    const res = await fetch(resolveApiUrl('/api/auth/refresh'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Client': 'mobile' },
+      body: JSON.stringify({ refreshToken }),
+    });
+    if (!res.ok) {
+      await clearMobileTokens();
+      return '';
+    }
+    const data = await res.json();
+    if (data?.accessToken || data?.token) {
+      await saveMobileTokens({
+        accessToken: data.accessToken || data.token,
+        refreshToken: data.refreshToken || refreshToken,
+      });
+      return data.accessToken || data.token;
+    }
+  } catch {
+    // ignore
+  }
+  return '';
+}
+
 export async function apiRequest(endpoint, options = {}) {
   const method = (options.method || 'GET').toUpperCase();
+  const native = isNativeApp();
   const headers = {
     'Content-Type': 'application/json',
+    ...(native ? { 'X-Client': 'mobile' } : {}),
     ...(options.headers || {}),
   };
 
-  // Attach CSRF token on mutating requests
-  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+  if (native) {
+    const token = await getMobileAccessToken();
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+  } else if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
     const csrfToken = await getCsrfToken();
     if (csrfToken) {
       headers['x-csrf-token'] = csrfToken;
@@ -64,14 +105,27 @@ export async function apiRequest(endpoint, options = {}) {
     }, 3000);
   }
 
+  const targetUrl = resolveApiUrl(endpoint);
   let response;
   try {
-    response = await fetch(endpoint, {
+    response = await fetch(targetUrl, {
       ...options,
       method,
       headers,
-      credentials: 'include',
+      credentials: native ? 'omit' : 'include',
     });
+    if (native && response.status === 401 && !endpoint.includes('/api/auth/refresh') && !endpoint.includes('/api/auth/login')) {
+      const nextToken = await tryRefreshMobileToken();
+      if (nextToken) {
+        headers.Authorization = `Bearer ${nextToken}`;
+        response = await fetch(targetUrl, {
+          ...options,
+          method,
+          headers,
+          credentials: 'omit',
+        });
+      }
+    }
   } finally {
     if (coldStartTimer) window.clearTimeout(coldStartTimer);
     firstApiCompleted = true;
