@@ -15,12 +15,12 @@ export default function TopBar({ onOpenMobileMenu }) {
   };
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-card/90 backdrop-blur-md border-b border-line px-4 sm:px-8 flex items-center justify-between">
+    <header className="sticky top-0 z-30 min-h-16 pt-[env(safe-area-inset-top)] bg-card/90 backdrop-blur-md border-b border-line px-4 sm:px-8 flex items-center justify-between">
       <div className="flex items-center gap-3">
         {/* Mobile menu toggle */}
         <button
           onClick={onOpenMobileMenu}
-          className="md:hidden p-2 text-ink hover:bg-primary-soft rounded-lg"
+          className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-ink hover:bg-primary-soft rounded-lg"
           aria-label="Open menu"
         >
           <Menu className="w-5 h-5" />
@@ -44,7 +44,7 @@ export default function TopBar({ onOpenMobileMenu }) {
         <button
           onClick={toggleTheme}
           title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          className="p-2 rounded-xl text-ink bg-primary-soft/60 hover:bg-primary-soft transition-colors"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl text-ink bg-primary-soft/60 hover:bg-primary-soft transition-colors"
           aria-label="Toggle theme"
         >
           {isDark ? <Sun className="w-5 h-5 text-accent" /> : <Moon className="w-5 h-5 text-primary" />}

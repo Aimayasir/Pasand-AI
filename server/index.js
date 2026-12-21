@@ -1186,6 +1186,20 @@ export function createApp(deps = {}) {
 
   // Serve built Vite SPA in production when dist/ exists
   if (process.env.NODE_ENV === 'production' && fs.existsSync(DIST_DIR)) {
+    app.get('/manifest.webmanifest', (_req, res, next) => {
+      const p = path.join(DIST_DIR, 'manifest.webmanifest');
+      if (!fs.existsSync(p)) return next();
+      res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.sendFile(p);
+    });
+    app.get(['/sw.js', '/registerSW.js'], (req, res, next) => {
+      const p = path.join(DIST_DIR, req.path.replace(/^\/+/, ''));
+      if (!fs.existsSync(p)) return next();
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      return res.sendFile(p);
+    });
     app.use(express.static(DIST_DIR));
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api/')) return next();

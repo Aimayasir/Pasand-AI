@@ -32,6 +32,15 @@ export default function ChatbotWidget() {
   const { error, info } = useToast();
 
   useEffect(() => {
+    const openHandler = () => setOpen(true);
+    window.addEventListener('pasand:open-chat', openHandler);
+    if (typeof window !== 'undefined' && window.location.search.includes('chat=open')) {
+      setOpen(true);
+    }
+    return () => window.removeEventListener('pasand:open-chat', openHandler);
+  }, []);
+
+  useEffect(() => {
     if (open && !loaded) {
       apiRequest('/api/chat')
         .then((data) => {
@@ -165,7 +174,7 @@ export default function ChatbotWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div className="fixed bottom-20 md:bottom-5 right-4 md:right-5 z-50 flex flex-col items-end">
       {/* Chat Window */}
       {open && (
         <div className="mb-3 w-[calc(100vw-2.5rem)] sm:w-96 h-[520px] max-h-[75vh] rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden animate-fade-in">

@@ -26,6 +26,7 @@ import B2BPortalPage from './pages/B2BPortalPage';
 import AdminPage from './pages/AdminPage';
 import CookModePage from './pages/CookModePage';
 import ReferralsPage from './pages/ReferralsPage';
+import PwaManager from './components/PwaManager';
 
 function PremiumGateRoute({ children }) {
   const { premiumEnabled } = useAuth();
@@ -39,6 +40,7 @@ export default function App() {
       <ToastProvider>
         <AuthProvider>
           <BrowserRouter>
+            <PwaManager />
             <Routes>
               {/* Public-only routes */}
               <Route

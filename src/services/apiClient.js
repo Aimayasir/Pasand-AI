@@ -3,6 +3,13 @@
  */
 
 let cachedCsrfToken = null;
+let firstApiCompleted = false;
+
+function emitServerWaking(waking) {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('pasand:server-waking', { detail: { waking } }));
+  }
+}
 
 function readCookie(name) {
   if (typeof document === 'undefined') return '';
@@ -48,12 +55,28 @@ export async function apiRequest(endpoint, options = {}) {
     }
   }
 
-  const response = await fetch(endpoint, {
-    ...options,
-    method,
-    headers,
-    credentials: 'include',
-  });
+  let coldStartTimer = null;
+  let wokeBannerShown = false;
+  if (!firstApiCompleted && typeof window !== 'undefined') {
+    coldStartTimer = window.setTimeout(() => {
+      wokeBannerShown = true;
+      emitServerWaking(true);
+    }, 3000);
+  }
+
+  let response;
+  try {
+    response = await fetch(endpoint, {
+      ...options,
+      method,
+      headers,
+      credentials: 'include',
+    });
+  } finally {
+    if (coldStartTimer) window.clearTimeout(coldStartTimer);
+    firstApiCompleted = true;
+    if (wokeBannerShown) emitServerWaking(false);
+  }
 
   const contentType = response.headers.get('content-type') || '';
   const isJson = contentType.includes('application/json');

@@ -219,3 +219,17 @@
   font-family: "Noto Nastaliq Urdu", serif;
   line-height: 2.2;
 }
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  button,
+  a,
+  select {
+    min-height: 44px;
+  }
+}
