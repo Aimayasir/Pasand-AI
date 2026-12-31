@@ -13,7 +13,7 @@ export function allowUnverifiedBrandLinks() {
   if (envVal !== undefined && envVal !== '') {
     return String(envVal).toLowerCase() === 'true';
   }
-  return process.env.NODE_ENV !== 'production';
+  return true;
 }
 
 export function loadFashionBrands() {

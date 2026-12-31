@@ -2195,7 +2195,7 @@ async function runTests() {
     url: '/api/travel/leads',
     headers: leadHeaders,
     body: {
-      agencyId: 'example-karakoram-expeditions',
+      agencyId: 'adventure-tours-pakistan',
       name: 'Traveler One',
       phone: '+923001234567',
       travelers: 2,
@@ -2209,7 +2209,7 @@ async function runTests() {
     url: '/api/travel/leads',
     headers: leadHeaders,
     body: {
-      agencyId: 'example-karakoram-expeditions',
+      agencyId: 'adventure-tours-pakistan',
       name: 'Bot',
       phone: '+923001234567',
       consent: true,
@@ -2225,7 +2225,7 @@ async function runTests() {
       url: '/api/travel/leads',
       headers: leadHeaders,
       body: {
-        agencyId: 'example-karakoram-expeditions',
+        agencyId: 'adventure-tours-pakistan',
         destination: 'Hunza Valley',
         name: 'Traveler One',
         phone: '+923001234567',
@@ -2242,7 +2242,7 @@ async function runTests() {
     url: '/api/travel/leads',
     headers: leadHeaders,
     body: {
-      agencyId: 'example-karakoram-expeditions',
+      agencyId: 'adventure-tours-pakistan',
       destination: 'Skardu',
       name: 'Traveler One',
       phone: '+923001234567',
